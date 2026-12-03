@@ -73,8 +73,11 @@ export function DeleteModuleModal({ module, onClose, onDeleted }: DeleteModuleMo
           </p>
 
           <div className="rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2.5 text-xs text-amber-900">
-            <strong>Warning:</strong> All nested sub-modules under this branch will also be
-            soft-deleted together.
+            <strong>Warning:</strong> All nested sub-modules under this branch
+            {module.caseCount > 0
+              ? ` and ${module.caseCount} active test ${module.caseCount === 1 ? 'case' : 'cases'}`
+              : ''}{' '}
+            will also be soft-deleted together.
           </div>
 
           <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">

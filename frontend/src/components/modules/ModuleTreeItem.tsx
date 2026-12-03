@@ -218,7 +218,11 @@ export function ModuleTreeItem({
                 ? 'bg-indigo-100 text-indigo-700'
                 : 'bg-slate-100 text-slate-500'
             }`}
-            title="Test case count"
+            title={
+              node.directCaseCount !== node.caseCount
+                ? `${node.caseCount} total ${node.caseCount === 1 ? 'case' : 'cases'} (${node.directCaseCount} direct)`
+                : `${node.caseCount} ${node.caseCount === 1 ? 'case' : 'cases'}`
+            }
           >
             {node.caseCount}
           </span>

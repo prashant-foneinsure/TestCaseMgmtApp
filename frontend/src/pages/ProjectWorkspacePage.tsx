@@ -13,10 +13,10 @@ import { getModuleTreeApi } from '../api/modules';
 import { getProjectByIdApi, getProjectsApi } from '../api/projects';
 import { TopNavBar, type WorkspaceTab } from '../components/layout/TopNavBar';
 import { DeleteModuleModal } from '../components/modules/DeleteModuleModal';
-import { ModuleBreadcrumbAndPlaceholder } from '../components/modules/ModuleBreadcrumbAndPlaceholder';
 import { ModuleFormModal } from '../components/modules/ModuleFormModal';
 import { ModuleTreeSidebar } from '../components/modules/ModuleTreeSidebar';
 import { MoveModuleModal } from '../components/modules/MoveModuleModal';
+import { TestCaseRepositoryPane } from '../components/test-cases/TestCaseRepositoryPane';
 import type { ModuleTreeNodeDto, ProjectDto } from '../types/api';
 import {
   collectAllModuleIds,
@@ -50,6 +50,7 @@ export function ProjectWorkspacePage() {
   const [projects, setProjects] = useState<ProjectDto[]>([]);
   const [project, setProject] = useState<ProjectDto | null>(null);
   const [tree, setTree] = useState<ModuleTreeNodeDto[]>([]);
+  const [treeVersion, setTreeVersion] = useState(0);
   const [isLoadingProject, setIsLoadingProject] = useState(true);
   const [isLoadingTree, setIsLoadingTree] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -75,6 +76,7 @@ export function ProjectWorkspacePage() {
     try {
       const data = await getModuleTreeApi(projectId);
       setTree(data);
+      setTreeVersion((v) => v + 1);
       if (expandRoots) {
         setExpandedIds(new Set(data.map((root) => root.id)));
       }
@@ -157,6 +159,12 @@ export function ProjectWorkspacePage() {
   );
 
   const canManageModules =
+    project?.effectiveRole === 'Admin' || project?.effectiveRole === 'QALead';
+  const canEditTestCases =
+    project?.effectiveRole === 'Admin' ||
+    project?.effectiveRole === 'QALead' ||
+    project?.effectiveRole === 'Tester';
+  const canDeleteTestCases =
     project?.effectiveRole === 'Admin' || project?.effectiveRole === 'QALead';
 
   function handleTabChange(nextTab: WorkspaceTab) {
@@ -266,11 +274,17 @@ export function ProjectWorkspacePage() {
             className="w-1 shrink-0 cursor-col-resize bg-transparent transition-colors hover:bg-indigo-400/50"
           />
 
-          <ModuleBreadcrumbAndPlaceholder
+          <TestCaseRepositoryPane
             project={project}
+            tree={tree}
+            treeVersion={treeVersion}
             breadcrumb={breadcrumb}
             selectedModule={selectedModule}
+            canEditTestCases={canEditTestCases}
+            canDeleteTestCases={canDeleteTestCases}
             onSelectModule={setSelectedModuleId}
+            onRefreshTree={() => void loadTree(false)}
+            onShowToast={showToast}
           />
         </div>
       ) : (
@@ -337,8 +351,12 @@ export function ProjectWorkspacePage() {
               setSelectedModuleId(activeModal.module.parentId);
             }
             setActiveModal(null);
+            const deletedCasesSuffix =
+              result.deletedCasesCount && result.deletedCasesCount > 0
+                ? ` and ${result.deletedCasesCount} test ${result.deletedCasesCount === 1 ? 'case' : 'cases'}`
+                : '';
             showToast(
-              `Soft-deleted ${result.deletedCount} module${result.deletedCount === 1 ? '' : 's'}.`,
+              `Soft-deleted ${result.deletedCount} module${result.deletedCount === 1 ? '' : 's'}${deletedCasesSuffix}.`,
             );
             void loadTree(false);
           }}
