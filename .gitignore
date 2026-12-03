@@ -1,0 +1,19 @@
+# .NET / Visual Studio / Rider
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.Cache
+project.lock.json
+
+# Local development secrets & paths
+backend/appsettings.Development.json
+
+# Local uploads (actual Storage:UploadsPath lives outside repo)
+Uploads/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
