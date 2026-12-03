@@ -56,10 +56,23 @@ public sealed class ModulesController(
                 Name = m.Name,
                 Description = m.Description,
                 SortOrder = m.SortOrder,
+                DirectCaseCount = 0,
                 CaseCount = 0,
                 CreatedAt = m.CreatedAt
             })
             .ToListAsync(ct);
+
+        var directCounts = await db.TestCases
+            .AsNoTracking()
+            .Where(tc => tc.ProjectId == projectId)
+            .GroupBy(tc => tc.ModuleId)
+            .Select(g => new { ModuleId = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.ModuleId, x => x.Count, ct);
+
+        foreach (var node in flatModules)
+        {
+            node.DirectCaseCount = directCounts.GetValueOrDefault(node.Id);
+        }
 
         var lookup = flatModules.ToDictionary(n => n.Id);
         var roots = new List<ModuleTreeNodeDto>();
@@ -74,6 +87,11 @@ public sealed class ModulesController(
             {
                 roots.Add(node);
             }
+        }
+
+        foreach (var root in roots)
+        {
+            PopulateRecursiveCaseCounts(root);
         }
 
         return Ok(roots);
@@ -180,6 +198,7 @@ public sealed class ModulesController(
                 module.Description,
                 module.SortOrder,
                 0,
+                0,
                 module.CreatedAt));
     }
 
@@ -243,6 +262,8 @@ public sealed class ModulesController(
             return Conflict(DuplicateSiblingProblem(trimmedName));
         }
 
+        var (directCount, recursiveCount) = await GetModuleCountsAsync(module.ProjectId, module.Id, ct);
+
         return Ok(new ModuleDto(
             module.Id,
             module.ProjectId,
@@ -250,7 +271,8 @@ public sealed class ModulesController(
             module.Name,
             module.Description,
             module.SortOrder,
-            0,
+            directCount,
+            recursiveCount,
             module.CreatedAt));
     }
 
@@ -348,6 +370,8 @@ public sealed class ModulesController(
             return Conflict(DuplicateSiblingProblem(module.Name));
         }
 
+        var (directCount, recursiveCount) = await GetModuleCountsAsync(module.ProjectId, module.Id, ct);
+
         return Ok(new ModuleDto(
             module.Id,
             module.ProjectId,
@@ -355,7 +379,8 @@ public sealed class ModulesController(
             module.Name,
             module.Description,
             module.SortOrder,
-            0,
+            directCount,
+            recursiveCount,
             module.CreatedAt));
     }
 
@@ -386,29 +411,135 @@ public sealed class ModulesController(
         }
 
         var deletedAt = DateTime.UtcNow;
+        var deletedModulesCount = 0;
+        var deletedCasesCount = 0;
 
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        var deletedCount = await db.Database.ExecuteSqlAsync($"""
-            WITH Descendants AS (
-                SELECT Id
-                FROM Modules
-                WHERE Id = {id} AND DeletedAt IS NULL
-                UNION ALL
-                SELECT m.Id
+
+        var connection = db.Database.GetDbConnection();
+        var shouldClose = connection.State != ConnectionState.Open;
+        if (shouldClose)
+        {
+            await connection.OpenAsync(ct);
+        }
+
+        try
+        {
+            await using var command = connection.CreateCommand();
+            command.Transaction = transaction.GetDbTransaction();
+            command.CommandText = """
+                DECLARE @DeletedModuleIds TABLE (Id INT PRIMARY KEY);
+
+                WITH Descendants AS (
+                    SELECT Id
+                    FROM Modules
+                    WHERE Id = @id AND DeletedAt IS NULL
+                    UNION ALL
+                    SELECT m.Id
+                    FROM Modules m
+                    INNER JOIN Descendants d ON m.ParentId = d.Id
+                    WHERE m.DeletedAt IS NULL
+                )
+                UPDATE m
+                SET m.DeletedAt = @deletedAt
+                OUTPUT INSERTED.Id INTO @DeletedModuleIds(Id)
                 FROM Modules m
-                INNER JOIN Descendants d ON m.ParentId = d.Id
-                WHERE m.DeletedAt IS NULL
-            )
-            UPDATE m
-            SET m.DeletedAt = {deletedAt}
-            FROM Modules m
-            INNER JOIN Descendants d ON m.Id = d.Id
-            OPTION (MAXRECURSION 0);
-            """, ct);
+                INNER JOIN Descendants d ON m.Id = d.Id
+                OPTION (MAXRECURSION 0);
+
+                UPDATE tc
+                SET tc.DeletedAt = @deletedAt
+                FROM TestCases tc
+                INNER JOIN @DeletedModuleIds d ON tc.ModuleId = d.Id
+                WHERE tc.DeletedAt IS NULL;
+
+                SELECT
+                    (SELECT COUNT(*) FROM @DeletedModuleIds) AS DeletedModulesCount,
+                    @@ROWCOUNT AS DeletedCasesCount;
+                """;
+
+            command.Parameters.Add(new SqlParameter("@id", SqlDbType.Int) { Value = id });
+            command.Parameters.Add(new SqlParameter("@deletedAt", SqlDbType.DateTime2) { Value = deletedAt });
+
+            await using var reader = await command.ExecuteReaderAsync(ct);
+            if (await reader.ReadAsync(ct))
+            {
+                deletedModulesCount = reader.GetInt32(0);
+                deletedCasesCount = reader.GetInt32(1);
+            }
+        }
+        finally
+        {
+            if (shouldClose)
+            {
+                await connection.CloseAsync();
+            }
+        }
 
         await transaction.CommitAsync(ct);
 
-        return Ok(new DeleteModuleResponse(deletedCount, deletedAt));
+        return Ok(new DeleteModuleResponse(deletedModulesCount, deletedAt, deletedCasesCount));
+    }
+
+    private static int PopulateRecursiveCaseCounts(ModuleTreeNodeDto node)
+    {
+        var total = node.DirectCaseCount;
+        foreach (var child in node.Children)
+        {
+            total += PopulateRecursiveCaseCounts(child);
+        }
+
+        node.CaseCount = total;
+        return total;
+    }
+
+    private async Task<(int DirectCount, int RecursiveCount)> GetModuleCountsAsync(
+        int projectId,
+        int moduleId,
+        CancellationToken ct)
+    {
+        var modules = await db.Modules
+            .AsNoTracking()
+            .Where(m => m.ProjectId == projectId)
+            .Select(m => new { m.Id, m.ParentId })
+            .ToListAsync(ct);
+
+        var childrenByParent = modules
+            .Where(m => m.ParentId.HasValue)
+            .GroupBy(m => m.ParentId!.Value)
+            .ToDictionary(g => g.Key, g => g.Select(x => x.Id).ToList());
+
+        var subtreeIds = new HashSet<int> { moduleId };
+        var stack = new Stack<int>();
+        stack.Push(moduleId);
+
+        while (stack.Count > 0)
+        {
+            var current = stack.Pop();
+            if (!childrenByParent.TryGetValue(current, out var children))
+            {
+                continue;
+            }
+
+            foreach (var childId in children)
+            {
+                if (subtreeIds.Add(childId))
+                {
+                    stack.Push(childId);
+                }
+            }
+        }
+
+        var directCounts = await db.TestCases
+            .AsNoTracking()
+            .Where(tc => tc.ProjectId == projectId && subtreeIds.Contains(tc.ModuleId))
+            .GroupBy(tc => tc.ModuleId)
+            .Select(g => new { ModuleId = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.ModuleId, x => x.Count, ct);
+
+        var direct = directCounts.GetValueOrDefault(moduleId);
+        var recursive = directCounts.Values.Sum();
+        return (direct, recursive);
     }
 
     private async Task<bool> SiblingNameExistsAsync(

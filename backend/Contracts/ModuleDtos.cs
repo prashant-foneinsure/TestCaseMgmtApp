@@ -10,7 +10,8 @@ public sealed class ModuleTreeNodeDto
     public string Name { get; init; } = string.Empty;
     public string? Description { get; init; }
     public int SortOrder { get; init; }
-    public int CaseCount { get; init; }
+    public int DirectCaseCount { get; set; }
+    public int CaseCount { get; set; }
     public DateTime CreatedAt { get; init; }
     public List<ModuleTreeNodeDto> Children { get; } = [];
 }
@@ -22,6 +23,7 @@ public sealed record ModuleDto(
     string Name,
     string? Description,
     int SortOrder,
+    int DirectCaseCount,
     int CaseCount,
     DateTime CreatedAt);
 
@@ -42,4 +44,5 @@ public sealed record MoveModuleRequest(
 
 public sealed record DeleteModuleResponse(
     int DeletedCount,
-    DateTime DeletedAt);
+    DateTime DeletedAt,
+    int DeletedCasesCount = 0);

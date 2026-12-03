@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261203075057_InitialCreate";
+    public override string LastMigrationId => "20261203094225_AddTestCaseRepository";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -140,6 +140,173 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("ProjectMembers");
             });
 
+        modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.TestCase", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("AutomationStatus")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<string>("CaseKey")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<int>("CaseNumber")
+                    .HasColumnType("int");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("CreatedByUserId")
+                    .HasColumnType("int");
+
+                b.Property<DateTime?>("DeletedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("ModuleId")
+                    .HasColumnType("int");
+
+                b.Property<string>("Preconditions")
+                    .HasMaxLength(4000)
+                    .HasColumnType("nvarchar(4000)");
+
+                b.Property<string>("Priority")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<int>("ProjectId")
+                    .HasColumnType("int");
+
+                b.Property<byte[]>("RowVersion")
+                    .IsConcurrencyToken()
+                    .IsRequired()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("rowversion");
+
+                b.Property<string>("Tags")
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)");
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(300)
+                    .HasColumnType("nvarchar(300)");
+
+                b.Property<string>("Type")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<DateTime>("UpdatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("UpdatedByUserId")
+                    .HasColumnType("int");
+
+                b.Property<int>("Version")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasDefaultValue(1);
+
+                b.HasKey("Id");
+
+                b.HasIndex("CreatedByUserId");
+
+                b.HasIndex("ModuleId");
+
+                b.HasIndex("UpdatedByUserId");
+
+                b.HasIndex("ProjectId", "CaseKey");
+
+                b.HasIndex("ProjectId", "CaseNumber")
+                    .IsUnique();
+
+                b.HasIndex("ProjectId", "ModuleId");
+
+                b.ToTable("TestCases");
+            });
+
+        modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.TestCaseHistory", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<DateTime>("ChangedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("ChangedByUserId")
+                    .HasColumnType("int");
+
+                b.Property<string>("SnapshotJson")
+                    .IsRequired()
+                    .HasColumnType("nvarchar(max)");
+
+                b.Property<string>("Summary")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<int>("TestCaseId")
+                    .HasColumnType("int");
+
+                b.Property<int>("Version")
+                    .HasColumnType("int");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ChangedByUserId");
+
+                b.HasIndex("TestCaseId", "Version");
+
+                b.ToTable("TestCaseHistory");
+            });
+
+        modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.TestStep", b =>
+            {
+                var id = b.Property<int>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
+
+                b.Property<string>("Action")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<string>("ExpectedResult")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<int>("StepNumber")
+                    .HasColumnType("int");
+
+                b.Property<int>("TestCaseId")
+                    .HasColumnType("int");
+
+                b.Property<string>("TestData")
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.HasKey("Id");
+
+                b.HasIndex("TestCaseId", "StepNumber");
+
+                b.ToTable("TestSteps");
+            });
+
         modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.User", b =>
             {
                 var id = b.Property<int>("Id")
@@ -226,9 +393,76 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("User");
             });
 
+        modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.TestCase", b =>
+            {
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.User", "CreatedByUser")
+                    .WithMany()
+                    .HasForeignKey("CreatedByUserId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.Module", "Module")
+                    .WithMany("TestCases")
+                    .HasForeignKey("ModuleId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.Project", "Project")
+                    .WithMany("TestCases")
+                    .HasForeignKey("ProjectId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.User", "UpdatedByUser")
+                    .WithMany()
+                    .HasForeignKey("UpdatedByUserId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("CreatedByUser");
+
+                b.Navigation("Module");
+
+                b.Navigation("Project");
+
+                b.Navigation("UpdatedByUser");
+            });
+
+        modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.TestCaseHistory", b =>
+            {
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.User", "ChangedByUser")
+                    .WithMany()
+                    .HasForeignKey("ChangedByUserId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.TestCase", "TestCase")
+                    .WithMany("History")
+                    .HasForeignKey("TestCaseId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("ChangedByUser");
+
+                b.Navigation("TestCase");
+            });
+
+        modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.TestStep", b =>
+            {
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.TestCase", "TestCase")
+                    .WithMany("Steps")
+                    .HasForeignKey("TestCaseId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("TestCase");
+            });
+
         modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.Module", b =>
             {
                 b.Navigation("Children");
+
+                b.Navigation("TestCases");
             });
 
         modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.Project", b =>
@@ -236,6 +470,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Members");
 
                 b.Navigation("Modules");
+
+                b.Navigation("TestCases");
+            });
+
+        modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.TestCase", b =>
+            {
+                b.Navigation("History");
+
+                b.Navigation("Steps");
             });
 
         modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.User", b =>

@@ -17,4 +17,5 @@ public sealed class Module
     public Project Project { get; set; } = null!;
     public Module? Parent { get; set; }
     public ICollection<Module> Children { get; set; } = [];
+    public ICollection<TestCase> TestCases { get; set; } = [];
 }

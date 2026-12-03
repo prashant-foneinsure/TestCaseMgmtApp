@@ -37,6 +37,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddSingleton<JwtTokenService>();
 builder.Services.AddScoped<ProjectAccessService>();
+builder.Services.AddScoped<CaseNumberService>();
 builder.Services.AddScoped<PasswordChangeRequiredFilter>();
 
 builder.Services
