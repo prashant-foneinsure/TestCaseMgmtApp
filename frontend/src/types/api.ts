@@ -2,6 +2,12 @@ export type SystemRole = 'Admin' | 'User';
 
 export type ProjectRole = 'Admin' | 'QALead' | 'Tester' | 'Viewer';
 
+export interface BulkImportRowErrorDto {
+  rowNumber: number;
+  field: string | null;
+  message: string;
+}
+
 export interface ProblemDetails {
   type?: string;
   title?: string;
@@ -9,7 +15,7 @@ export interface ProblemDetails {
   detail?: string;
   instance?: string;
   code?: string;
-  errors?: Record<string, string[]>;
+  errors?: Record<string, string[]> | BulkImportRowErrorDto[];
 }
 
 export interface LoginRequest {
@@ -336,4 +342,235 @@ export interface TestRunDetailDto {
   completedAt: string | null;
   metrics: TestRunMetricsDto;
   items: TestRunItemDto[];
+}
+
+export interface EnumCountDto {
+  key: string;
+  count: number;
+}
+
+export interface DashboardRunSummaryStatsDto {
+  totalRuns: number;
+  inProgressRuns: number;
+  completedRuns: number;
+  archivedRuns: number;
+  totalRunItems: number;
+  passedItems: number;
+  failedItems: number;
+  blockedItems: number;
+  skippedItems: number;
+  untestedItems: number;
+  overallPassRate: number;
+}
+
+export interface DashboardActivityItemDto {
+  kind: 'TestCaseChange' | 'TestRunExecution' | string;
+  timestamp: string;
+  actorUserId: number;
+  actorName: string;
+  entityId: number;
+  itemId: number | null;
+  referenceKey: string;
+  title: string;
+  summary: string;
+  status: string | null;
+}
+
+export interface ProjectDashboardDto {
+  projectId: number;
+  projectCode: string;
+  projectName: string;
+  totalModules: number;
+  totalTestCases: number;
+  casesByPriority: EnumCountDto[];
+  casesByType: EnumCountDto[];
+  casesByAutomationStatus: EnumCountDto[];
+  runStats: DashboardRunSummaryStatsDto;
+  recentRuns: TestRunSummaryDto[];
+  recentActivity: DashboardActivityItemDto[];
+}
+
+export interface DeletedProjectDto {
+  id: number;
+  code: string;
+  name: string;
+  description: string | null;
+  deletedAt: string;
+  createdAt: string;
+}
+
+export interface DeletedModuleDto {
+  id: number;
+  projectId: number;
+  parentId: number | null;
+  parentName: string | null;
+  parentIsDeleted: boolean;
+  name: string;
+  description: string | null;
+  deletedAt: string;
+  cascadeDescendantCount: number;
+  cascadeTestCaseCount: number;
+}
+
+export interface DeletedTestCaseDto {
+  id: number;
+  projectId: number;
+  moduleId: number;
+  moduleName: string;
+  moduleIsDeleted: boolean;
+  deletedWithModule: boolean;
+  caseNumber: number;
+  caseKey: string;
+  title: string;
+  priority: TestCasePriority;
+  type: TestCaseType;
+  deletedAt: string;
+  updatedByUserId: number;
+  updatedByName: string;
+}
+
+export interface DeletedTestRunDto {
+  id: number;
+  projectId: number;
+  name: string;
+  environment: string | null;
+  status: TestRunStatus;
+  createdByUserId: number;
+  createdByName: string;
+  createdAt: string;
+  deletedAt: string;
+  itemCount: number;
+}
+
+export interface ProjectTrashDto {
+  modules: DeletedModuleDto[];
+  testCases: DeletedTestCaseDto[];
+  testRuns: DeletedTestRunDto[];
+}
+
+export interface RestoreModuleRequest {
+  targetParentId?: number | null;
+  moveToRoot?: boolean;
+}
+
+export interface RestoreModuleResponse {
+  restoredModuleId: number;
+  restoredName: string;
+  restoredParentId: number | null;
+  restoredModulesCount: number;
+  restoredTestCasesCount: number;
+}
+
+export interface RestoreTestCaseRequest {
+  targetModuleId?: number | null;
+}
+
+export interface RestoreTestCaseResponse {
+  id: number;
+  caseKey: string;
+  moduleId: number;
+  title: string;
+}
+
+export interface RestoreTestRunResponse {
+  id: number;
+  name: string;
+  status: TestRunStatus;
+}
+
+export interface UserDetailDto {
+  id: number;
+  fullName: string;
+  email: string;
+  systemRole: SystemRole;
+  mustChangePassword: boolean;
+  isActive: boolean;
+  createdAt: string;
+  projectCount: number;
+}
+
+export interface CreateUserRequest {
+  fullName: string;
+  email: string;
+  temporaryPassword: string;
+  systemRole: SystemRole;
+  mustChangePassword: boolean;
+  isActive: boolean;
+}
+
+export interface UpdateUserRequest {
+  fullName: string;
+  email: string;
+  systemRole: SystemRole;
+  isActive: boolean;
+  mustChangePassword?: boolean | null;
+}
+
+export interface ResetUserPasswordRequest {
+  newTemporaryPassword: string;
+  mustChangePassword: boolean;
+}
+
+export interface ProjectMemberDto {
+  userId: number;
+  fullName: string;
+  email: string;
+  systemRole: SystemRole;
+  isActive: boolean;
+  role: ProjectRole;
+}
+
+export interface UserLookupDto {
+  id: number;
+  fullName: string;
+  email: string;
+}
+
+export interface AddProjectMemberRequest {
+  userId?: number | null;
+  email?: string | null;
+  role: ProjectRole;
+}
+
+export interface UpdateProjectMemberRoleRequest {
+  role: ProjectRole;
+}
+
+export interface BulkTestCaseItemRequest {
+  moduleId?: number | null;
+  modulePath?: string | null;
+  title: string;
+  preconditions?: string | null;
+  priority?: TestCasePriority | null;
+  type?: TestCaseType | null;
+  automationStatus?: AutomationStatus | null;
+  tags?: string[] | null;
+  steps?: TestStepRequest[] | null;
+}
+
+export interface BulkCreateTestCasesRequest {
+  items: BulkTestCaseItemRequest[];
+  defaultModuleId?: number | null;
+  createMissingModules?: boolean;
+  dryRun?: boolean;
+}
+
+export interface BulkCreatedModuleDto {
+  id: number;
+  parentId: number | null;
+  name: string;
+  path: string;
+}
+
+export interface BulkCreateTestCasesResponse {
+  dryRun: boolean;
+  isValid: boolean;
+  totalRows: number;
+  validRows: number;
+  createdCount: number;
+  modulesToCreateCount: number;
+  modulesCreatedCount: number;
+  modules: BulkCreatedModuleDto[];
+  createdCases: TestCaseSummaryDto[];
+  errors: BulkImportRowErrorDto[];
 }

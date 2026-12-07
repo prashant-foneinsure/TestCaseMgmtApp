@@ -1,4 +1,4 @@
-import type { ProblemDetails } from '../types/api';
+import type { BulkImportRowErrorDto, ProblemDetails } from '../types/api';
 
 const TOKEN_STORAGE_KEY = 'tcm_auth_token';
 
@@ -8,6 +8,7 @@ export class ApiError extends Error {
   detail?: string;
   code?: string;
   errors?: Record<string, string[]>;
+  rowErrors?: BulkImportRowErrorDto[];
 
   constructor(status: number, message: string, problem?: ProblemDetails) {
     super(message);
@@ -16,7 +17,11 @@ export class ApiError extends Error {
     this.title = problem?.title;
     this.detail = problem?.detail;
     this.code = problem?.code;
-    this.errors = problem?.errors;
+    if (Array.isArray(problem?.errors)) {
+      this.rowErrors = problem.errors;
+    } else {
+      this.errors = problem?.errors;
+    }
   }
 }
 
@@ -107,6 +112,31 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
 }
 
 export async function apiFetchBlob(path: string, signal?: AbortSignal): Promise<Blob> {
+  const response = await fetchAuthenticatedResponse(path, signal);
+  return response.blob();
+}
+
+export async function apiDownloadFile(
+  path: string,
+  fallbackFileName: string,
+  signal?: AbortSignal,
+): Promise<void> {
+  const response = await fetchAuthenticatedResponse(path, signal);
+  const blob = await response.blob();
+  const disposition = response.headers.get('content-disposition');
+  const fileName = parseContentDispositionFileName(disposition) ?? fallbackFileName;
+
+  const objectUrl = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = objectUrl;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(objectUrl);
+}
+
+async function fetchAuthenticatedResponse(path: string, signal?: AbortSignal): Promise<Response> {
   const requestHeaders = new Headers();
   const token = getStoredToken();
   if (token) {
@@ -148,7 +178,24 @@ export async function apiFetchBlob(path: string, signal?: AbortSignal): Promise<
     throw new ApiError(response.status, message, problem);
   }
 
-  return response.blob();
+  return response;
+}
+
+function parseContentDispositionFileName(disposition: string | null): string | null {
+  if (!disposition) return null;
+  const utf8Match = /filename\*=UTF-8''([^;\n]+)/i.exec(disposition);
+  if (utf8Match?.[1]) {
+    try {
+      return decodeURIComponent(utf8Match[1].trim().replace(/^["']|["']$/g, ''));
+    } catch {
+      return utf8Match[1].trim();
+    }
+  }
+  const plainMatch = /filename=([^;\n]+)/i.exec(disposition);
+  if (plainMatch?.[1]) {
+    return plainMatch[1].trim().replace(/^["']|["']$/g, '');
+  }
+  return null;
 }
 
 function extractErrorMessage(status: number, problem?: ProblemDetails, rawPayload?: unknown): string {
@@ -156,9 +203,15 @@ function extractErrorMessage(status: number, problem?: ProblemDetails, rawPayloa
     return problem.detail;
   }
   if (problem?.errors) {
-    const firstFieldErrors = Object.values(problem.errors).flat();
-    if (firstFieldErrors.length > 0) {
-      return firstFieldErrors[0];
+    if (Array.isArray(problem.errors)) {
+      if (problem.errors.length > 0 && problem.errors[0]?.message) {
+        return problem.errors[0].message;
+      }
+    } else {
+      const firstFieldErrors = Object.values(problem.errors).flat();
+      if (firstFieldErrors.length > 0) {
+        return firstFieldErrors[0];
+      }
     }
   }
   if (problem?.title) {

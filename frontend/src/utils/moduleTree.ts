@@ -78,3 +78,24 @@ export function flattenModuleTree(
   }
   return result;
 }
+
+export interface ModulePathOption {
+  id: number;
+  name: string;
+  path: string;
+}
+
+export function flattenModulePaths(
+  nodes: ModuleTreeNodeDto[],
+  parentPath = '',
+): ModulePathOption[] {
+  const result: ModulePathOption[] = [];
+  for (const node of nodes) {
+    const path = parentPath ? `${parentPath} / ${node.name}` : node.name;
+    result.push({ id: node.id, name: node.name, path });
+    if (node.children.length > 0) {
+      result.push(...flattenModulePaths(node.children, path));
+    }
+  }
+  return result;
+}

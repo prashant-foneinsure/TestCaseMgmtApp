@@ -7,6 +7,7 @@ import {
   LogOut,
   PlayCircle,
   Trash2,
+  Users,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -20,6 +21,7 @@ interface TopNavBarProps {
   currentProject?: ProjectDto | null;
   activeTab?: WorkspaceTab;
   onTabChange?: (tab: WorkspaceTab) => void;
+  onOpenProjectTeam?: () => void;
 }
 
 const WORKSPACE_TABS: { id: WorkspaceTab; label: string; icon: typeof Layers }[] = [
@@ -34,9 +36,13 @@ export function TopNavBar({
   currentProject,
   activeTab = 'repository',
   onTabChange,
+  onOpenProjectTeam,
 }: TopNavBarProps) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const isSystemAdmin = user?.systemRole === 'Admin';
+  const canOpenProjectTeam =
+    currentProject?.effectiveRole === 'Admin' || currentProject?.effectiveRole === 'QALead';
 
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -170,7 +176,31 @@ export function TopNavBar({
         )}
       </div>
 
-      <div className="relative" ref={userMenuRef}>
+      <div className="flex items-center gap-2">
+        {currentProject && onOpenProjectTeam && canOpenProjectTeam && (
+          <button
+            type="button"
+            onClick={onOpenProjectTeam}
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            title="Project Members & Settings"
+          >
+            <Users className="h-3.5 w-3.5 text-slate-500" />
+            <span className="hidden md:inline">Team</span>
+          </button>
+        )}
+
+        {isSystemAdmin && (
+          <Link
+            to="/users"
+            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            title="Manage System Users"
+          >
+            <Users className="h-3.5 w-3.5 text-indigo-600" />
+            <span className="hidden sm:inline">Users</span>
+          </Link>
+        )}
+
+        <div className="relative" ref={userMenuRef}>
         <button
           type="button"
           onClick={() => setUserMenuOpen((prev) => !prev)}
@@ -197,6 +227,16 @@ export function TopNavBar({
                 System Role: {user?.systemRole}
               </span>
             </div>
+            {isSystemAdmin && (
+              <Link
+                to="/users"
+                onClick={() => setUserMenuOpen(false)}
+                className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50"
+              >
+                <Users className="h-3.5 w-3.5 text-indigo-600" />
+                <span>Manage Users</span>
+              </Link>
+            )}
             <button
               type="button"
               onClick={() => {
@@ -210,6 +250,7 @@ export function TopNavBar({
             </button>
           </div>
         )}
+        </div>
       </div>
     </header>
   );

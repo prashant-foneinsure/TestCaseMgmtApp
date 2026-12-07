@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import { LoginPage } from './pages/LoginPage';
 import { ProjectsDashboardPage } from './pages/ProjectsDashboardPage';
 import { ProjectWorkspacePage } from './pages/ProjectWorkspacePage';
+import { UsersManagementPage } from './pages/UsersManagementPage';
 
 export function App() {
   return (
@@ -16,6 +17,14 @@ export function App() {
             element={
               <ProtectedRoute>
                 <ProjectsDashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/users"
+            element={
+              <ProtectedRoute>
+                <UsersManagementPage />
               </ProtectedRoute>
             }
           />

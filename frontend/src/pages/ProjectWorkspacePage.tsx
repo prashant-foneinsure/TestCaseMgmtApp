@@ -1,22 +1,23 @@
 import {
   AlertCircle,
   CheckCircle2,
-  LayoutDashboard,
   Loader2,
-  Trash2,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { getModuleTreeApi } from '../api/modules';
 import { getProjectByIdApi, getProjectsApi } from '../api/projects';
+import { ProjectDashboardView } from '../components/dashboard/ProjectDashboardView';
 import { TopNavBar, type WorkspaceTab } from '../components/layout/TopNavBar';
 import { DeleteModuleModal } from '../components/modules/DeleteModuleModal';
 import { ModuleFormModal } from '../components/modules/ModuleFormModal';
 import { ModuleTreeSidebar } from '../components/modules/ModuleTreeSidebar';
 import { MoveModuleModal } from '../components/modules/MoveModuleModal';
+import { ProjectMembersModal } from '../components/projects/ProjectMembersModal';
 import { TestCaseRepositoryPane } from '../components/test-cases/TestCaseRepositoryPane';
 import { TestRunsWorkspace } from '../components/test-runs/TestRunsWorkspace';
+import { ProjectTrashView } from '../components/trash/ProjectTrashView';
 import type { ModuleTreeNodeDto, ProjectDto } from '../types/api';
 import {
   collectAllModuleIds,
@@ -69,6 +70,7 @@ export function ProjectWorkspacePage() {
   const [selectedModuleId, setSelectedModuleId] = useState<number | null>(null);
   const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set());
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
+  const [isTeamModalOpen, setIsTeamModalOpen] = useState(false);
 
   const [sidebarWidth, setSidebarWidth] = useState(300);
   const isResizingRef = useRef(false);
@@ -78,6 +80,15 @@ export function ProjectWorkspacePage() {
     window.setTimeout(() => {
       setToastMessage((prev) => (prev === message ? null : prev));
     }, 3500);
+  }, []);
+
+  const refreshProjects = useCallback(async () => {
+    try {
+      const allProjects = await getProjectsApi(false);
+      setProjects(allProjects);
+    } catch {
+      // Non-fatal background refresh
+    }
   }, []);
 
   const loadTree = useCallback(async (expandRoots = false) => {
@@ -178,6 +189,7 @@ export function ProjectWorkspacePage() {
     project?.effectiveRole === 'Admin' || project?.effectiveRole === 'QALead';
   const canExecuteTestRuns = canEditTestCases;
   const canDeleteTestRuns = canDeleteTestCases;
+  const canManageTrash = canManageModules;
 
   function handleTabChange(nextTab: WorkspaceTab) {
     navigate(`/projects/${projectId}/${nextTab}`);
@@ -251,6 +263,7 @@ export function ProjectWorkspacePage() {
         currentProject={project}
         activeTab={activeTab}
         onTabChange={handleTabChange}
+        onOpenProjectTeam={() => setIsTeamModalOpen(true)}
       />
 
       {toastMessage && (
@@ -300,6 +313,7 @@ export function ProjectWorkspacePage() {
             treeVersion={treeVersion}
             breadcrumb={breadcrumb}
             selectedModule={selectedModule}
+            canManageModules={canManageModules}
             canEditTestCases={canEditTestCases}
             canDeleteTestCases={canDeleteTestCases}
             onSelectModule={setSelectedModuleId}
@@ -317,9 +331,22 @@ export function ProjectWorkspacePage() {
           onSelectRun={handleSelectRun}
           onShowToast={showToast}
         />
-      ) : (
-        <ComingSoonTabPlaceholder tab={activeTab} />
-      )}
+      ) : activeTab === 'dashboard' && project ? (
+        <ProjectDashboardView
+          project={project}
+          onNavigateTab={handleTabChange}
+          onSelectRun={(runId) => handleSelectRun(runId)}
+        />
+      ) : project ? (
+        <ProjectTrashView
+          project={project}
+          tree={tree}
+          canManageTrash={canManageTrash}
+          onRefreshTree={() => void loadTree(false)}
+          onRefreshProjects={() => void refreshProjects()}
+          onShowToast={showToast}
+        />
+      ) : null}
 
       {activeModal &&
         (activeModal.kind === 'create-root' ||
@@ -392,42 +419,22 @@ export function ProjectWorkspacePage() {
           }}
         />
       )}
-    </div>
-  );
-}
 
-function ComingSoonTabPlaceholder({ tab }: { tab: WorkspaceTab }) {
-  const config =
-    tab === 'dashboard'
-      ? {
-          icon: LayoutDashboard,
-          title: 'QA Metrics Dashboard',
-          slice: 'Coming in Slice 4',
-          description:
-            'Track execution coverage, pass/fail trends, and module health across releases.',
-        }
-      : {
-          icon: Trash2,
-          title: 'Trash Bin & Branch Restore',
-          slice: 'Coming in Slice 4',
-          description:
-            'Inspect soft-deleted modules and test cases, and restore entire branches safely.',
-        };
-
-  const Icon = config.icon;
-
-  return (
-    <div className="flex flex-1 items-center justify-center bg-slate-50 p-6">
-      <div className="max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-xs">
-        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
-          <Icon className="h-5 w-5" />
-        </div>
-        <span className="inline-block rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-700 ring-1 ring-amber-200">
-          {config.slice}
-        </span>
-        <h2 className="mt-2.5 text-sm font-semibold text-slate-900">{config.title}</h2>
-        <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{config.description}</p>
-      </div>
+      {isTeamModalOpen && project && (
+        <ProjectMembersModal
+          project={project}
+          onClose={() => setIsTeamModalOpen(false)}
+          onProjectUpdated={(updated) => {
+            setProject(updated);
+            void refreshProjects();
+          }}
+          onProjectDeleted={() => {
+            setIsTeamModalOpen(false);
+            navigate('/projects', { replace: true });
+          }}
+          onShowToast={showToast}
+        />
+      )}
     </div>
   );
 }

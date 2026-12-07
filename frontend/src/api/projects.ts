@@ -23,3 +23,9 @@ export function updateProjectApi(id: number, request: UpdateProjectRequest): Pro
     body: JSON.stringify(request),
   });
 }
+
+export function deleteProjectApi(id: number): Promise<void> {
+  return apiFetch<void>(`/api/projects/${id}`, {
+    method: 'DELETE',
+  });
+}

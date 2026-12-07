@@ -4,6 +4,8 @@ import {
   ChevronDown,
   ChevronRight,
   Copy,
+  Download,
+  FileSpreadsheet,
   FileText,
   Folder,
   FolderTree,
@@ -12,6 +14,7 @@ import {
   Loader2,
   Plus,
   Search,
+  Sparkles,
   Trash2,
   X,
 } from 'lucide-react';
@@ -19,6 +22,7 @@ import {
   useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
@@ -26,7 +30,9 @@ import { ApiError } from '../../api/client';
 import {
   cloneTestCaseApi,
   createTestCaseApi,
+  exportTestCasesApi,
   getTestCasesApi,
+  type SpreadsheetFormat,
 } from '../../api/testCases';
 import type {
   AutomationStatus,
@@ -47,6 +53,8 @@ import {
 } from '../../utils/testCaseBadges';
 import { BulkMoveTestCasesModal } from './BulkMoveTestCasesModal';
 import { DeleteTestCaseModal } from './DeleteTestCaseModal';
+import { PasteFromAiModal } from './PasteFromAiModal';
+import { SpreadsheetImportModal } from './SpreadsheetImportModal';
 import { TestCaseDrawer, type TestCaseDrawerMode } from './TestCaseDrawer';
 
 interface TestCaseRepositoryPaneProps {
@@ -55,6 +63,7 @@ interface TestCaseRepositoryPaneProps {
   treeVersion: number;
   breadcrumb: ModuleTreeNodeDto[];
   selectedModule: ModuleTreeNodeDto | null;
+  canManageModules: boolean;
   canEditTestCases: boolean;
   canDeleteTestCases: boolean;
   onSelectModule: (id: number | null) => void;
@@ -75,6 +84,7 @@ export function TestCaseRepositoryPane({
   treeVersion,
   breadcrumb,
   selectedModule,
+  canManageModules,
   canEditTestCases,
   canDeleteTestCases,
   onSelectModule,
@@ -118,6 +128,23 @@ export function TestCaseRepositoryPane({
     title: string;
   } | null>(null);
   const [cloningId, setCloningId] = useState<number | null>(null);
+
+  // Slice 4b: Export / Import / Paste from AI state
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
+  const [isImportModalOpen, setIsImportModalOpen] = useState(false);
+  const [isAiModalOpen, setIsAiModalOpen] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    function handleOutsideClick(e: MouseEvent) {
+      if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as Node)) {
+        setExportMenuOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
 
   // Debounce search input
   useEffect(() => {
@@ -445,6 +472,28 @@ export function TestCaseRepositoryPane({
     triggerReload(true);
   }
 
+  async function handleExport(format: SpreadsheetFormat) {
+    if (isExporting) return;
+    setExportMenuOpen(false);
+    setIsExporting(true);
+    try {
+      await exportTestCasesApi(project.id, format, {
+        moduleId: selectedModuleId,
+        includeDescendants,
+        search: debouncedSearch,
+        priority: priorityFilter,
+        type: typeFilter,
+        automationStatus: automationFilter,
+        tag: tagFilter,
+      });
+      onShowToast(`Exported test cases as .${format}.`);
+    } catch (err) {
+      onShowToast(err instanceof ApiError ? err.message : `Failed to export .${format}.`);
+    } finally {
+      setIsExporting(false);
+    }
+  }
+
   const defaultCreateModuleAvailable = selectedModuleId !== null || flatModules.length > 0;
 
   return (
@@ -612,7 +661,7 @@ export function TestCaseRepositoryPane({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Nested vs Folder View Toggle */}
           <div
             role="group"
@@ -646,6 +695,68 @@ export function TestCaseRepositoryPane({
               <span>Folder View</span>
             </button>
           </div>
+
+          {/* Export Menu */}
+          <div className="relative" ref={exportMenuRef}>
+            <button
+              type="button"
+              disabled={isExporting}
+              onClick={() => setExportMenuOpen((prev) => !prev)}
+              aria-expanded={exportMenuOpen}
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            >
+              {isExporting ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <Download className="h-3.5 w-3.5 text-slate-500" />
+              )}
+              <span>Export</span>
+              <ChevronDown className="h-3 w-3 text-slate-400" />
+            </button>
+
+            {exportMenuOpen && (
+              <div className="absolute right-0 z-30 mt-1 w-44 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+                <button
+                  type="button"
+                  onClick={() => void handleExport('xlsx')}
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50"
+                >
+                  <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600" />
+                  <span>Excel (.xlsx)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleExport('csv')}
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50"
+                >
+                  <FileText className="h-3.5 w-3.5 text-indigo-600" />
+                  <span>CSV (.csv)</span>
+                </button>
+              </div>
+            )}
+          </div>
+
+          {canEditTestCases && (
+            <>
+              <button
+                type="button"
+                onClick={() => setIsImportModalOpen(true)}
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              >
+                <FileSpreadsheet className="h-3.5 w-3.5 text-slate-500" />
+                <span>Import</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsAiModalOpen(true)}
+                className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Paste from AI</span>
+              </button>
+            </>
+          )}
 
           <button
             type="button"
@@ -951,6 +1062,50 @@ export function TestCaseRepositoryPane({
             });
             setDeleteTarget(null);
             onShowToast(`Deleted ${deleteTarget.caseKey}.`);
+            triggerReload(true);
+          }}
+        />
+      )}
+
+      {/* Spreadsheet Import Modal */}
+      {isImportModalOpen && (
+        <SpreadsheetImportModal
+          project={project}
+          tree={tree}
+          selectedModuleId={selectedModuleId}
+          canManageModules={canManageModules}
+          onClose={() => setIsImportModalOpen(false)}
+          onImported={(result) => {
+            setIsImportModalOpen(false);
+            const modSuffix =
+              result.modulesCreatedCount > 0
+                ? ` and created ${result.modulesCreatedCount} module${result.modulesCreatedCount === 1 ? '' : 's'}`
+                : '';
+            onShowToast(
+              `Imported ${result.createdCount} test ${result.createdCount === 1 ? 'case' : 'cases'}${modSuffix}.`,
+            );
+            triggerReload(true);
+          }}
+        />
+      )}
+
+      {/* Paste from AI Bulk Modal */}
+      {isAiModalOpen && (
+        <PasteFromAiModal
+          project={project}
+          tree={tree}
+          selectedModuleId={selectedModuleId}
+          canManageModules={canManageModules}
+          onClose={() => setIsAiModalOpen(false)}
+          onImported={(result) => {
+            setIsAiModalOpen(false);
+            const modSuffix =
+              result.modulesCreatedCount > 0
+                ? ` and created ${result.modulesCreatedCount} module${result.modulesCreatedCount === 1 ? '' : 's'}`
+                : '';
+            onShowToast(
+              `Saved ${result.createdCount} AI test ${result.createdCount === 1 ? 'case' : 'cases'}${modSuffix}.`,
+            );
             triggerReload(true);
           }}
         />
