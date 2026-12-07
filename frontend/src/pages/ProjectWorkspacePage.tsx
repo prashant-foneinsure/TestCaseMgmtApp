@@ -3,7 +3,6 @@ import {
   CheckCircle2,
   LayoutDashboard,
   Loader2,
-  PlayCircle,
   Trash2,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -17,6 +16,7 @@ import { ModuleFormModal } from '../components/modules/ModuleFormModal';
 import { ModuleTreeSidebar } from '../components/modules/ModuleTreeSidebar';
 import { MoveModuleModal } from '../components/modules/MoveModuleModal';
 import { TestCaseRepositoryPane } from '../components/test-cases/TestCaseRepositoryPane';
+import { TestRunsWorkspace } from '../components/test-runs/TestRunsWorkspace';
 import type { ModuleTreeNodeDto, ProjectDto } from '../types/api';
 import {
   collectAllModuleIds,
@@ -36,16 +36,26 @@ type ActiveModal =
 const VALID_TABS: WorkspaceTab[] = ['repository', 'runs', 'dashboard', 'trash'];
 
 export function ProjectWorkspacePage() {
-  const { projectId: rawProjectId, tab: rawTab } = useParams<{
+  const { projectId: rawProjectId, tab: rawTab, runId: rawRunId } = useParams<{
     projectId: string;
     tab?: string;
+    runId?: string;
   }>();
   const navigate = useNavigate();
 
   const projectId = Number(rawProjectId);
-  const activeTab: WorkspaceTab = VALID_TABS.includes(rawTab as WorkspaceTab)
-    ? (rawTab as WorkspaceTab)
-    : 'repository';
+  const parsedRunId = rawRunId !== undefined ? Number(rawRunId) : null;
+  const selectedRunId =
+    parsedRunId !== null && Number.isFinite(parsedRunId) && parsedRunId > 0
+      ? parsedRunId
+      : null;
+
+  const activeTab: WorkspaceTab =
+    rawRunId !== undefined
+      ? 'runs'
+      : VALID_TABS.includes(rawTab as WorkspaceTab)
+        ? (rawTab as WorkspaceTab)
+        : 'repository';
 
   const [projects, setProjects] = useState<ProjectDto[]>([]);
   const [project, setProject] = useState<ProjectDto | null>(null);
@@ -166,9 +176,19 @@ export function ProjectWorkspacePage() {
     project?.effectiveRole === 'Tester';
   const canDeleteTestCases =
     project?.effectiveRole === 'Admin' || project?.effectiveRole === 'QALead';
+  const canExecuteTestRuns = canEditTestCases;
+  const canDeleteTestRuns = canDeleteTestCases;
 
   function handleTabChange(nextTab: WorkspaceTab) {
     navigate(`/projects/${projectId}/${nextTab}`);
+  }
+
+  function handleSelectRun(nextRunId: number | null) {
+    if (nextRunId === null) {
+      navigate(`/projects/${projectId}/runs`);
+    } else {
+      navigate(`/projects/${projectId}/runs/${nextRunId}`);
+    }
   }
 
   function handleToggleExpand(id: number) {
@@ -287,6 +307,16 @@ export function ProjectWorkspacePage() {
             onShowToast={showToast}
           />
         </div>
+      ) : activeTab === 'runs' && project ? (
+        <TestRunsWorkspace
+          project={project}
+          tree={tree}
+          selectedRunId={selectedRunId}
+          canExecuteTestRuns={canExecuteTestRuns}
+          canDeleteTestRuns={canDeleteTestRuns}
+          onSelectRun={handleSelectRun}
+          onShowToast={showToast}
+        />
       ) : (
         <ComingSoonTabPlaceholder tab={activeTab} />
       )}
@@ -368,29 +398,21 @@ export function ProjectWorkspacePage() {
 
 function ComingSoonTabPlaceholder({ tab }: { tab: WorkspaceTab }) {
   const config =
-    tab === 'runs'
+    tab === 'dashboard'
       ? {
-          icon: PlayCircle,
-          title: 'Test Runs & Execution',
-          slice: 'Coming in Slice 3',
+          icon: LayoutDashboard,
+          title: 'QA Metrics Dashboard',
+          slice: 'Coming in Slice 4',
           description:
-            'Execute frozen test run snapshots, record Pass/Fail/Blocked results, and paste screenshot evidence directly.',
+            'Track execution coverage, pass/fail trends, and module health across releases.',
         }
-      : tab === 'dashboard'
-        ? {
-            icon: LayoutDashboard,
-            title: 'QA Metrics Dashboard',
-            slice: 'Coming in Slice 4',
-            description:
-              'Track execution coverage, pass/fail trends, and module health across releases.',
-          }
-        : {
-            icon: Trash2,
-            title: 'Trash Bin & Branch Restore',
-            slice: 'Coming in Slice 4',
-            description:
-              'Inspect soft-deleted modules and test cases, and restore entire branches safely.',
-          };
+      : {
+          icon: Trash2,
+          title: 'Trash Bin & Branch Restore',
+          slice: 'Coming in Slice 4',
+          description:
+            'Inspect soft-deleted modules and test cases, and restore entire branches safely.',
+        };
 
   const Icon = config.icon;
 

@@ -20,6 +20,14 @@ export function App() {
             }
           />
           <Route
+            path="/projects/:projectId/runs/:runId"
+            element={
+              <ProtectedRoute>
+                <ProjectWorkspacePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/projects/:projectId/:tab"
             element={
               <ProtectedRoute>

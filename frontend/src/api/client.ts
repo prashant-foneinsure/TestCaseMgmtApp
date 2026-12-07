@@ -56,7 +56,8 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
   const { skipAuthRedirect = false, headers, ...rest } = options;
 
   const requestHeaders = new Headers(headers);
-  if (rest.body && !requestHeaders.has('Content-Type')) {
+  const isFormData = typeof FormData !== 'undefined' && rest.body instanceof FormData;
+  if (rest.body && !isFormData && !requestHeaders.has('Content-Type')) {
     requestHeaders.set('Content-Type', 'application/json');
   }
 
@@ -103,6 +104,51 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
   }
 
   return payload as T;
+}
+
+export async function apiFetchBlob(path: string, signal?: AbortSignal): Promise<Blob> {
+  const requestHeaders = new Headers();
+  const token = getStoredToken();
+  if (token) {
+    requestHeaders.set('Authorization', `Bearer ${token}`);
+  }
+
+  const response = await fetch(path, {
+    method: 'GET',
+    headers: requestHeaders,
+    signal,
+  });
+
+  if (!response.ok) {
+    const contentType = response.headers.get('content-type') ?? '';
+    const isJson =
+      contentType.includes('application/json') || contentType.includes('application/problem+json');
+    let payload: unknown = null;
+    if (isJson) {
+      try {
+        payload = await response.json();
+      } catch {
+        payload = null;
+      }
+    } else {
+      const text = await response.text();
+      payload = text || null;
+    }
+
+    const problem =
+      typeof payload === 'object' && payload !== null ? (payload as ProblemDetails) : undefined;
+    const message = extractErrorMessage(response.status, problem, payload);
+
+    if (response.status === 401) {
+      unauthorizedHandler?.();
+    } else if (response.status === 403 && problem?.code === 'PASSWORD_CHANGE_REQUIRED') {
+      passwordChangeRequiredHandler?.();
+    }
+
+    throw new ApiError(response.status, message, problem);
+  }
+
+  return response.blob();
 }
 
 function extractErrorMessage(status: number, problem?: ProblemDetails, rawPayload?: unknown): string {
