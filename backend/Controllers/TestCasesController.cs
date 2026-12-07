@@ -16,7 +16,9 @@ namespace TestCaseMgmt.Api.Controllers;
 public sealed class TestCasesController(
     AppDbContext db,
     ProjectAccessService accessService,
-    CaseNumberService caseNumberService) : ControllerBase
+    CaseNumberService caseNumberService,
+    TestCaseBulkImportService bulkImportService,
+    TestCaseSpreadsheetService spreadsheetService) : ControllerBase
 {
     [HttpGet("api/projects/{projectId:int}/test-cases")]
     public async Task<ActionResult<IReadOnlyList<TestCaseSummaryDto>>> List(
@@ -47,71 +49,20 @@ public sealed class TestCasesController(
             return Forbid();
         }
 
-        var modules = await db.Modules
-            .AsNoTracking()
-            .Where(m => m.ProjectId == projectId)
-            .Select(m => new TestCaseHelper.ModuleNodeInfo(m.Id, m.ParentId, m.Name))
-            .ToListAsync(ct);
+        var (query, moduleNames, modulePaths, filterError) = await BuildFilteredTestCaseQueryAsync(
+            projectId,
+            moduleId,
+            includeDescendants,
+            search,
+            priority,
+            type,
+            automationStatus,
+            tag,
+            ct);
 
-        var moduleNames = modules.ToDictionary(m => m.Id, m => m.Name);
-        var modulePaths = TestCaseHelper.BuildModulePaths(modules);
-
-        var query = db.TestCases
-            .AsNoTracking()
-            .Where(tc => tc.ProjectId == projectId);
-
-        if (moduleId.HasValue)
+        if (filterError is not null)
         {
-            if (!moduleNames.ContainsKey(moduleId.Value))
-            {
-                return NotFound(new ProblemDetails
-                {
-                    Status = StatusCodes.Status404NotFound,
-                    Title = "Module not found",
-                    Detail = $"Module {moduleId.Value} was not found in project {projectId}."
-                });
-            }
-
-            if (includeDescendants)
-            {
-                var targetModuleIds = TestCaseHelper.CollectDescendantIds(moduleId.Value, modules);
-                query = query.Where(tc => targetModuleIds.Contains(tc.ModuleId));
-            }
-            else
-            {
-                query = query.Where(tc => tc.ModuleId == moduleId.Value);
-            }
-        }
-
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            var term = search.Trim().ToLowerInvariant();
-            query = query.Where(tc =>
-                tc.Title.ToLower().Contains(term) ||
-                tc.CaseKey.ToLower().Contains(term));
-        }
-
-        if (priority.HasValue)
-        {
-            query = query.Where(tc => tc.Priority == priority.Value);
-        }
-
-        if (type.HasValue)
-        {
-            query = query.Where(tc => tc.Type == type.Value);
-        }
-
-        if (automationStatus.HasValue)
-        {
-            query = query.Where(tc => tc.AutomationStatus == automationStatus.Value);
-        }
-
-        if (!string.IsNullOrWhiteSpace(tag))
-        {
-            var normalizedTag = tag.Trim().ToLowerInvariant();
-            query = query.Where(tc =>
-                tc.Tags != null &&
-                ("," + tc.Tags.ToLower() + ",").Contains("," + normalizedTag + ","));
+            return filterError;
         }
 
         var rows = await query
@@ -803,6 +754,393 @@ public sealed class TestCasesController(
             .ToListAsync(ct);
 
         return Ok(history);
+    }
+
+    [HttpPost("api/projects/{projectId:int}/test-cases/bulk")]
+    public async Task<ActionResult<BulkCreateTestCasesResponse>> BulkCreate(
+        int projectId,
+        [FromBody] BulkCreateTestCasesRequest request,
+        CancellationToken ct = default)
+    {
+        var userId = User.GetUserId();
+        if (userId is null)
+        {
+            return Unauthorized();
+        }
+
+        var access = await accessService.GetAccessAsync(projectId, userId.Value, User.GetSystemRole(), ct);
+        if (!access.ProjectExists)
+        {
+            return NotFound();
+        }
+
+        if (!access.CanEditTestCases)
+        {
+            return Forbid();
+        }
+
+        if (request.Items is null || request.Items.Count == 0)
+        {
+            return InvalidRequest("No test cases provided", "Provide at least one test case item.");
+        }
+
+        if (request.Items.Count > TestCaseBulkImportService.MaxBatchSize)
+        {
+            return InvalidRequest(
+                "Batch size exceeded",
+                $"A single bulk request cannot exceed {TestCaseBulkImportService.MaxBatchSize} test cases.");
+        }
+
+        var projectCode = await db.Projects
+            .AsNoTracking()
+            .Where(p => p.Id == projectId)
+            .Select(p => p.Code)
+            .FirstAsync(ct);
+
+        var rows = request.Items
+            .Select((item, index) => new TestCaseBulkImportService.BulkImportRowInput(index + 1, item))
+            .ToList();
+
+        var result = await bulkImportService.ExecuteAsync(
+            projectId,
+            projectCode,
+            userId.Value,
+            access.CanManageModules,
+            rows,
+            request.DefaultModuleId,
+            request.CreateMissingModules,
+            request.DryRun,
+            ct: ct);
+
+        if (request.DryRun)
+        {
+            return Ok(result);
+        }
+
+        if (!result.IsValid)
+        {
+            return BulkValidationFailed(result);
+        }
+
+        return Created($"/api/projects/{projectId}/test-cases", result);
+    }
+
+    [HttpGet("api/projects/{projectId:int}/test-cases/export")]
+    public async Task<IActionResult> Export(
+        int projectId,
+        [FromQuery] string format = "xlsx",
+        [FromQuery] int? moduleId = null,
+        [FromQuery] bool includeDescendants = true,
+        [FromQuery] string? search = null,
+        [FromQuery] TestCasePriority? priority = null,
+        [FromQuery] TestCaseType? type = null,
+        [FromQuery] AutomationStatus? automationStatus = null,
+        [FromQuery] string? tag = null,
+        CancellationToken ct = default)
+    {
+        var userId = User.GetUserId();
+        if (userId is null)
+        {
+            return Unauthorized();
+        }
+
+        var access = await accessService.GetAccessAsync(projectId, userId.Value, User.GetSystemRole(), ct);
+        if (!access.ProjectExists)
+        {
+            return NotFound();
+        }
+
+        if (!access.HasReadAccess)
+        {
+            return Forbid();
+        }
+
+        var normalizedFormat = format.Trim().ToLowerInvariant();
+        if (normalizedFormat is not ("xlsx" or "csv"))
+        {
+            return InvalidRequest("Unsupported export format", "Supported formats are 'xlsx' and 'csv'.");
+        }
+
+        var (query, _, modulePaths, filterError) = await BuildFilteredTestCaseQueryAsync(
+            projectId,
+            moduleId,
+            includeDescendants,
+            search,
+            priority,
+            type,
+            automationStatus,
+            tag,
+            ct);
+
+        if (filterError is not null)
+        {
+            return filterError;
+        }
+
+        var projectCode = await db.Projects
+            .AsNoTracking()
+            .Where(p => p.Id == projectId)
+            .Select(p => p.Code)
+            .FirstAsync(ct);
+
+        var testCases = await query
+            .Include(tc => tc.Steps.OrderBy(s => s.StepNumber))
+            .OrderBy(tc => tc.CaseNumber)
+            .ToListAsync(ct);
+
+        var exportRows = spreadsheetService.BuildExportRows(testCases, modulePaths);
+        var timestamp = DateTime.UtcNow.ToString("yyyyMMdd_HHmm");
+
+        if (normalizedFormat == "csv")
+        {
+            var csvBytes = spreadsheetService.ExportCsv(exportRows);
+            return File(csvBytes, "text/csv; charset=utf-8", $"{projectCode}_test_cases_{timestamp}.csv");
+        }
+
+        var xlsxBytes = spreadsheetService.ExportXlsx(exportRows, $"{projectCode} Test Cases");
+        return File(
+            xlsxBytes,
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            $"{projectCode}_test_cases_{timestamp}.xlsx");
+    }
+
+    [HttpGet("api/projects/{projectId:int}/test-cases/import-template")]
+    public async Task<IActionResult> DownloadImportTemplate(
+        int projectId,
+        [FromQuery] string format = "xlsx",
+        CancellationToken ct = default)
+    {
+        var userId = User.GetUserId();
+        if (userId is null)
+        {
+            return Unauthorized();
+        }
+
+        var access = await accessService.GetAccessAsync(projectId, userId.Value, User.GetSystemRole(), ct);
+        if (!access.ProjectExists)
+        {
+            return NotFound();
+        }
+
+        if (!access.HasReadAccess)
+        {
+            return Forbid();
+        }
+
+        var normalizedFormat = format.Trim().ToLowerInvariant();
+        if (normalizedFormat is not ("xlsx" or "csv"))
+        {
+            return InvalidRequest("Unsupported template format", "Supported formats are 'xlsx' and 'csv'.");
+        }
+
+        var templateRows = spreadsheetService.BuildTemplateRows();
+        if (normalizedFormat == "csv")
+        {
+            var csvBytes = spreadsheetService.ExportCsv(templateRows);
+            return File(csvBytes, "text/csv; charset=utf-8", "test_cases_import_template.csv");
+        }
+
+        var xlsxBytes = spreadsheetService.ExportXlsx(templateRows, "TestCases");
+        return File(
+            xlsxBytes,
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "test_cases_import_template.xlsx");
+    }
+
+    [HttpPost("api/projects/{projectId:int}/test-cases/import")]
+    [RequestSizeLimit(10 * 1024 * 1024)]
+    public async Task<ActionResult<BulkCreateTestCasesResponse>> ImportSpreadsheet(
+        int projectId,
+        IFormFile? file,
+        [FromQuery] int? defaultModuleId = null,
+        [FromQuery] bool createMissingModules = true,
+        [FromQuery] bool dryRun = false,
+        CancellationToken ct = default)
+    {
+        var userId = User.GetUserId();
+        if (userId is null)
+        {
+            return Unauthorized();
+        }
+
+        var access = await accessService.GetAccessAsync(projectId, userId.Value, User.GetSystemRole(), ct);
+        if (!access.ProjectExists)
+        {
+            return NotFound();
+        }
+
+        if (!access.CanEditTestCases)
+        {
+            return Forbid();
+        }
+
+        if (file is null || file.Length == 0)
+        {
+            return InvalidRequest("Spreadsheet file required", "Upload a non-empty .xlsx or .csv file.");
+        }
+
+        if (file.Length > 10 * 1024 * 1024)
+        {
+            return InvalidRequest("File too large", "Uploaded spreadsheet cannot exceed 10 MB.");
+        }
+
+        var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+        if (extension is not (".xlsx" or ".csv"))
+        {
+            return InvalidRequest("Unsupported file type", "Only .xlsx and .csv files are supported.");
+        }
+
+        TestCaseSpreadsheetService.SpreadsheetParseResult parsed;
+        try
+        {
+            await using var stream = file.OpenReadStream();
+            parsed = extension == ".xlsx"
+                ? spreadsheetService.ParseXlsx(stream)
+                : spreadsheetService.ParseCsv(stream);
+        }
+        catch (Exception ex) when (ex is InvalidDataException or FormatException or IOException)
+        {
+            return InvalidRequest("Invalid spreadsheet file", $"Could not parse uploaded {extension} file: {ex.Message}");
+        }
+
+        if (parsed.Cases.Count > TestCaseBulkImportService.MaxBatchSize)
+        {
+            return InvalidRequest(
+                "Batch size exceeded",
+                $"A single spreadsheet import cannot exceed {TestCaseBulkImportService.MaxBatchSize} test cases.");
+        }
+
+        var projectCode = await db.Projects
+            .AsNoTracking()
+            .Where(p => p.Id == projectId)
+            .Select(p => p.Code)
+            .FirstAsync(ct);
+
+        var result = await bulkImportService.ExecuteAsync(
+            projectId,
+            projectCode,
+            userId.Value,
+            access.CanManageModules,
+            parsed.Cases,
+            defaultModuleId,
+            createMissingModules,
+            dryRun,
+            parsed.Errors,
+            parsed.TotalDataRows,
+            ct);
+
+        if (dryRun)
+        {
+            return Ok(result);
+        }
+
+        if (!result.IsValid)
+        {
+            return BulkValidationFailed(result);
+        }
+
+        return Created($"/api/projects/{projectId}/test-cases", result);
+    }
+
+    private async Task<(
+        IQueryable<TestCase> Query,
+        Dictionary<int, string> ModuleNames,
+        Dictionary<int, string> ModulePaths,
+        ActionResult? Error)> BuildFilteredTestCaseQueryAsync(
+        int projectId,
+        int? moduleId,
+        bool includeDescendants,
+        string? search,
+        TestCasePriority? priority,
+        TestCaseType? type,
+        AutomationStatus? automationStatus,
+        string? tag,
+        CancellationToken ct)
+    {
+        var modules = await db.Modules
+            .AsNoTracking()
+            .Where(m => m.ProjectId == projectId)
+            .Select(m => new TestCaseHelper.ModuleNodeInfo(m.Id, m.ParentId, m.Name))
+            .ToListAsync(ct);
+
+        var moduleNames = modules.ToDictionary(m => m.Id, m => m.Name);
+        var modulePaths = TestCaseHelper.BuildModulePaths(modules);
+
+        var query = db.TestCases
+            .AsNoTracking()
+            .Where(tc => tc.ProjectId == projectId);
+
+        if (moduleId.HasValue)
+        {
+            if (!moduleNames.ContainsKey(moduleId.Value))
+            {
+                return (
+                    query,
+                    moduleNames,
+                    modulePaths,
+                    NotFound(new ProblemDetails
+                    {
+                        Status = StatusCodes.Status404NotFound,
+                        Title = "Module not found",
+                        Detail = $"Module {moduleId.Value} was not found in project {projectId}."
+                    }));
+            }
+
+            if (includeDescendants)
+            {
+                var targetModuleIds = TestCaseHelper.CollectDescendantIds(moduleId.Value, modules);
+                query = query.Where(tc => targetModuleIds.Contains(tc.ModuleId));
+            }
+            else
+            {
+                query = query.Where(tc => tc.ModuleId == moduleId.Value);
+            }
+        }
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim().ToLowerInvariant();
+            query = query.Where(tc =>
+                tc.Title.ToLower().Contains(term) ||
+                tc.CaseKey.ToLower().Contains(term));
+        }
+
+        if (priority.HasValue)
+        {
+            query = query.Where(tc => tc.Priority == priority.Value);
+        }
+
+        if (type.HasValue)
+        {
+            query = query.Where(tc => tc.Type == type.Value);
+        }
+
+        if (automationStatus.HasValue)
+        {
+            query = query.Where(tc => tc.AutomationStatus == automationStatus.Value);
+        }
+
+        if (!string.IsNullOrWhiteSpace(tag))
+        {
+            var normalizedTag = tag.Trim().ToLowerInvariant();
+            query = query.Where(tc =>
+                tc.Tags != null &&
+                ("," + tc.Tags.ToLower() + ",").Contains("," + normalizedTag + ","));
+        }
+
+        return (query, moduleNames, modulePaths, null);
+    }
+
+    private static BadRequestObjectResult BulkValidationFailed(BulkCreateTestCasesResponse result)
+    {
+        var problem = new ProblemDetails
+        {
+            Status = StatusCodes.Status400BadRequest,
+            Title = "Bulk import validation failed",
+            Detail = $"{result.Errors.Count} validation error(s) found. Fix the reported rows and retry."
+        };
+        problem.Extensions["errors"] = result.Errors;
+        return new BadRequestObjectResult(problem);
     }
 
     private async Task<ActionResult?> ValidateModuleInProjectAsync(int projectId, int moduleId, CancellationToken ct)

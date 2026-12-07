@@ -512,20 +512,26 @@ public sealed class TestCaseSpreadsheetService
         RawSpreadsheetRow row,
         List<BulkImportRowErrorDto> errors)
     {
+        var hasError = false;
         if (string.IsNullOrWhiteSpace(row.StepAction))
         {
             errors.Add(new BulkImportRowErrorDto(row.RowNumber, "StepAction", "StepAction is required when adding a test step."));
+            hasError = true;
         }
 
         if (string.IsNullOrWhiteSpace(row.StepExpectedResult))
         {
             errors.Add(new BulkImportRowErrorDto(row.RowNumber, "StepExpectedResult", "StepExpectedResult is required when adding a test step."));
+            hasError = true;
         }
 
-        currentCase.Steps.Add(new TestStepRequest(
-            row.StepAction,
-            string.IsNullOrWhiteSpace(row.StepTestData) ? null : row.StepTestData,
-            row.StepExpectedResult));
+        if (!hasError)
+        {
+            currentCase.Steps.Add(new TestStepRequest(
+                row.StepAction,
+                string.IsNullOrWhiteSpace(row.StepTestData) ? null : row.StepTestData,
+                row.StepExpectedResult));
+        }
     }
 
     private static TEnum? ParseOptionalEnum<TEnum>(

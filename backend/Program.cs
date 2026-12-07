@@ -47,6 +47,8 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddSingleton<JwtTokenService>();
 builder.Services.AddScoped<ProjectAccessService>();
 builder.Services.AddScoped<CaseNumberService>();
+builder.Services.AddScoped<TestCaseBulkImportService>();
+builder.Services.AddScoped<TestCaseSpreadsheetService>();
 builder.Services.AddSingleton<AttachmentStorageService>();
 builder.Services.AddScoped<PasswordChangeRequiredFilter>();
 
