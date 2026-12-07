@@ -53,3 +53,25 @@ public enum AutomationStatus
     Automated = 2,
     ToBeAutomated = 3
 }
+
+/// <summary>
+/// Lifecycle status of a test execution run.
+/// </summary>
+public enum TestRunStatus
+{
+    InProgress = 1,
+    Completed = 2,
+    Archived = 3
+}
+
+/// <summary>
+/// Execution outcome for an individual test run item.
+/// </summary>
+public enum TestRunItemStatus
+{
+    Untested = 1,
+    Passed = 2,
+    Failed = 3,
+    Blocked = 4,
+    Skipped = 5
+}

@@ -15,6 +15,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<TestCase> TestCases => Set<TestCase>();
     public DbSet<TestStep> TestSteps => Set<TestStep>();
     public DbSet<TestCaseHistory> TestCaseHistory => Set<TestCaseHistory>();
+    public DbSet<TestRun> TestRuns => Set<TestRun>();
+    public DbSet<TestRunItem> TestRunItems => Set<TestRunItem>();
+    public DbSet<TestRunAttachment> TestRunAttachments => Set<TestRunAttachment>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -215,6 +218,108 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
                 h.TestCase.DeletedAt == null &&
                 h.TestCase.Module.DeletedAt == null &&
                 h.TestCase.Project.DeletedAt == null);
+        });
+
+        modelBuilder.Entity<TestRun>(entity =>
+        {
+            entity.ToTable("TestRuns");
+            entity.HasKey(r => r.Id);
+
+            entity.Property(r => r.Name).IsRequired().HasMaxLength(200);
+            entity.Property(r => r.Description).HasMaxLength(2000);
+            entity.Property(r => r.Environment).HasMaxLength(100);
+            entity.Property(r => r.Status)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasMaxLength(32);
+            entity.Property(r => r.CreatedAt).IsRequired();
+
+            entity.HasOne(r => r.Project)
+                .WithMany(p => p.TestRuns)
+                .HasForeignKey(r => r.ProjectId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(r => r.CreatedByUser)
+                .WithMany()
+                .HasForeignKey(r => r.CreatedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(r => new { r.ProjectId, r.CreatedAt });
+            entity.HasIndex(r => new { r.ProjectId, r.Status });
+
+            entity.HasQueryFilter(r => r.DeletedAt == null && r.Project.DeletedAt == null);
+        });
+
+        modelBuilder.Entity<TestRunItem>(entity =>
+        {
+            entity.ToTable("TestRunItems");
+            entity.HasKey(i => i.Id);
+
+            entity.Property(i => i.ModulePathSnapshot).IsRequired().HasMaxLength(1000);
+            entity.Property(i => i.CaseKeySnapshot).IsRequired().HasMaxLength(32);
+            entity.Property(i => i.TitleSnapshot).IsRequired().HasMaxLength(300);
+            entity.Property(i => i.PreconditionsSnapshot).HasMaxLength(4000);
+            entity.Property(i => i.StepsJsonSnapshot).IsRequired();
+            entity.Property(i => i.PrioritySnapshot)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasMaxLength(32);
+            entity.Property(i => i.Status)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasMaxLength(32);
+            entity.Property(i => i.Comment).HasMaxLength(4000);
+
+            entity.HasOne(i => i.TestRun)
+                .WithMany(r => r.Items)
+                .HasForeignKey(i => i.TestRunId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(i => i.TestCase)
+                .WithMany()
+                .HasForeignKey(i => i.TestCaseId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(i => i.ExecutedByUser)
+                .WithMany()
+                .HasForeignKey(i => i.ExecutedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(i => new { i.TestRunId, i.Status });
+            entity.HasIndex(i => i.TestCaseId);
+
+            // Only filter by TestRun/Project soft-delete so frozen snapshots remain visible even if the source TestCase is deleted.
+            entity.HasQueryFilter(i =>
+                i.TestRun.DeletedAt == null &&
+                i.TestRun.Project.DeletedAt == null);
+        });
+
+        modelBuilder.Entity<TestRunAttachment>(entity =>
+        {
+            entity.ToTable("TestRunAttachments");
+            entity.HasKey(a => a.Id);
+
+            entity.Property(a => a.OriginalFileName).IsRequired().HasMaxLength(260);
+            entity.Property(a => a.StoredFileName).IsRequired().HasMaxLength(128);
+            entity.Property(a => a.ContentType).IsRequired().HasMaxLength(100);
+            entity.Property(a => a.SizeBytes).IsRequired();
+            entity.Property(a => a.UploadedAt).IsRequired();
+
+            entity.HasOne(a => a.TestRunItem)
+                .WithMany(i => i.Attachments)
+                .HasForeignKey(a => a.TestRunItemId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(a => a.UploadedByUser)
+                .WithMany()
+                .HasForeignKey(a => a.UploadedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(a => a.TestRunItemId);
+
+            entity.HasQueryFilter(a =>
+                a.TestRunItem.TestRun.DeletedAt == null &&
+                a.TestRunItem.TestRun.Project.DeletedAt == null);
         });
     }
 }

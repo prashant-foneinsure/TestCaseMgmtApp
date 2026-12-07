@@ -29,7 +29,16 @@ if (string.IsNullOrWhiteSpace(jwtOptions.SecretKey) || Encoding.UTF8.GetByteCoun
         "Jwt:SecretKey is missing or shorter than 32 bytes. Configure a strong secret in appsettings.Development.json or environment variables.");
 }
 
+var storageSection = builder.Configuration.GetSection(StorageOptions.SectionName);
+var storageOptions = storageSection.Get<StorageOptions>() ?? new StorageOptions();
+if (string.IsNullOrWhiteSpace(storageOptions.UploadsPath))
+{
+    throw new InvalidOperationException(
+        "Storage:UploadsPath is not configured. Set it in appsettings.Development.json or environment variables.");
+}
+
 builder.Services.Configure<JwtOptions>(jwtSection);
+builder.Services.Configure<StorageOptions>(storageSection);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(connectionString));
@@ -38,6 +47,7 @@ builder.Services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddSingleton<JwtTokenService>();
 builder.Services.AddScoped<ProjectAccessService>();
 builder.Services.AddScoped<CaseNumberService>();
+builder.Services.AddSingleton<AttachmentStorageService>();
 builder.Services.AddScoped<PasswordChangeRequiredFilter>();
 
 builder.Services

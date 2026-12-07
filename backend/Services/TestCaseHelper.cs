@@ -160,6 +160,27 @@ public static class TestCaseHelper
         return JsonSerializer.Serialize(snapshot, SnapshotJsonOptions);
     }
 
+    public static string BuildStepsSnapshotJson(IReadOnlyList<TestStep> orderedSteps)
+    {
+        var steps = orderedSteps.Select(s => new TestRunStepSnapshotDto(
+            s.StepNumber,
+            s.Action,
+            s.TestData,
+            s.ExpectedResult));
+
+        return JsonSerializer.Serialize(steps, SnapshotJsonOptions);
+    }
+
+    public static IReadOnlyList<TestRunStepSnapshotDto> ParseStepsSnapshotJson(string? stepsJson)
+    {
+        if (string.IsNullOrWhiteSpace(stepsJson))
+        {
+            return [];
+        }
+
+        return JsonSerializer.Deserialize<List<TestRunStepSnapshotDto>>(stepsJson, SnapshotJsonOptions) ?? [];
+    }
+
     public static string BuildUpdateSummary(
         int oldModuleId,
         int newModuleId,

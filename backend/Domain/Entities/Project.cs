@@ -17,4 +17,5 @@ public sealed class Project
     public ICollection<ProjectMember> Members { get; set; } = [];
     public ICollection<Module> Modules { get; set; } = [];
     public ICollection<TestCase> TestCases { get; set; } = [];
+    public ICollection<TestRun> TestRuns { get; set; } = [];
 }
