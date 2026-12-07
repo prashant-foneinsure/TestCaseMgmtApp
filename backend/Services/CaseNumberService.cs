@@ -11,11 +11,31 @@ namespace TestCaseMgmt.Api.Services;
 /// </summary>
 public sealed class CaseNumberService(AppDbContext db)
 {
-    public async Task<(int CaseNumber, string CaseKey)> AllocateNextCaseKeyAsync(
+    public Task<(int CaseNumber, string CaseKey)> AllocateNextCaseKeyAsync(
         int projectId,
         string projectCode,
+        CancellationToken ct = default) =>
+        AllocateSingleAsync(projectId, projectCode, ct);
+
+    private async Task<(int CaseNumber, string CaseKey)> AllocateSingleAsync(
+        int projectId,
+        string projectCode,
+        CancellationToken ct)
+    {
+        var startNumber = await AllocateCaseNumberRangeAsync(projectId, 1, ct);
+        return (startNumber, $"{projectCode}-{startNumber}");
+    }
+
+    public async Task<int> AllocateCaseNumberRangeAsync(
+        int projectId,
+        int count,
         CancellationToken ct = default)
     {
+        if (count <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(count), "Count must be greater than zero.");
+        }
+
         var connection = db.Database.GetDbConnection();
         var shouldClose = connection.State != ConnectionState.Open;
         if (shouldClose)
@@ -29,12 +49,13 @@ public sealed class CaseNumberService(AppDbContext db)
             command.Transaction = db.Database.CurrentTransaction?.GetDbTransaction();
             command.CommandText = """
                 UPDATE Projects
-                SET NextCaseNumber = NextCaseNumber + 1
+                SET NextCaseNumber = NextCaseNumber + @count
                 OUTPUT DELETED.NextCaseNumber
                 WHERE Id = @projectId AND DeletedAt IS NULL;
                 """;
 
             command.Parameters.Add(new SqlParameter("@projectId", SqlDbType.Int) { Value = projectId });
+            command.Parameters.Add(new SqlParameter("@count", SqlDbType.Int) { Value = count });
 
             var result = await command.ExecuteScalarAsync(ct);
             if (result is null || result == DBNull.Value)
@@ -42,8 +63,7 @@ public sealed class CaseNumberService(AppDbContext db)
                 throw new InvalidOperationException($"Project {projectId} was not found or is deleted.");
             }
 
-            var caseNumber = Convert.ToInt32(result);
-            return (caseNumber, $"{projectCode}-{caseNumber}");
+            return Convert.ToInt32(result);
         }
         finally
         {
