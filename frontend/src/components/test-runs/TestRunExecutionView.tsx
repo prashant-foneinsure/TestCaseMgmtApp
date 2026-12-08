@@ -958,7 +958,7 @@ export function TestRunExecutionView({
                                 {step.testData || <span className="text-slate-400">—</span>}
                               </td>
                               <td className="px-3 py-2.5 whitespace-pre-wrap text-slate-800">
-                                {step.expectedResult}
+                                {step.expectedResult || <span className="text-slate-400">—</span>}
                               </td>
                             </tr>
                           ))}

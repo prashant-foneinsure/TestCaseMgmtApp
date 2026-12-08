@@ -6,7 +6,7 @@ namespace TestCaseMgmt.Api.Contracts;
 public sealed record TestStepRequest(
     [Required, MaxLength(2000)] string Action,
     [MaxLength(2000)] string? TestData,
-    [Required, MaxLength(2000)] string ExpectedResult);
+    [MaxLength(2000)] string? ExpectedResult = null);
 
 public sealed record TestStepDto(
     int Id,

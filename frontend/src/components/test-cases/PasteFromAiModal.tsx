@@ -148,7 +148,7 @@ export function PasteFromAiModal({
       '  "automationStatus": "Manual | Automated | ToBeAutomated",',
       '  "tags": ["tag1", "tag2"],',
       '  "steps": [',
-      '    { "action": "Step action", "testData": "Optional data or null", "expectedResult": "Expected outcome" }',
+      '    { "action": "Step action", "testData": "Optional data or null", "expectedResult": "Optional expected outcome or empty string" }',
       '  ]',
       '}',
       '',
@@ -614,7 +614,9 @@ export function PasteFromAiModal({
                                     <td className="py-1.5 pr-2 font-mono text-slate-500">
                                       {s.testData || '—'}
                                     </td>
-                                    <td className="py-1.5 text-slate-700">{s.expectedResult}</td>
+                                    <td className="py-1.5 text-slate-700">
+                                      {s.expectedResult || '—'}
+                                    </td>
                                   </tr>
                                 ))}
                               </tbody>
@@ -803,8 +805,8 @@ function parseAiBulkJson(raw: string): { items: ParsedAiCaseDraft[]; error: stri
           typeof stepObj.testData === 'string' && stepObj.testData.trim().length > 0
             ? stepObj.testData.trim()
             : null;
-        if (!action || !expectedResult) {
-          stepWarning = `Step ${sIdx + 1} is missing action or expectedResult.`;
+        if (!action) {
+          stepWarning = `Step ${sIdx + 1} is missing action.`;
         }
         steps.push({ action, testData, expectedResult });
       });

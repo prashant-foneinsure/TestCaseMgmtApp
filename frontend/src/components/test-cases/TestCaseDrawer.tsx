@@ -382,10 +382,6 @@ export function TestCaseDrawer({
         setFormError(`Step ${i + 1}: Action is required.`);
         return;
       }
-      if (!steps[i].expectedResult.trim()) {
-        setFormError(`Step ${i + 1}: Expected Result is required.`);
-        return;
-      }
     }
 
     // Include any uncommitted tag draft cleanly
@@ -962,7 +958,7 @@ export function TestCaseDrawer({
                             </div>
                             <div>
                               <label className="mb-0.5 block text-[11px] font-medium text-slate-600">
-                                Expected Result <span className="text-red-500">*</span>
+                                Expected Result
                               </label>
                               <textarea
                                 rows={2}
@@ -976,7 +972,7 @@ export function TestCaseDrawer({
                                     e.target.value,
                                   )
                                 }
-                                placeholder="Expected system response..."
+                                placeholder="Optional expected system response..."
                                 className="w-full rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100 disabled:text-slate-600"
                               />
                             </div>

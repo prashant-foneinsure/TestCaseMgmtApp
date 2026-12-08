@@ -519,18 +519,12 @@ public sealed class TestCaseSpreadsheetService
             hasError = true;
         }
 
-        if (string.IsNullOrWhiteSpace(row.StepExpectedResult))
-        {
-            errors.Add(new BulkImportRowErrorDto(row.RowNumber, "StepExpectedResult", "StepExpectedResult is required when adding a test step."));
-            hasError = true;
-        }
-
         if (!hasError)
         {
             currentCase.Steps.Add(new TestStepRequest(
                 row.StepAction,
                 string.IsNullOrWhiteSpace(row.StepTestData) ? null : row.StepTestData,
-                row.StepExpectedResult));
+                string.IsNullOrWhiteSpace(row.StepExpectedResult) ? string.Empty : row.StepExpectedResult));
         }
     }
 

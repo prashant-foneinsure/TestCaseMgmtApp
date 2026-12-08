@@ -1,4 +1,4 @@
-﻿export type SystemRole = 'Admin' | 'User';
+export type SystemRole = 'Admin' | 'User';
 
 export type ProjectRole = 'Admin' | 'QALead' | 'Tester' | 'Viewer';
 
@@ -133,7 +133,7 @@ export type AutomationStatus = 'Manual' | 'Automated' | 'ToBeAutomated';
 export interface TestStepRequest {
   action: string;
   testData: string | null;
-  expectedResult: string;
+  expectedResult?: string | null;
 }
 
 export interface TestStepDto {

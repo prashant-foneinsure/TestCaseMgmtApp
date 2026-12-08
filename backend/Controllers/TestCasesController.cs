@@ -1210,17 +1210,14 @@ public sealed class TestCasesController(
         for (var i = 0; i < rawSteps.Count; i++)
         {
             var raw = rawSteps[i];
-            var action = raw.Action.Trim();
-            var expected = raw.ExpectedResult.Trim();
+            var action = raw.Action?.Trim() ?? string.Empty;
+            var expected = string.IsNullOrWhiteSpace(raw.ExpectedResult)
+                ? string.Empty
+                : raw.ExpectedResult.Trim();
 
             if (string.IsNullOrWhiteSpace(action))
             {
                 return (steps, InvalidRequest("Invalid test step", $"Step {i + 1} action is required."));
-            }
-
-            if (string.IsNullOrWhiteSpace(expected))
-            {
-                return (steps, InvalidRequest("Invalid test step", $"Step {i + 1} expected result is required."));
             }
 
             var testData = string.IsNullOrWhiteSpace(raw.TestData) ? null : raw.TestData.Trim();

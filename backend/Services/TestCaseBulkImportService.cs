@@ -156,15 +156,7 @@ public sealed class TestCaseBulkImportService(
                         rowHasError = true;
                     }
 
-                    if (string.IsNullOrWhiteSpace(expected))
-                    {
-                        errors.Add(new BulkImportRowErrorDto(
-                            row.RowNumber,
-                            $"Steps[{sIdx + 1}].ExpectedResult",
-                            $"Step {sIdx + 1} expected result is required."));
-                        rowHasError = true;
-                    }
-                    else if (expected.Length > 2000)
+                    if (expected.Length > 2000)
                     {
                         errors.Add(new BulkImportRowErrorDto(
                             row.RowNumber,
