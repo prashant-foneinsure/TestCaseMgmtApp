@@ -1,4 +1,4 @@
-import {
+﻿import {
   Check,
   ChevronDown,
   FolderGit2,
@@ -222,7 +222,7 @@ export function TopNavBar({
           <div className="absolute right-0 z-40 mt-1.5 w-60 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
             <div className="border-b border-slate-100 px-3.5 py-2.5">
               <p className="truncate text-xs font-semibold text-slate-900">{user?.fullName}</p>
-              <p className="truncate text-[11px] text-slate-500">{user?.email}</p>
+              <p className="truncate text-[11px] text-slate-500">{user?.username}{user?.email ? ' (' + user.email + ')' : ''}</p>
               <span className="mt-1.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
                 System Role: {user?.systemRole}
               </span>
@@ -255,3 +255,6 @@ export function TopNavBar({
     </header>
   );
 }
+
+
+

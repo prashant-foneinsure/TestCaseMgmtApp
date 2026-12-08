@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -22,10 +22,10 @@ public sealed class AuthController(
     [AllowAnonymous]
     public async Task<ActionResult<AuthResponse>> Login([FromBody] LoginRequest request, CancellationToken ct)
     {
-        var normalizedEmail = request.Email.Trim().ToLowerInvariant();
+        var normalizedUsername = request.Username.Trim();
 
         var user = await db.Users
-            .FirstOrDefaultAsync(u => u.Email.ToLower() == normalizedEmail, ct);
+            .FirstOrDefaultAsync(u => u.Username.ToLower() == normalizedUsername.ToLower(), ct);
 
         if (user is null || !user.IsActive)
         {
@@ -33,7 +33,7 @@ public sealed class AuthController(
             {
                 Status = StatusCodes.Status401Unauthorized,
                 Title = "Invalid credentials",
-                Detail = "Invalid email or password."
+                Detail = "Invalid username or password."
             });
         }
 
@@ -44,7 +44,7 @@ public sealed class AuthController(
             {
                 Status = StatusCodes.Status401Unauthorized,
                 Title = "Invalid credentials",
-                Detail = "Invalid email or password."
+                Detail = "Invalid username or password."
             });
         }
 
@@ -121,6 +121,7 @@ public sealed class AuthController(
             .Select(u => new UserSummaryDto(
                 u.Id,
                 u.FullName,
+                u.Username,
                 u.Email,
                 u.SystemRole,
                 u.MustChangePassword,
@@ -140,6 +141,7 @@ public sealed class AuthController(
             new UserSummaryDto(
                 user.Id,
                 user.FullName,
+                user.Username,
                 user.Email,
                 user.SystemRole,
                 user.MustChangePassword,

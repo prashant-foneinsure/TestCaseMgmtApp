@@ -1,4 +1,4 @@
-export type SystemRole = 'Admin' | 'User';
+﻿export type SystemRole = 'Admin' | 'User';
 
 export type ProjectRole = 'Admin' | 'QALead' | 'Tester' | 'Viewer';
 
@@ -19,7 +19,7 @@ export interface ProblemDetails {
 }
 
 export interface LoginRequest {
-  email: string;
+  username: string;
   password: string;
 }
 
@@ -31,7 +31,8 @@ export interface ChangePasswordRequest {
 export interface UserSummaryDto {
   id: number;
   fullName: string;
-  email: string;
+  username: string;
+  email?: string | null;
   systemRole: SystemRole;
   mustChangePassword: boolean;
   isActive: boolean;
@@ -481,7 +482,8 @@ export interface RestoreTestRunResponse {
 export interface UserDetailDto {
   id: number;
   fullName: string;
-  email: string;
+  username: string;
+  email?: string | null;
   systemRole: SystemRole;
   mustChangePassword: boolean;
   isActive: boolean;
@@ -491,7 +493,8 @@ export interface UserDetailDto {
 
 export interface CreateUserRequest {
   fullName: string;
-  email: string;
+  username: string;
+  email?: string | null;
   temporaryPassword: string;
   systemRole: SystemRole;
   mustChangePassword: boolean;
@@ -500,7 +503,8 @@ export interface CreateUserRequest {
 
 export interface UpdateUserRequest {
   fullName: string;
-  email: string;
+  username: string;
+  email?: string | null;
   systemRole: SystemRole;
   isActive: boolean;
   mustChangePassword?: boolean | null;
@@ -514,7 +518,8 @@ export interface ResetUserPasswordRequest {
 export interface ProjectMemberDto {
   userId: number;
   fullName: string;
-  email: string;
+  username: string;
+  email?: string | null;
   systemRole: SystemRole;
   isActive: boolean;
   role: ProjectRole;
@@ -523,11 +528,13 @@ export interface ProjectMemberDto {
 export interface UserLookupDto {
   id: number;
   fullName: string;
-  email: string;
+  username: string;
+  email?: string | null;
 }
 
 export interface AddProjectMemberRequest {
   userId?: number | null;
+  username?: string | null;
   email?: string | null;
   role: ProjectRole;
 }
@@ -574,3 +581,4 @@ export interface BulkCreateTestCasesResponse {
   createdCases: TestCaseSummaryDto[];
   errors: BulkImportRowErrorDto[];
 }
+

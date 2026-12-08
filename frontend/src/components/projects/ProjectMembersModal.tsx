@@ -1,4 +1,4 @@
-import {
+﻿import {
   AlertCircle,
   Loader2,
   Settings,
@@ -215,7 +215,7 @@ export function ProjectMembersModal({
               {project.code}
             </span>
             <h2 id="project-members-modal-title" className="text-sm font-semibold text-slate-900">
-              {project.name} — Team & Settings
+              {project.name} â€” Team & Settings
             </h2>
           </div>
           <button
@@ -304,7 +304,7 @@ export function ProjectMembersModal({
                       >
                         {availableUsers.map((u) => (
                           <option key={u.id} value={u.id}>
-                            {u.fullName} ({u.email})
+                            {u.fullName} ({u.username}{u.email ? ' (' + u.email + ')' : ''})
                           </option>
                         ))}
                       </select>
@@ -374,7 +374,7 @@ export function ProjectMembersModal({
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-slate-500">{m.email}</p>
+                          <p className="text-[11px] text-slate-500">{m.username}{m.email ? ' (' + m.email + ')' : ''}</p>
                         </div>
 
                         <div className="flex items-center gap-2">
@@ -563,3 +563,6 @@ export function ProjectMembersModal({
     </div>
   );
 }
+
+
+

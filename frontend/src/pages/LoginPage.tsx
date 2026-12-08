@@ -1,4 +1,4 @@
-import { AlertCircle, Eye, EyeOff, FolderGit2, Loader2 } from 'lucide-react';
+﻿import { AlertCircle, Eye, EyeOff, FolderGit2, Loader2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Navigate } from 'react-router-dom';
 import { ApiError } from '../api/client';
@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 
 export function LoginPage() {
   const { isInitializing, isAuthenticated, mustChangePassword, login } = useAuth();
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,14 +29,15 @@ export function LoginPage() {
     e.preventDefault();
     setError(null);
 
-    if (!email.trim() || !password) {
-      setError('Email and password are required.');
+    const trimmedUsername = username.trim();
+    if (!trimmedUsername || !password) {
+      setError('Username and password are required.');
       return;
     }
 
     setIsSubmitting(true);
     try {
-      await login({ email: email.trim(), password });
+      await login({ username: trimmedUsername, password });
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);
@@ -78,18 +79,18 @@ export function LoginPage() {
             )}
 
             <div>
-              <label htmlFor="login-email" className="mb-1.5 block text-xs font-medium text-slate-700">
-                Email Address
+              <label htmlFor="login-username" className="mb-1.5 block text-xs font-medium text-slate-700">
+                Username
               </label>
               <input
-                id="login-email"
-                type="email"
-                autoComplete="email"
+                id="login-username"
+                type="text"
+                autoComplete="username"
                 autoFocus
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="name@company.com"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="admin"
                 className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
               />
             </div>

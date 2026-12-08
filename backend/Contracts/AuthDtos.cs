@@ -4,7 +4,7 @@ using TestCaseMgmt.Api.Domain;
 namespace TestCaseMgmt.Api.Contracts;
 
 public sealed record LoginRequest(
-    [Required, EmailAddress] string Email,
+    [Required, MaxLength(100)] string Username,
     [Required] string Password);
 
 public sealed record ChangePasswordRequest(
@@ -14,7 +14,8 @@ public sealed record ChangePasswordRequest(
 public sealed record UserSummaryDto(
     int Id,
     string FullName,
-    string Email,
+    string Username,
+    string? Email,
     SystemRole SystemRole,
     bool MustChangePassword,
     bool IsActive);

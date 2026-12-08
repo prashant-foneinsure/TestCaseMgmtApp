@@ -1,3 +1,4 @@
+﻿using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -38,10 +39,11 @@ public sealed class UsersController(
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var term = search.Trim().ToLowerInvariant();
+            var term = search.Trim().ToLower();
             query = query.Where(u =>
                 u.FullName.ToLower().Contains(term) ||
-                u.Email.ToLower().Contains(term));
+                u.Username.ToLower().Contains(term) ||
+                (u.Email != null && u.Email.ToLower().Contains(term)));
         }
 
         if (isActive.HasValue)
@@ -60,6 +62,7 @@ public sealed class UsersController(
             .Select(u => new UserDetailDto(
                 u.Id,
                 u.FullName,
+                u.Username,
                 u.Email,
                 u.SystemRole,
                 u.MustChangePassword,
@@ -90,6 +93,7 @@ public sealed class UsersController(
             .Select(u => new UserDetailDto(
                 u.Id,
                 u.FullName,
+                u.Username,
                 u.Email,
                 u.SystemRole,
                 u.MustChangePassword,
@@ -122,24 +126,41 @@ public sealed class UsersController(
             return InvalidRequest("Invalid full name", "Full name is required.");
         }
 
-        var normalizedEmail = request.Email.Trim().ToLowerInvariant();
-        if (string.IsNullOrWhiteSpace(normalizedEmail))
+        var normalizedUsername = NormalizeUsername(request.Username);
+        if (normalizedUsername is null)
         {
-            return InvalidRequest("Invalid email", "Email address is required.");
+            return InvalidRequest("Invalid username", "Username is required.");
         }
 
-        var emailExists = await db.Users
-            .AsNoTracking()
-            .AnyAsync(u => u.Email.ToLower() == normalizedEmail, ct);
-
-        if (emailExists)
+        var normalizedEmail = NormalizeOptionalEmail(request.Email, out var emailError);
+        if (emailError is not null)
         {
-            return Conflict(DuplicateEmailProblem(normalizedEmail));
+            return InvalidRequest("Invalid email", emailError);
+        }
+
+        var usernameExists = await db.Users
+            .AsNoTracking()
+            .AnyAsync(u => u.Username.ToLower() == normalizedUsername.ToLower(), ct);
+        if (usernameExists)
+        {
+            return Conflict(DuplicateUsernameProblem(normalizedUsername));
+        }
+
+        if (normalizedEmail is not null)
+        {
+            var emailExists = await db.Users
+                .AsNoTracking()
+                .AnyAsync(u => u.Email != null && u.Email.ToLower() == normalizedEmail.ToLower(), ct);
+            if (emailExists)
+            {
+                return Conflict(DuplicateEmailProblem(normalizedEmail));
+            }
         }
 
         var user = new User
         {
             FullName = trimmedName,
+            Username = normalizedUsername,
             Email = normalizedEmail,
             SystemRole = request.SystemRole,
             MustChangePassword = request.MustChangePassword,
@@ -155,12 +176,13 @@ public sealed class UsersController(
         }
         catch (DbUpdateException ex) when (SqlExceptionHelper.IsUniqueViolation(ex))
         {
-            return Conflict(DuplicateEmailProblem(normalizedEmail));
+            return Conflict(await ResolveUniqueConflictAsync(normalizedUsername, normalizedEmail, null, ct));
         }
 
         var dto = new UserDetailDto(
             user.Id,
             user.FullName,
+            user.Username,
             user.Email,
             user.SystemRole,
             user.MustChangePassword,
@@ -221,18 +243,42 @@ public sealed class UsersController(
             return InvalidRequest("Invalid full name", "Full name is required.");
         }
 
-        var normalizedEmail = request.Email.Trim().ToLowerInvariant();
+        var normalizedUsername = NormalizeUsername(request.Username);
+        if (normalizedUsername is null)
+        {
+            return InvalidRequest("Invalid username", "Username is required.");
+        }
+
+        var normalizedEmail = NormalizeOptionalEmail(request.Email, out var emailError);
+        if (emailError is not null)
+        {
+            return InvalidRequest("Invalid email", emailError);
+        }
+
+        if (!string.Equals(user.Username, normalizedUsername, StringComparison.OrdinalIgnoreCase))
+        {
+            var duplicateUsername = await db.Users
+                .AsNoTracking()
+                .AnyAsync(u => u.Id != id && u.Username.ToLower() == normalizedUsername.ToLower(), ct);
+            if (duplicateUsername)
+            {
+                return Conflict(DuplicateUsernameProblem(normalizedUsername));
+            }
+            user.Username = normalizedUsername;
+        }
+
         if (!string.Equals(user.Email, normalizedEmail, StringComparison.OrdinalIgnoreCase))
         {
-            var duplicate = await db.Users
-                .AsNoTracking()
-                .AnyAsync(u => u.Id != id && u.Email.ToLower() == normalizedEmail, ct);
-
-            if (duplicate)
+            if (normalizedEmail is not null)
             {
-                return Conflict(DuplicateEmailProblem(normalizedEmail));
+                var duplicateEmail = await db.Users
+                    .AsNoTracking()
+                    .AnyAsync(u => u.Id != id && u.Email != null && u.Email.ToLower() == normalizedEmail.ToLower(), ct);
+                if (duplicateEmail)
+                {
+                    return Conflict(DuplicateEmailProblem(normalizedEmail));
+                }
             }
-
             user.Email = normalizedEmail;
         }
 
@@ -250,7 +296,7 @@ public sealed class UsersController(
         }
         catch (DbUpdateException ex) when (SqlExceptionHelper.IsUniqueViolation(ex))
         {
-            return Conflict(DuplicateEmailProblem(normalizedEmail));
+            return Conflict(await ResolveUniqueConflictAsync(normalizedUsername, normalizedEmail, id, ct));
         }
 
         var projectCount = await db.ProjectMembers
@@ -260,6 +306,7 @@ public sealed class UsersController(
         return Ok(new UserDetailDto(
             user.Id,
             user.FullName,
+            user.Username,
             user.Email,
             user.SystemRole,
             user.MustChangePassword,
@@ -301,12 +348,70 @@ public sealed class UsersController(
         return Ok(new UserDetailDto(
             user.Id,
             user.FullName,
+            user.Username,
             user.Email,
             user.SystemRole,
             user.MustChangePassword,
             user.IsActive,
             user.CreatedAt,
             projectCount));
+    }
+
+    private static string? NormalizeUsername(string? username)
+    {
+        var trimmed = username?.Trim();
+        return string.IsNullOrWhiteSpace(trimmed) ? null : trimmed;
+    }
+
+    private static string? NormalizeOptionalEmail(string? email, out string? error)
+    {
+        error = null;
+        var trimmed = email?.Trim();
+        if (string.IsNullOrWhiteSpace(trimmed))
+        {
+            return null;
+        }
+
+        if (!new EmailAddressAttribute().IsValid(trimmed))
+        {
+            error = "Email address format is invalid.";
+            return null;
+        }
+
+        return trimmed;
+    }
+
+    private async Task<ProblemDetails> ResolveUniqueConflictAsync(
+        string username,
+        string? email,
+        int? excludingUserId,
+        CancellationToken ct)
+    {
+        var usernameTaken = await db.Users
+            .AsNoTracking()
+            .AnyAsync(u => (excludingUserId == null || u.Id != excludingUserId) && u.Username.ToLower() == username.ToLower(), ct);
+        if (usernameTaken)
+        {
+            return DuplicateUsernameProblem(username);
+        }
+
+        if (email is not null)
+        {
+            var emailTaken = await db.Users
+                .AsNoTracking()
+                .AnyAsync(u => (excludingUserId == null || u.Id != excludingUserId) && u.Email != null && u.Email.ToLower() == email.ToLower(), ct);
+            if (emailTaken)
+            {
+                return DuplicateEmailProblem(email);
+            }
+        }
+
+        return new ProblemDetails
+        {
+            Status = StatusCodes.Status409Conflict,
+            Title = "Duplicate user",
+            Detail = "A user with the same username or email already exists."
+        };
     }
 
     private static BadRequestObjectResult InvalidRequest(string title, string detail) =>
@@ -316,6 +421,13 @@ public sealed class UsersController(
             Title = title,
             Detail = detail
         });
+
+    private static ProblemDetails DuplicateUsernameProblem(string username) => new()
+    {
+        Status = StatusCodes.Status409Conflict,
+        Title = "Duplicate username",
+        Detail = $"A user with username '{username}' already exists."
+    };
 
     private static ProblemDetails DuplicateEmailProblem(string email) => new()
     {

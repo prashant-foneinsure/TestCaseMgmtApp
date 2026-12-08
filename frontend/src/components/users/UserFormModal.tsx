@@ -1,4 +1,4 @@
-import { AlertCircle, Eye, EyeOff, Loader2, X } from 'lucide-react';
+﻿import { AlertCircle, Eye, EyeOff, Loader2, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { ApiError } from '../../api/client';
 import { createUserApi, updateUserApi } from '../../api/users';
@@ -22,6 +22,7 @@ export function UserFormModal({
 
   const [fullName, setFullName] = useState(existing?.fullName ?? '');
   const [email, setEmail] = useState(existing?.email ?? '');
+  const [username, setUsername] = useState(existing?.username ?? '');
   const [temporaryPassword, setTemporaryPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [systemRole, setSystemRole] = useState<SystemRole>(existing?.systemRole ?? 'User');
@@ -38,16 +39,18 @@ export function UserFormModal({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const trimmedName = fullName.trim();
+    const trimmedUsername = username.trim();
     const trimmedEmail = email.trim();
 
     if (!trimmedName) {
       setError('Full name is required.');
       return;
     }
-    if (!trimmedEmail) {
-      setError('Email address is required.');
+    if (!trimmedUsername) {
+      setError('Username is required.');
       return;
     }
+
     if (!isEdit && temporaryPassword.length < 8) {
       setError('Temporary password must be at least 8 characters.');
       return;
@@ -58,20 +61,22 @@ export function UserFormModal({
     try {
       const saved = isEdit
         ? await updateUserApi(existing!.id, {
-            fullName: trimmedName,
-            email: trimmedEmail,
-            systemRole,
-            isActive,
-            mustChangePassword,
-          })
+          fullName: trimmedName,
+          email: trimmedEmail ? trimmedEmail : null,
+          username: trimmedUsername,
+          systemRole,
+          isActive,
+          mustChangePassword,
+        })
         : await createUserApi({
-            fullName: trimmedName,
-            email: trimmedEmail,
-            temporaryPassword,
-            systemRole,
-            mustChangePassword,
-            isActive,
-          });
+          fullName: trimmedName,
+          email: trimmedEmail ? trimmedEmail : null,
+          username: trimmedUsername,
+          temporaryPassword,
+          systemRole,
+          mustChangePassword,
+          isActive,
+        });
       onSaved(saved);
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Failed to save user.');
@@ -90,7 +95,7 @@ export function UserFormModal({
       <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
           <h2 id="user-form-modal-title" className="text-sm font-semibold text-slate-900">
-            {isEdit ? `Edit User — ${existing?.fullName}` : 'Create New User'}
+            {isEdit ? `Edit User â€” ${existing?.fullName}` : 'Create New User'}
           </h2>
           <button
             type="button"
@@ -127,19 +132,33 @@ export function UserFormModal({
               className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
           </div>
+          <div>
+            <label htmlFor="user-username" className="mb-1 block font-medium text-slate-700">
+              Username <span className="text-red-500">*</span>
+            </label>
+            <input
+              id="user-username"
+              type="text"
+              required
+              maxLength={100}
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder="prashant"
+              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            />
+          </div>
 
           <div>
             <label htmlFor="user-email" className="mb-1 block font-medium text-slate-700">
-              Email <span className="text-red-500">*</span>
+              Email <span className="text-slate-400 font-normal">(optional)</span>
             </label>
             <input
               id="user-email"
               type="email"
-              required
               maxLength={256}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="jane.doe@company.com"
+              placeholder="jane.doe@company.com (optional)"
               className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
           </div>
@@ -203,9 +222,8 @@ export function UserFormModal({
             </label>
 
             <label
-              className={`flex items-center gap-2 ${
-                isEditingSelf ? 'cursor-not-allowed text-slate-400' : 'cursor-pointer text-slate-700'
-              }`}
+              className={`flex items-center gap-2 ${isEditingSelf ? 'cursor-not-allowed text-slate-400' : 'cursor-pointer text-slate-700'
+                }`}
             >
               <input
                 type="checkbox"
@@ -243,3 +261,4 @@ export function UserFormModal({
     </div>
   );
 }
+

@@ -28,8 +28,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.ToTable("Users");
             entity.HasKey(u => u.Id);
 
+            entity.Property(u => u.Username).IsRequired().HasMaxLength(100);
             entity.Property(u => u.FullName).IsRequired().HasMaxLength(150);
-            entity.Property(u => u.Email).IsRequired().HasMaxLength(256);
+            entity.Property(u => u.Email).HasMaxLength(256);
             entity.Property(u => u.PasswordHash).IsRequired().HasMaxLength(512);
             entity.Property(u => u.SystemRole)
                 .IsRequired()
@@ -39,7 +40,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(u => u.IsActive).HasDefaultValue(true);
             entity.Property(u => u.CreatedAt).IsRequired();
 
-            entity.HasIndex(u => u.Email).IsUnique();
+            entity.HasIndex(u => u.Username).IsUnique();
+            entity.HasIndex(u => u.Email).IsUnique().HasFilter("[Email] IS NOT NULL");
         });
 
         modelBuilder.Entity<Project>(entity =>

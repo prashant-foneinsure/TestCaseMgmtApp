@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TestCaseMgmt.Api.Contracts;
@@ -47,6 +47,7 @@ public sealed class ProjectMembersController(
             .Select(pm => new ProjectMemberDto(
                 pm.UserId,
                 pm.User.FullName,
+                pm.User.Username,
                 pm.User.Email,
                 pm.User.SystemRole,
                 pm.User.IsActive,
@@ -85,16 +86,17 @@ public sealed class ProjectMembersController(
 
         if (!string.IsNullOrWhiteSpace(search))
         {
-            var term = search.Trim().ToLowerInvariant();
+            var term = search.Trim().ToLower();
             query = query.Where(u =>
                 u.FullName.ToLower().Contains(term) ||
-                u.Email.ToLower().Contains(term));
+                u.Username.ToLower().Contains(term) ||
+                (u.Email != null && u.Email.ToLower().Contains(term)));
         }
 
         var users = await query
             .OrderBy(u => u.FullName)
             .Take(50)
-            .Select(u => new UserLookupDto(u.Id, u.FullName, u.Email))
+            .Select(u => new UserLookupDto(u.Id, u.FullName, u.Username, u.Email))
             .ToListAsync(ct);
 
         return Ok(users);
@@ -130,16 +132,23 @@ public sealed class ProjectMembersController(
                 .AsNoTracking()
                 .FirstOrDefaultAsync(u => u.Id == targetUserId, ct);
         }
-        else if (!string.IsNullOrWhiteSpace(request.Email))
+        else if (!string.IsNullOrWhiteSpace(request.Username))
         {
-            var normalizedEmail = request.Email.Trim().ToLowerInvariant();
+            var normalizedUsername = request.Username.Trim().ToLower();
             targetUser = await db.Users
                 .AsNoTracking()
-                .FirstOrDefaultAsync(u => u.Email.ToLower() == normalizedEmail, ct);
+                .FirstOrDefaultAsync(u => u.Username.ToLower() == normalizedUsername, ct);
+        }
+        else if (!string.IsNullOrWhiteSpace(request.Email))
+        {
+            var normalizedEmail = request.Email.Trim().ToLower();
+            targetUser = await db.Users
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.Email != null && u.Email.ToLower() == normalizedEmail, ct);
         }
         else
         {
-            return InvalidRequest("User identifier required", "Specify either userId or email.");
+            return InvalidRequest("User identifier required", "Specify userId, username, or email.");
         }
 
         if (targetUser is null)
@@ -196,6 +205,7 @@ public sealed class ProjectMembersController(
         var dto = new ProjectMemberDto(
             targetUser.Id,
             targetUser.FullName,
+            targetUser.Username,
             targetUser.Email,
             targetUser.SystemRole,
             targetUser.IsActive,
@@ -253,6 +263,7 @@ public sealed class ProjectMembersController(
         return Ok(new ProjectMemberDto(
             member.UserId,
             member.User.FullName,
+            member.User.Username,
             member.User.Email,
             member.User.SystemRole,
             member.User.IsActive,

@@ -6,7 +6,8 @@ namespace TestCaseMgmt.Api.Contracts;
 public sealed record UserDetailDto(
     int Id,
     string FullName,
-    string Email,
+    string Username,
+    string? Email,
     SystemRole SystemRole,
     bool MustChangePassword,
     bool IsActive,
@@ -15,7 +16,8 @@ public sealed record UserDetailDto(
 
 public sealed record CreateUserRequest(
     [Required, MaxLength(150)] string FullName,
-    [Required, EmailAddress, MaxLength(256)] string Email,
+    [Required, MaxLength(100)] string Username,
+    [MaxLength(256)] string? Email,
     [Required, MinLength(8), MaxLength(128)] string TemporaryPassword,
     SystemRole SystemRole = SystemRole.User,
     bool MustChangePassword = true,
@@ -23,7 +25,8 @@ public sealed record CreateUserRequest(
 
 public sealed record UpdateUserRequest(
     [Required, MaxLength(150)] string FullName,
-    [Required, EmailAddress, MaxLength(256)] string Email,
+    [Required, MaxLength(100)] string Username,
+    [MaxLength(256)] string? Email,
     SystemRole SystemRole,
     bool IsActive,
     bool? MustChangePassword = null);
@@ -35,7 +38,8 @@ public sealed record ResetUserPasswordRequest(
 public sealed record ProjectMemberDto(
     int UserId,
     string FullName,
-    string Email,
+    string Username,
+    string? Email,
     SystemRole SystemRole,
     bool IsActive,
     ProjectRole Role);
@@ -43,11 +47,13 @@ public sealed record ProjectMemberDto(
 public sealed record UserLookupDto(
     int Id,
     string FullName,
-    string Email);
+    string Username,
+    string? Email);
 
 public sealed record AddProjectMemberRequest(
     int? UserId = null,
-    [EmailAddress, MaxLength(256)] string? Email = null,
+    [MaxLength(100)] string? Username = null,
+    [MaxLength(256)] string? Email = null,
     ProjectRole Role = ProjectRole.Tester);
 
 public sealed record UpdateProjectMemberRoleRequest(

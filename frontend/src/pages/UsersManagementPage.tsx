@@ -1,4 +1,4 @@
-import {
+﻿import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
@@ -171,7 +171,7 @@ export function UsersManagementPage() {
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search by name or email..."
+              placeholder="Search by name, username, or email..."
               className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-8 text-xs text-slate-900 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
             {searchInput && (
@@ -362,3 +362,4 @@ export function UsersManagementPage() {
     </div>
   );
 }
+

@@ -1,4 +1,4 @@
-import { AlertCircle, Eye, EyeOff, KeyRound, Loader2, X } from 'lucide-react';
+﻿import { AlertCircle, Eye, EyeOff, KeyRound, Loader2, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { ApiError } from '../../api/client';
 import { resetUserPasswordApi } from '../../api/users';
@@ -51,7 +51,7 @@ export function ResetPasswordModal({ user, onClose, onReset }: ResetPasswordModa
           <div className="flex items-center gap-2">
             <KeyRound className="h-4 w-4 text-indigo-600" />
             <h2 id="reset-password-modal-title" className="text-sm font-semibold text-slate-900">
-              Reset Password — {user.fullName}
+              Reset Password â€” {user.fullName}
             </h2>
           </div>
           <button
@@ -65,7 +65,7 @@ export function ResetPasswordModal({ user, onClose, onReset }: ResetPasswordModa
 
         <form onSubmit={handleSubmit} className="space-y-4 p-5 text-xs">
           <p className="text-slate-600">
-            Set a new temporary password for <strong className="text-slate-800">{user.email}</strong>.
+            Set a new temporary password for <strong className="text-slate-800">{user.username}</strong>{user.email ? <span className="text-slate-500"> ({user.email})</span> : null}.
           </p>
 
           {error && (
@@ -137,3 +137,4 @@ export function ResetPasswordModal({ user, onClose, onReset }: ResetPasswordModa
     </div>
   );
 }
+

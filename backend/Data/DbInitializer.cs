@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TestCaseMgmt.Api.Domain;
 using TestCaseMgmt.Api.Domain.Entities;
@@ -19,6 +19,8 @@ public static class DbInitializer
 
         await db.Database.MigrateAsync(ct);
 
+        await EnsureLegacyUsersHaveUsernamesAsync(db, ct);
+
         // Idempotent guard: seed initial users, projects, and module tree only on an empty Users table.
         if (!await db.Users.IgnoreQueryFilters().AnyAsync(ct))
         {
@@ -32,6 +34,112 @@ public static class DbInitializer
         }
     }
 
+    private static async Task EnsureLegacyUsersHaveUsernamesAsync(AppDbContext db, CancellationToken ct)
+    {
+        var users = await db.Users
+            .IgnoreQueryFilters()
+            .OrderBy(u => u.Id)
+            .ToListAsync(ct);
+
+        if (users.Count == 0)
+        {
+            return;
+        }
+
+        var changed = false;
+        var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var user in users.Where(u => !string.IsNullOrWhiteSpace(u.Username)))
+        {
+            user.Username = user.Username.Trim();
+            used.Add(user.Username);
+
+            if (string.IsNullOrWhiteSpace(user.Email))
+            {
+                if (user.Email is not null)
+                {
+                    user.Email = null;
+                    changed = true;
+                }
+            }
+            else
+            {
+                var trimmedEmail = user.Email.Trim();
+                if (!string.Equals(user.Email, trimmedEmail, StringComparison.Ordinal))
+                {
+                    user.Email = trimmedEmail;
+                    changed = true;
+                }
+            }
+        }
+
+        foreach (var user in users.Where(u => string.IsNullOrWhiteSpace(u.Username)))
+        {
+            var baseName = DeriveUsernameBase(user);
+            user.Username = EnsureUniqueUsername(baseName, used, user.Id);
+            used.Add(user.Username);
+            changed = true;
+
+            if (string.IsNullOrWhiteSpace(user.Email))
+            {
+                user.Email = null;
+            }
+        }
+
+        if (changed)
+        {
+            await db.SaveChangesAsync(ct);
+        }
+    }
+
+    private static string DeriveUsernameBase(User user)
+    {
+        var email = user.Email?.Trim();
+        if (!string.IsNullOrWhiteSpace(email))
+        {
+            var at = email.IndexOf('@');
+            var local = at > 0 ? email[..at] : email;
+            if (!string.IsNullOrWhiteSpace(local))
+            {
+                return local.Trim();
+            }
+        }
+
+        var fromName = new string((user.FullName ?? string.Empty)
+            .Trim()
+            .ToLowerInvariant()
+            .Select(ch => char.IsLetterOrDigit(ch) ? ch : '.')
+            .ToArray()).Trim('.');
+
+        if (!string.IsNullOrWhiteSpace(fromName))
+        {
+            return fromName;
+        }
+
+        return user.Id > 0 ? $"user{user.Id}" : "user";
+    }
+
+    private static string EnsureUniqueUsername(string baseName, HashSet<string> used, int userId)
+    {
+        var normalizedBase = string.IsNullOrWhiteSpace(baseName) ? $"user{userId}" : baseName.Trim();
+        if (normalizedBase.Length > 100)
+        {
+            normalizedBase = normalizedBase[..100];
+        }
+
+        var candidate = normalizedBase;
+        var suffix = 1;
+        while (!used.Add(candidate))
+        {
+            var tail = $"_{suffix++}";
+            var maxBaseLength = Math.Max(1, 100 - tail.Length);
+            var head = normalizedBase.Length > maxBaseLength ? normalizedBase[..maxBaseLength] : normalizedBase;
+            candidate = head + tail;
+        }
+
+        return candidate;
+    }
+
     private static async Task SeedUsersProjectsAndModulesAsync(
         AppDbContext db,
         IPasswordHasher<User> passwordHasher,
@@ -43,7 +151,8 @@ public static class DbInitializer
         var admin = new User
         {
             FullName = "System Administrator",
-            Email = "admin@local.dev",
+            Username = "admin",
+            Email = null,
             SystemRole = SystemRole.Admin,
             MustChangePassword = true,
             IsActive = true,

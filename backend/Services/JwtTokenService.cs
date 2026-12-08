@@ -26,12 +26,19 @@ public sealed class JwtTokenService(IOptions<JwtOptions> options)
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-            new(JwtRegisteredClaimNames.Email, user.Email),
+            new(JwtRegisteredClaimNames.PreferredUsername, user.Username),
+            new(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new(JwtRegisteredClaimNames.Name, user.FullName),
+            new(ClaimTypes.Name, user.FullName),
             new(ClaimTypes.Role, user.SystemRole.ToString()),
             new("must_change_password", user.MustChangePassword ? "true" : "false"),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString("N"))
         };
+
+        if (!string.IsNullOrWhiteSpace(user.Email))
+        {
+            claims.Add(new Claim(JwtRegisteredClaimNames.Email, user.Email));
+        }
 
         var descriptor = new JwtSecurityToken(
             issuer: _options.Issuer,

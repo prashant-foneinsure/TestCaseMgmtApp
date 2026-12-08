@@ -1,4 +1,4 @@
-import { AlertCircle, KeyRound, LogOut } from 'lucide-react';
+﻿import { AlertCircle, KeyRound, LogOut } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { ApiError } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
@@ -68,7 +68,7 @@ export function ChangePasswordModal() {
                 Password Change Required
               </h2>
               <p className="text-xs text-slate-500">
-                Signed in as <span className="font-medium text-slate-700">{user?.email}</span>
+                Signed in as <span className="font-medium text-slate-700">{user?.username ?? user?.email}</span>
               </p>
             </div>
           </div>
@@ -159,3 +159,4 @@ export function ChangePasswordModal() {
     </div>
   );
 }
+
