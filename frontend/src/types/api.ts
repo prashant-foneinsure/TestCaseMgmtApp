@@ -328,6 +328,43 @@ export interface TestRunItemDto {
   executedByName: string | null;
   executedAt: string | null;
   attachments: TestRunAttachmentDto[];
+  linkedWorkItem: TestRunLinkedWorkItemDto | null;
+}
+
+export interface TestRunLinkedWorkItemDto {
+  id: number;
+  workItemKey: string;
+  type: WorkItemType;
+  title: string;
+  status: WorkItemStatus;
+  priority: WorkItemPriority;
+}
+
+export interface BugSuggestionDto {
+  id: number;
+  workItemKey: string;
+  title: string;
+  status: WorkItemStatus;
+  priority: WorkItemPriority;
+  assigneeUserId: number | null;
+  assigneeName: string | null;
+  linkedFailureCount: number;
+  isLinkedToTestCase: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateBugFromTestRunItemRequest {
+  title?: string | null;
+  description?: string | null;
+  priority?: WorkItemPriority | null;
+  assigneeUserId?: number | null;
+  parentId?: number | null;
+  linkToTestCase?: boolean;
+}
+
+export interface LinkTestRunItemBugRequest {
+  workItemId: number;
 }
 
 export interface TestRunDetailDto {
@@ -645,6 +682,7 @@ export interface WorkItemDetailDto {
   parentId: number | null;
   parent: WorkItemParentSummaryDto | null;
   children: WorkItemChildSummaryDto[];
+  linkedRunItems: WorkItemLinkedRunItemDto[];
   assigneeUserId: number | null;
   assigneeName: string | null;
   createdByUserId: number;
@@ -656,6 +694,27 @@ export interface WorkItemDetailDto {
   rowVersion: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface WorkItemLinkedAttachmentDto {
+  id: number;
+  originalFileName: string;
+  contentType: string;
+  sizeBytes: number;
+}
+
+export interface WorkItemLinkedRunItemDto {
+  testRunItemId: number;
+  testRunId: number;
+  testRunName: string;
+  environment: string | null;
+  caseKeySnapshot: string;
+  titleSnapshot: string;
+  status: TestRunItemStatus;
+  comment: string | null;
+  executedByName: string | null;
+  executedAt: string | null;
+  attachments: WorkItemLinkedAttachmentDto[];
 }
 
 export interface CreateWorkItemRequest {

@@ -1,12 +1,23 @@
 import { Download, Loader2, Trash2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { fetchAttachmentBlobApi } from '../../api/testRuns';
-import type { TestRunAttachmentDto } from '../../types/api';
 import { formatBytes, formatRunDateTime } from '../../utils/testRunBadges';
 import { AuthenticatedAttachmentImage } from './AuthenticatedAttachmentImage';
 
+/**
+ * Minimal attachment shape accepted by the lightbox (satisfied by TestRunAttachmentDto and
+ * WorkItemLinkedAttachmentDto).
+ */
+export interface LightboxAttachment {
+  id: number;
+  originalFileName: string;
+  sizeBytes: number;
+  uploadedByName?: string | null;
+  uploadedAt?: string | null;
+}
+
 interface ScreenshotLightboxModalProps {
-  attachment: TestRunAttachmentDto;
+  attachment: LightboxAttachment;
   canDelete: boolean;
   isDeleting: boolean;
   onClose: () => void;
@@ -67,8 +78,9 @@ export function ScreenshotLightboxModal({
             {attachment.originalFileName}
           </div>
           <div className="text-[11px] text-slate-400">
-            {formatBytes(attachment.sizeBytes)} • Uploaded by {attachment.uploadedByName} on{' '}
-            {formatRunDateTime(attachment.uploadedAt)}
+            {formatBytes(attachment.sizeBytes)}
+            {attachment.uploadedByName && <> • Uploaded by {attachment.uploadedByName}</>}
+            {attachment.uploadedAt && <> on {formatRunDateTime(attachment.uploadedAt)}</>}
           </div>
         </div>
 

@@ -414,6 +414,8 @@ export function ProjectWorkspacePage() {
                   selectedRunId={selectedRunId}
                   canExecuteTestRuns={canExecuteTestRuns}
                   canDeleteTestRuns={canDeleteTestRuns}
+                  canManageTestRunBugs={canEditWorkItems}
+                  canDeleteWorkItems={canDeleteWorkItems}
                   onSelectRun={handleSelectRun}
                   onShowToast={showToast}
                 />

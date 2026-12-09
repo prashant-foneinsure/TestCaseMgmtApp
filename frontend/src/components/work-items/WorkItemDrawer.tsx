@@ -2,6 +2,7 @@ import {
   AlertCircle,
   AlertTriangle,
   ArrowUpRight,
+  Bug,
   Check,
   ChevronRight,
   Copy,
@@ -49,9 +50,14 @@ import {
   WORK_ITEM_TYPE_OPTIONS,
 } from '../../utils/workItemBadges';
 import { getWorkItemPermalink } from '../../utils/workspaceNavigation';
+import {
+  ScreenshotLightboxModal,
+  type LightboxAttachment,
+} from '../test-runs/ScreenshotLightboxModal';
 import { TestCaseLinkPickerModal } from './TestCaseLinkPickerModal';
 import { WorkItemCommentsTab } from './WorkItemCommentsTab';
 import { WorkItemHistoryTab } from './WorkItemHistoryTab';
+import { WorkItemLinkedFailuresTab } from './WorkItemLinkedFailuresTab';
 import { WorkItemLinkedTestsTab } from './WorkItemLinkedTestsTab';
 
 export type WorkItemDrawerMode =
@@ -78,7 +84,7 @@ interface WorkItemDrawerProps {
   onShowToast: (message: string, tone?: 'success' | 'warning' | 'error') => void;
 }
 
-type DrawerTab = 'details' | 'tests' | 'comments' | 'history';
+type DrawerTab = 'details' | 'failures' | 'tests' | 'comments' | 'history';
 
 /**
  * Right slide-over drawer for creating, inspecting, and editing work items with comments and history.
@@ -111,6 +117,7 @@ export function WorkItemDrawer({
   const [linkedTestsRefreshNonce, setLinkedTestsRefreshNonce] = useState(0);
   const [historyRefreshNonce, setHistoryRefreshNonce] = useState(0);
   const [linkPickerLinkedIds, setLinkPickerLinkedIds] = useState<Set<number> | null>(null);
+  const [lightboxAttachment, setLightboxAttachment] = useState<LightboxAttachment | null>(null);
   const [isLoading, setIsLoading] = useState(mode.kind === 'edit');
   const [loadError, setLoadError] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -158,6 +165,7 @@ export function WorkItemDrawer({
     setConflictMessage(null);
     setCopiedLink(false);
     setLinkPickerLinkedIds(null);
+    setLightboxAttachment(null);
 
     if (mode.kind === 'create') {
       setDetail(null);
@@ -217,13 +225,18 @@ export function WorkItemDrawer({
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !isModalOpenAbove && !linkPickerLinkedIds) {
+      if (
+        e.key === 'Escape' &&
+        !isModalOpenAbove &&
+        !linkPickerLinkedIds &&
+        !lightboxAttachment
+      ) {
         onClose();
       }
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isModalOpenAbove, linkPickerLinkedIds, onClose]);
+  }, [isModalOpenAbove, linkPickerLinkedIds, lightboxAttachment, onClose]);
 
   const assigneeOptions = useMemo(() => {
     const activeMembers = members.filter((m) => m.isActive);
@@ -524,6 +537,24 @@ export function WorkItemDrawer({
               Details
             </button>
 
+            {detail && detail.linkedRunItems.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setActiveTab('failures')}
+                className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
+                  activeTab === 'failures'
+                    ? 'border-indigo-600 text-indigo-700'
+                    : 'border-transparent text-slate-500 hover:text-slate-800'
+                }`}
+              >
+                <Bug className="h-3.5 w-3.5 text-rose-500" />
+                <span>Failures</span>
+                <span className="rounded-full bg-rose-100 px-1.5 py-0.2 text-[10px] font-semibold text-rose-700">
+                  {detail.linkedRunItems.length}
+                </span>
+              </button>
+            )}
+
             <button
               type="button"
               onClick={() => setActiveTab('tests')}
@@ -591,6 +622,12 @@ export function WorkItemDrawer({
               </button>
             </div>
           </div>
+        ) : activeTab === 'failures' && mode.kind === 'edit' && detail ? (
+          <WorkItemLinkedFailuresTab
+            projectId={projectId}
+            linkedRunItems={detail.linkedRunItems}
+            onPreviewAttachment={(att) => setLightboxAttachment(att)}
+          />
         ) : activeTab === 'tests' && mode.kind === 'edit' && detail ? (
           <WorkItemLinkedTestsTab
             workItemId={mode.workItemId}
@@ -1018,6 +1055,16 @@ export function WorkItemDrawer({
             onLinkedTestCasesChanged?.(detail.id, updated.length);
             onShowToast(`Linked test cases on ${detail.workItemKey}.`);
           }}
+        />
+      )}
+
+      {lightboxAttachment && (
+        <ScreenshotLightboxModal
+          attachment={lightboxAttachment}
+          canDelete={false}
+          isDeleting={false}
+          onClose={() => setLightboxAttachment(null)}
+          onDelete={() => {}}
         />
       )}
     </div>

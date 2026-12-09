@@ -34,6 +34,8 @@ import {
   type ClipboardEvent as ReactClipboardEvent,
 } from 'react';
 import { ApiError } from '../../api/client';
+import { getProjectMembersApi } from '../../api/projectMembers';
+import { unlinkTestRunItemBugApi } from '../../api/testRunItemBugs';
 import {
   deleteAttachmentApi,
   getTestRunByIdApi,
@@ -41,14 +43,19 @@ import {
   updateTestRunItemResultApi,
   uploadTestRunItemAttachmentApi,
 } from '../../api/testRuns';
+import { getWorkItemsApi } from '../../api/workItems';
 import type {
   ProjectDto,
+  ProjectMemberDto,
   TestRunAttachmentDto,
   TestRunDetailDto,
   TestRunItemDto,
   TestRunItemStatus,
   TestRunStatus,
+  WorkItemDetailDto,
+  WorkItemSummaryDto,
 } from '../../types/api';
+import { toLinkedWorkItemSummary } from '../../utils/bugReport';
 import { PRIORITY_META } from '../../utils/testCaseBadges';
 import {
   ALLOWED_IMAGE_MIME_TYPES,
@@ -61,8 +68,13 @@ import {
   RUN_ITEM_STATUS_OPTIONS,
   RUN_STATUS_META,
 } from '../../utils/testRunBadges';
+import { DeleteWorkItemModal } from '../work-items/DeleteWorkItemModal';
+import { WorkItemDrawer } from '../work-items/WorkItemDrawer';
 import { AuthenticatedAttachmentImage } from './AuthenticatedAttachmentImage';
+import { CreateOrLinkBugModal } from './CreateOrLinkBugModal';
 import { DeleteTestRunModal } from './DeleteTestRunModal';
+import { LinkedBugPill } from './LinkedBugPill';
+import { RunItemBugPanel } from './RunItemBugPanel';
 import { RunProgressBar } from './RunProgressBar';
 import { ScreenshotLightboxModal } from './ScreenshotLightboxModal';
 
@@ -71,8 +83,10 @@ interface TestRunExecutionViewProps {
   runId: number;
   canExecuteTestRuns: boolean;
   canDeleteTestRuns: boolean;
+  canManageTestRunBugs: boolean;
+  canDeleteWorkItems: boolean;
   onBackToList: () => void;
-  onShowToast: (message: string) => void;
+  onShowToast: (message: string, tone?: 'success' | 'warning' | 'error') => void;
 }
 
 type StatusFilter = 'All' | TestRunItemStatus;
@@ -119,6 +133,8 @@ export function TestRunExecutionView({
   runId,
   canExecuteTestRuns,
   canDeleteTestRuns,
+  canManageTestRunBugs,
+  canDeleteWorkItems,
   onBackToList,
   onShowToast,
 }: TestRunExecutionViewProps) {
@@ -142,6 +158,18 @@ export function TestRunExecutionView({
   const [lightboxAttachment, setLightboxAttachment] = useState<TestRunAttachmentDto | null>(
     null,
   );
+
+  const [members, setMembers] = useState<ProjectMemberDto[]>([]);
+  const [workItemCatalog, setWorkItemCatalog] = useState<WorkItemSummaryDto[]>([]);
+  const [bugModalItem, setBugModalItem] = useState<TestRunItemDto | null>(null);
+  const [unlinkingBugItemId, setUnlinkingBugItemId] = useState<number | null>(null);
+  const [justFailedItemId, setJustFailedItemId] = useState<number | null>(null);
+  const [drawerWorkItemId, setDrawerWorkItemId] = useState<number | null>(null);
+  const [deleteWorkItemTarget, setDeleteWorkItemTarget] = useState<{
+    id: number;
+    workItemKey: string;
+    title: string;
+  } | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -181,6 +209,31 @@ export function TestRunExecutionView({
     return () => controller.abort();
   }, [loadRun]);
 
+  useEffect(() => {
+    const controller = new AbortController();
+    getProjectMembersApi(project.id, controller.signal)
+      .then((list) => {
+        if (!controller.signal.aborted) {
+          setMembers(list);
+        }
+      })
+      .catch(() => {
+        // Non-fatal fallback
+      });
+
+    getWorkItemsApi(project.id, {}, controller.signal)
+      .then((list) => {
+        if (!controller.signal.aborted) {
+          setWorkItemCatalog(list);
+        }
+      })
+      .catch(() => {
+        // Non-fatal fallback
+      });
+
+    return () => controller.abort();
+  }, [project.id]);
+
   const selectedItem = useMemo(
     () => run?.items.find((item) => item.id === selectedItemId) ?? null,
     [run, selectedItemId],
@@ -190,6 +243,10 @@ export function TestRunExecutionView({
     setCommentDraft(selectedItem?.comment ?? '');
     setActionError(null);
   }, [selectedItem?.id, selectedItem?.comment]);
+
+  useEffect(() => {
+    setJustFailedItemId(null);
+  }, [selectedItemId]);
 
   const isRunReadOnly = !canExecuteTestRuns || run?.status === 'Archived';
 
@@ -269,11 +326,67 @@ export function TestRunExecutionView({
       });
       updateItemInState(updated);
       setCommentDraft(updated.comment ?? '');
+      if (nextStatus === 'Failed' && !updated.linkedWorkItem) {
+        setJustFailedItemId(updated.id);
+      } else {
+        setJustFailedItemId(null);
+      }
     } catch (err) {
       setActionError(err instanceof ApiError ? err.message : 'Failed to save result.');
     } finally {
       setIsSavingResult(false);
     }
+  }
+
+  async function handleUnlinkBug(item: TestRunItemDto) {
+    if (!canManageTestRunBugs || unlinkingBugItemId !== null) return;
+    const oldKey = item.linkedWorkItem?.workItemKey;
+    setUnlinkingBugItemId(item.id);
+    setActionError(null);
+    try {
+      await unlinkTestRunItemBugApi(item.id);
+      updateItemInState({ ...item, linkedWorkItem: null });
+      onShowToast(
+        oldKey
+          ? `Unlinked ${oldKey} from ${item.caseKeySnapshot}.`
+          : `Unlinked bug from ${item.caseKeySnapshot}.`,
+      );
+    } catch (err) {
+      setActionError(err instanceof ApiError ? err.message : 'Failed to unlink bug.');
+    } finally {
+      setUnlinkingBugItemId(null);
+    }
+  }
+
+  function syncLinkedWorkItemDetails(detail: WorkItemDetailDto) {
+    const summary = toLinkedWorkItemSummary(detail);
+    setRun((prev) => {
+      if (!prev) return prev;
+      let changed = false;
+      const nextItems = prev.items.map((item) => {
+        if (item.linkedWorkItem?.id === detail.id) {
+          changed = true;
+          return { ...item, linkedWorkItem: summary };
+        }
+        return item;
+      });
+      return changed ? { ...prev, items: nextItems } : prev;
+    });
+  }
+
+  function clearDeletedWorkItemLinks(workItemId: number) {
+    setRun((prev) => {
+      if (!prev) return prev;
+      let changed = false;
+      const nextItems = prev.items.map((item) => {
+        if (item.linkedWorkItem?.id === workItemId) {
+          changed = true;
+          return { ...item, linkedWorkItem: null };
+        }
+        return item;
+      });
+      return changed ? { ...prev, items: nextItems } : prev;
+    });
   }
 
   async function handleSaveCommentOnly() {
@@ -697,11 +810,18 @@ export function TestRunExecutionView({
                       const priorityMeta = PRIORITY_META[item.prioritySnapshot];
 
                       return (
-                        <button
+                        <div
                           key={item.id}
-                          type="button"
+                          role="button"
+                          tabIndex={0}
                           onClick={() => setSelectedItemId(item.id)}
-                          className={`flex w-full flex-col gap-1 px-3 py-2.5 text-left transition-colors ${
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              setSelectedItemId(item.id);
+                            }
+                          }}
+                          className={`flex w-full cursor-pointer flex-col gap-1 px-3 py-2.5 text-left transition-colors focus:outline-none ${
                             isSelected
                               ? 'bg-indigo-50/80 ring-1 ring-inset ring-indigo-200'
                               : 'hover:bg-slate-50'
@@ -739,7 +859,17 @@ export function TestRunExecutionView({
                           <div className="line-clamp-2 text-xs font-medium text-slate-800">
                             {item.titleSnapshot}
                           </div>
-                        </button>
+
+                          {item.linkedWorkItem && (
+                            <div className="mt-0.5 flex items-center">
+                              <LinkedBugPill
+                                workItem={item.linkedWorkItem}
+                                variant="compact"
+                                onOpen={(id) => setDrawerWorkItemId(id)}
+                              />
+                            </div>
+                          )}
+                        </div>
                       );
                     })}
                   </div>
@@ -877,6 +1007,20 @@ export function TestRunExecutionView({
                     </div>
                   )}
                 </div>
+
+                {/* Fail-to-Bug Traceability Panel */}
+                <RunItemBugPanel
+                  item={selectedItem}
+                  canManageTestRunBugs={canManageTestRunBugs}
+                  isUnlinking={unlinkingBugItemId === selectedItem.id}
+                  highlight={justFailedItemId === selectedItem.id}
+                  onOpenWorkItem={(workItemId) => setDrawerWorkItemId(workItemId)}
+                  onOpenBugModal={() => {
+                    setJustFailedItemId(null);
+                    setBugModalItem(selectedItem);
+                  }}
+                  onUnlink={() => void handleUnlinkBug(selectedItem)}
+                />
               </section>
 
               {/* Frozen Snapshot Details */}
@@ -1108,6 +1252,91 @@ export function TestRunExecutionView({
           isDeleting={deletingAttachmentId === lightboxAttachment.id}
           onClose={() => setLightboxAttachment(null)}
           onDelete={(id) => void handleDeleteAttachment(id)}
+        />
+      )}
+
+      {bugModalItem && (
+        <CreateOrLinkBugModal
+          projectId={project.id}
+          run={run}
+          item={bugModalItem}
+          members={members}
+          workItemCatalog={workItemCatalog}
+          onClose={() => setBugModalItem(null)}
+          onLinked={(updatedItem) => {
+            updateItemInState(updatedItem);
+            setBugModalItem(null);
+            onShowToast(
+              updatedItem.linkedWorkItem
+                ? `Linked ${updatedItem.linkedWorkItem.workItemKey} to ${updatedItem.caseKeySnapshot}.`
+                : `Linked bug to ${updatedItem.caseKeySnapshot}.`,
+            );
+          }}
+          onCreated={(created) => {
+            const targetItemId = bugModalItem.id;
+            setRun((prev) => {
+              if (!prev) return prev;
+              const nextItems = prev.items.map((it) =>
+                it.id === targetItemId
+                  ? { ...it, linkedWorkItem: toLinkedWorkItemSummary(created) }
+                  : it,
+              );
+              return { ...prev, items: nextItems };
+            });
+            getWorkItemsApi(project.id, {})
+              .then((list) => setWorkItemCatalog(list))
+              .catch(() => {
+                // Non-fatal background refresh
+              });
+            onShowToast(`Created and linked ${created.workItemKey}.`);
+          }}
+          onOpenWorkItem={(workItemId) => {
+            setBugModalItem(null);
+            setDrawerWorkItemId(workItemId);
+          }}
+        />
+      )}
+
+      {drawerWorkItemId !== null && (
+        <WorkItemDrawer
+          projectId={project.id}
+          mode={{ kind: 'edit', workItemId: drawerWorkItemId }}
+          members={members}
+          parentCandidates={workItemCatalog}
+          canEditWorkItems={canManageTestRunBugs}
+          canDeleteWorkItems={canDeleteWorkItems}
+          isModalOpenAbove={Boolean(deleteWorkItemTarget)}
+          onClose={() => setDrawerWorkItemId(null)}
+          onOpenWorkItem={(id) => setDrawerWorkItemId(id)}
+          onCreateChild={() => {
+            onShowToast('Open the Issues pillar to create child work items.', 'warning');
+          }}
+          onCreated={(created) => {
+            syncLinkedWorkItemDetails(created);
+          }}
+          onUpdated={(updated) => {
+            syncLinkedWorkItemDetails(updated);
+          }}
+          onCommentCountChanged={() => {
+            // Comment count is not displayed on compact run pills
+          }}
+          onRequestDelete={(wi) => setDeleteWorkItemTarget(wi)}
+          onShowToast={onShowToast}
+        />
+      )}
+
+      {deleteWorkItemTarget && (
+        <DeleteWorkItemModal
+          workItem={deleteWorkItemTarget}
+          onClose={() => setDeleteWorkItemTarget(null)}
+          onDeleted={() => {
+            const deletedId = deleteWorkItemTarget.id;
+            const deletedKey = deleteWorkItemTarget.workItemKey;
+            setDeleteWorkItemTarget(null);
+            setDrawerWorkItemId(null);
+            clearDeletedWorkItemLinks(deletedId);
+            onShowToast(`Deleted ${deletedKey}.`);
+          }}
         />
       )}
 

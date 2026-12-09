@@ -8,8 +8,10 @@ interface TestRunsWorkspaceProps {
   selectedRunId: number | null;
   canExecuteTestRuns: boolean;
   canDeleteTestRuns: boolean;
+  canManageTestRunBugs: boolean;
+  canDeleteWorkItems: boolean;
   onSelectRun: (runId: number | null) => void;
-  onShowToast: (message: string) => void;
+  onShowToast: (message: string, tone?: 'success' | 'warning' | 'error') => void;
 }
 
 export function TestRunsWorkspace({
@@ -18,6 +20,8 @@ export function TestRunsWorkspace({
   selectedRunId,
   canExecuteTestRuns,
   canDeleteTestRuns,
+  canManageTestRunBugs,
+  canDeleteWorkItems,
   onSelectRun,
   onShowToast,
 }: TestRunsWorkspaceProps) {
@@ -28,6 +32,8 @@ export function TestRunsWorkspace({
         runId={selectedRunId}
         canExecuteTestRuns={canExecuteTestRuns}
         canDeleteTestRuns={canDeleteTestRuns}
+        canManageTestRunBugs={canManageTestRunBugs}
+        canDeleteWorkItems={canDeleteWorkItems}
         onBackToList={() => onSelectRun(null)}
         onShowToast={onShowToast}
       />
