@@ -282,7 +282,7 @@ public sealed class TestCaseBulkImportService(
         {
             var plan = validPlans[i];
             var caseNumber = startCaseNumber + i;
-            var caseKey = $"{projectCode}-{caseNumber}";
+            var caseKey = CaseNumberService.FormatCaseKey(projectCode, caseNumber);
             var resolvedModuleId = plan.TargetModuleKey > 0
                 ? plan.TargetModuleKey
                 : tempIdToRealId[plan.TargetModuleKey];

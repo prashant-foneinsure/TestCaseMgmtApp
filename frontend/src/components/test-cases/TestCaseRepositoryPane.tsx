@@ -764,7 +764,9 @@ export function TestCaseRepositoryPane({
             onClick={handleOpenCreateDrawer}
             title={
               !canEditTestCases
-                ? 'Viewers cannot create test cases'
+                ? project.effectiveRole === 'Developer'
+                  ? 'Developers have read-only access to the test repository'
+                  : 'Viewers cannot create test cases'
                 : !defaultCreateModuleAvailable
                   ? 'Create a module first'
                   : 'Create a new test case'

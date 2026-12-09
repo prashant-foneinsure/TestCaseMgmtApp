@@ -1,17 +1,12 @@
 import {
   ArrowRight,
-  Bug,
   CheckCircle2,
   Columns3,
-  Filter,
   GitBranch,
   History,
   Layers,
-  ListTodo,
   ListTree,
-  MessageSquare,
   ShieldCheck,
-  UserCheck,
   type LucideIcon,
 } from 'lucide-react';
 import type { ProjectDto } from '../../types/api';
@@ -32,7 +27,6 @@ interface PlaceholderContent {
   sliceLabel: string;
   summary: string;
   icon: LucideIcon;
-  activeFilterBadge?: string;
   secondaryAction?: {
     label: string;
     targetIssuesView: IssuesSubView;
@@ -101,85 +95,33 @@ function getRequirementsContent(
   };
 }
 
-function getIssuesContent(view: IssuesSubView, projectCode: string): PlaceholderContent {
-  if (view === 'board') {
-    return {
-      title: 'Issues Kanban Board',
-      sliceLabel: 'Coming in Slice 9',
-      icon: Columns3,
-      summary: `Visualize and transition ${projectCode} Epics, Requirements, Stories, Tasks, and Bugs across the fixed workflow (Backlog, ToDo, InProgress, InReview, Done).`,
-      capabilities: [
-        {
-          title: 'Drag-and-Drop Columns',
-          description:
-            'Move work items seamlessly across fixed workflow columns with instant board updates and filtering.',
-          icon: Columns3,
-        },
-        {
-          title: 'Optimistic Concurrency',
-          description:
-            'RowVersion protection prevents overwriting simultaneous ticket updates with clear 409 conflict alerts.',
-          icon: ShieldCheck,
-        },
-        {
-          title: 'Quick Slide-Over Editing',
-          description:
-            'Open any board card in the right detail drawer to inspect acceptance criteria, comments, and history.',
-          icon: History,
-        },
-      ],
-    };
-  }
-
-  const filterMeta: Record<Exclude<IssuesSubView, 'board'>, { title: string; badge?: string; icon: LucideIcon }> = {
-    all: {
-      title: 'All Issues',
-      icon: ListTodo,
-    },
-    bugs: {
-      title: 'Bugs',
-      badge: 'Quick Filter: Type = Bug',
-      icon: Bug,
-    },
-    'my-issues': {
-      title: 'My Issues',
-      badge: 'Quick Filter: Assigned to Me',
-      icon: UserCheck,
-    },
-  };
-
-  const meta = filterMeta[view];
-
+function getIssuesBoardContent(projectCode: string): PlaceholderContent {
   return {
-    title: meta.title,
-    sliceLabel: 'Coming in Slice 6b',
-    icon: meta.icon,
-    activeFilterBadge: meta.badge,
-    secondaryAction:
-      view !== 'all'
-        ? {
-            label: 'Clear Quick Filter',
-            targetIssuesView: 'all',
-          }
-        : undefined,
-    summary: `Manage unified ${projectCode} work items (${projectCode}-123 keys across Epics, Requirements, Stories, Tasks, and Bugs) with fast filtering, inline status/assignee updates, comments, and full audit history.`,
+    title: 'Issues Kanban Board',
+    sliceLabel: 'Coming in Slice 9',
+    icon: Columns3,
+    secondaryAction: {
+      label: 'View All Issues',
+      targetIssuesView: 'all',
+    },
+    summary: `Visualize and transition ${projectCode} Epics, Requirements, Stories, Tasks, and Bugs across the fixed workflow (Backlog, ToDo, InProgress, InReview, Done).`,
     capabilities: [
       {
-        title: `Unified ${projectCode}-123 Keys`,
+        title: 'Drag-and-Drop Columns',
         description:
-          'Every Epic, Requirement, Story, Task, and Bug shares one atomic project key sequence and searchable list.',
-        icon: ListTodo,
+          'Move work items seamlessly across fixed workflow columns with instant board updates and filtering.',
+        icon: Columns3,
       },
       {
-        title: 'Right Slide-Over Inspector',
+        title: 'Optimistic Concurrency',
         description:
-          'Edit details, acceptance criteria, status, and priority in-place without losing list scroll position.',
-        icon: MessageSquare,
+          'RowVersion protection prevents overwriting simultaneous ticket updates with clear 409 conflict alerts.',
+        icon: ShieldCheck,
       },
       {
-        title: 'Discussion & Status History',
+        title: 'Quick Slide-Over Editing',
         description:
-          'Collaborate with lightweight work-item comments and track every field/status transition with timestamps.',
+          'Open any board card in the right detail drawer to inspect acceptance criteria, comments, and history.',
         icon: History,
       },
     ],
@@ -194,7 +136,7 @@ interface PillarPlaceholderViewProps {
 }
 
 /**
- * Corporate roadmap placeholder for Requirements (Slice 7) and Issues (Slices 6b & 9).
+ * Corporate roadmap placeholder for Requirements (Slice 7) and Issues Kanban Board (Slice 9).
  */
 export function PillarPlaceholderView({
   project,
@@ -205,7 +147,7 @@ export function PillarPlaceholderView({
   const content =
     routeState.pillar === 'requirements'
       ? getRequirementsContent(routeState.requirementsView, project.code)
-      : getIssuesContent(routeState.issuesView, project.code);
+      : getIssuesBoardContent(project.code);
 
   const HeaderIcon = content.icon;
 
@@ -228,12 +170,6 @@ export function PillarPlaceholderView({
                   <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-medium text-amber-800 ring-1 ring-amber-200/80">
                     {content.sliceLabel}
                   </span>
-                  {content.activeFilterBadge && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-700 ring-1 ring-slate-200">
-                      <Filter className="h-3 w-3 text-slate-500" />
-                      {content.activeFilterBadge}
-                    </span>
-                  )}
                 </div>
 
                 <p className="mt-2 max-w-3xl text-xs leading-relaxed text-slate-600">

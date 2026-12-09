@@ -1,5 +1,6 @@
 import {
   AlertCircle,
+  AlertTriangle,
   CheckCircle2,
   Loader2,
 } from 'lucide-react';
@@ -20,6 +21,7 @@ import { ProjectMembersModal } from '../components/projects/ProjectMembersModal'
 import { TestCaseRepositoryPane } from '../components/test-cases/TestCaseRepositoryPane';
 import { TestRunsWorkspace } from '../components/test-runs/TestRunsWorkspace';
 import { ProjectTrashView } from '../components/trash/ProjectTrashView';
+import { IssuesWorkspace } from '../components/work-items/IssuesWorkspace';
 import type { ModuleTreeNodeDto, ProjectDto } from '../types/api';
 import {
   collectAllModuleIds,
@@ -67,7 +69,11 @@ export function ProjectWorkspacePage() {
   const [isLoadingProject, setIsLoadingProject] = useState(true);
   const [isLoadingTree, setIsLoadingTree] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [toast, setToast] = useState<{
+    message: string;
+    tone: 'success' | 'warning' | 'error';
+  } | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   const [selectedModuleId, setSelectedModuleId] = useState<number | null>(null);
   const [expandedIds, setExpandedIds] = useState<Set<number>>(new Set());
@@ -82,11 +88,26 @@ export function ProjectWorkspacePage() {
     scrollTop: 0,
   });
 
-  const showToast = useCallback((message: string) => {
-    setToastMessage(message);
-    window.setTimeout(() => {
-      setToastMessage((prev) => (prev === message ? null : prev));
-    }, 3500);
+  const showToast = useCallback(
+    (message: string, tone: 'success' | 'warning' | 'error' = 'success') => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      setToast({ message, tone });
+      toastTimerRef.current = window.setTimeout(() => {
+        setToast(null);
+        toastTimerRef.current = null;
+      }, 3500);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+    };
   }, []);
 
   const refreshProjects = useCallback(async () => {
@@ -198,6 +219,13 @@ export function ProjectWorkspacePage() {
   const canExecuteTestRuns = canEditTestCases;
   const canDeleteTestRuns = canDeleteTestCases;
   const canManageTrash = canManageModules;
+  const canEditWorkItems =
+    project?.effectiveRole === 'Admin' ||
+    project?.effectiveRole === 'QALead' ||
+    project?.effectiveRole === 'Tester' ||
+    project?.effectiveRole === 'Developer';
+  const canDeleteWorkItems =
+    project?.effectiveRole === 'Admin' || project?.effectiveRole === 'QALead';
 
   function handlePillarChange(nextPillar: ProductPillar) {
     navigate(getPillarDefaultPath(projectId, nextPillar));
@@ -292,13 +320,25 @@ export function ProjectWorkspacePage() {
         onOpenProjectTeam={() => setIsTeamModalOpen(true)}
       />
 
-      {toastMessage && (
+      {toast && (
         <div
           role="status"
-          className="fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-medium text-emerald-800 shadow-md"
+          className={`fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-medium shadow-md ${
+            toast.tone === 'warning'
+              ? 'border-amber-200 bg-amber-50 text-amber-900'
+              : toast.tone === 'error'
+                ? 'border-red-200 bg-red-50 text-red-800'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+          }`}
         >
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-          <span>{toastMessage}</span>
+          {toast.tone === 'warning' ? (
+            <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
+          ) : toast.tone === 'error' ? (
+            <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
+          ) : (
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+          )}
+          <span>{toast.message}</span>
         </div>
       )}
 
@@ -393,6 +433,16 @@ export function ProjectWorkspacePage() {
                   onShowToast={showToast}
                 />
               )
+            ) : routeState.pillar === 'issues' ? (
+              <IssuesWorkspace
+                project={project}
+                routeState={routeState}
+                canEditWorkItems={canEditWorkItems}
+                canDeleteWorkItems={canDeleteWorkItems}
+                onOpenRepository={() => handleSelectTestingView('repository')}
+                onSelectIssuesView={handleSelectIssuesView}
+                onShowToast={showToast}
+              />
             ) : (
               <PillarPlaceholderView
                 project={project}

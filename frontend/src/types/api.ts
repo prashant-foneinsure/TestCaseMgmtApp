@@ -1,6 +1,6 @@
 export type SystemRole = 'Admin' | 'User';
 
-export type ProjectRole = 'Admin' | 'QALead' | 'Tester' | 'Viewer';
+export type ProjectRole = 'Admin' | 'QALead' | 'Tester' | 'Developer' | 'Viewer';
 
 export interface BulkImportRowErrorDto {
   rowNumber: number;
@@ -581,4 +581,138 @@ export interface BulkCreateTestCasesResponse {
   createdCases: TestCaseSummaryDto[];
   errors: BulkImportRowErrorDto[];
 }
+
+export type WorkItemType = 'Epic' | 'Requirement' | 'Story' | 'Task' | 'Bug';
+
+export type WorkItemStatus = 'Backlog' | 'ToDo' | 'InProgress' | 'InReview' | 'Done';
+
+export type WorkItemPriority = 'Low' | 'Medium' | 'High' | 'Critical';
+
+export interface WorkItemSummaryDto {
+  id: number;
+  projectId: number;
+  workItemNumber: number;
+  workItemKey: string;
+  type: WorkItemType;
+  title: string;
+  status: WorkItemStatus;
+  priority: WorkItemPriority;
+  parentId: number | null;
+  parentKey: string | null;
+  parentTitle: string | null;
+  assigneeUserId: number | null;
+  assigneeName: string | null;
+  childCount: number;
+  commentCount: number;
+  rowVersion: string;
+  createdByUserId: number;
+  updatedByUserId: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface WorkItemParentSummaryDto {
+  id: number;
+  workItemKey: string;
+  title: string;
+  type: WorkItemType;
+  status: WorkItemStatus;
+}
+
+export interface WorkItemChildSummaryDto {
+  id: number;
+  workItemKey: string;
+  title: string;
+  type: WorkItemType;
+  status: WorkItemStatus;
+  priority: WorkItemPriority;
+  assigneeUserId: number | null;
+  assigneeName: string | null;
+}
+
+export interface WorkItemDetailDto {
+  id: number;
+  projectId: number;
+  workItemNumber: number;
+  workItemKey: string;
+  type: WorkItemType;
+  title: string;
+  description: string | null;
+  acceptanceCriteria: string | null;
+  status: WorkItemStatus;
+  priority: WorkItemPriority;
+  parentId: number | null;
+  parent: WorkItemParentSummaryDto | null;
+  children: WorkItemChildSummaryDto[];
+  assigneeUserId: number | null;
+  assigneeName: string | null;
+  createdByUserId: number;
+  createdByName: string;
+  updatedByUserId: number;
+  updatedByName: string;
+  commentCount: number;
+  rowVersion: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateWorkItemRequest {
+  type: WorkItemType;
+  title: string;
+  parentId?: number | null;
+  description?: string | null;
+  acceptanceCriteria?: string | null;
+  status?: WorkItemStatus | null;
+  priority?: WorkItemPriority | null;
+  assigneeUserId?: number | null;
+}
+
+export interface UpdateWorkItemRequest {
+  type: WorkItemType;
+  parentId: number | null;
+  title: string;
+  description: string | null;
+  acceptanceCriteria: string | null;
+  status: WorkItemStatus;
+  priority: WorkItemPriority;
+  assigneeUserId: number | null;
+  rowVersion: string;
+}
+
+export interface UpdateWorkItemStatusRequest {
+  status: WorkItemStatus;
+  rowVersion: string;
+}
+
+export interface WorkItemHistoryDto {
+  id: number;
+  workItemId: number;
+  changedByUserId: number;
+  changedByName: string;
+  changedAt: string;
+  fieldName: string;
+  oldValue: string | null;
+  newValue: string | null;
+  summary: string;
+}
+
+export interface WorkItemCommentDto {
+  id: number;
+  workItemId: number;
+  authorUserId: number;
+  authorName: string;
+  authorUsername: string;
+  body: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateWorkItemCommentRequest {
+  body: string;
+}
+
+export interface UpdateWorkItemCommentRequest {
+  body: string;
+}
+
 

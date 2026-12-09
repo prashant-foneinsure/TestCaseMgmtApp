@@ -122,6 +122,14 @@ export function App() {
             }
           />
           <Route
+            path="/projects/:projectId/issues/:workItemId"
+            element={
+              <ProtectedRoute>
+                <ProjectWorkspacePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
             path="/projects/:projectId"
             element={<ProjectDefaultRedirect />}
           />

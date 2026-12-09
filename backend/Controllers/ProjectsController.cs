@@ -167,6 +167,7 @@ public sealed partial class ProjectsController(
             Name = trimmedName,
             Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim(),
             NextCaseNumber = 1,
+            NextWorkItemNumber = 1,
             IsArchived = false,
             CreatedAt = DateTime.UtcNow
         };

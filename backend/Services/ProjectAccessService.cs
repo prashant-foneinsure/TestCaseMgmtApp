@@ -19,6 +19,8 @@ public sealed class ProjectAccessService(AppDbContext db)
         public bool CanExecuteTestRuns => EffectiveRole is ProjectRole.Admin or ProjectRole.QALead or ProjectRole.Tester;
         public bool CanDeleteTestRuns => EffectiveRole is ProjectRole.Admin or ProjectRole.QALead;
         public bool CanManageTrash => EffectiveRole is ProjectRole.Admin or ProjectRole.QALead;
+        public bool CanEditWorkItems => EffectiveRole is ProjectRole.Admin or ProjectRole.QALead or ProjectRole.Tester or ProjectRole.Developer;
+        public bool CanDeleteWorkItems => EffectiveRole is ProjectRole.Admin or ProjectRole.QALead;
     }
 
     public async Task<ProjectAccess> GetAccessAsync(

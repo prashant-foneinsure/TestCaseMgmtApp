@@ -626,7 +626,9 @@ export function TestRunExecutionView({
             <span>
               {run.status === 'Archived'
                 ? 'This test run is archived. Execution results and attachments are read-only.'
-                : 'You have Viewer access on this project. Execution results and attachments are read-only.'}
+                : project.effectiveRole === 'Developer'
+                  ? 'You have Developer (read-only) access to test runs. Execution results and attachments are read-only.'
+                  : 'You have Viewer access on this project. Execution results and attachments are read-only.'}
             </span>
           </div>
         )}

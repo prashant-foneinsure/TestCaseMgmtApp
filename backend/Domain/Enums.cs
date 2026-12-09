@@ -17,7 +17,8 @@ public enum ProjectRole
     Admin = 1,
     QALead = 2,
     Tester = 3,
-    Viewer = 4
+    Viewer = 4,
+    Developer = 5
 }
 
 /// <summary>
@@ -74,4 +75,39 @@ public enum TestRunItemStatus
     Failed = 3,
     Blocked = 4,
     Skipped = 5
+}
+
+/// <summary>
+/// Unified work item classification supporting Epic -> Requirement/Story -> Task/Bug hierarchies.
+/// </summary>
+public enum WorkItemType
+{
+    Epic = 1,
+    Requirement = 2,
+    Story = 3,
+    Task = 4,
+    Bug = 5
+}
+
+/// <summary>
+/// Fixed v1 workflow status for work items.
+/// </summary>
+public enum WorkItemStatus
+{
+    Backlog = 1,
+    ToDo = 2,
+    InProgress = 3,
+    InReview = 4,
+    Done = 5
+}
+
+/// <summary>
+/// Urgency and triage priority of a work item.
+/// </summary>
+public enum WorkItemPriority
+{
+    Low = 1,
+    Medium = 2,
+    High = 3,
+    Critical = 4
 }

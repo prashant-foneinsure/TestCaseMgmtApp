@@ -1,4 +1,4 @@
-﻿import {
+import {
   AlertCircle,
   Loader2,
   Settings,
@@ -25,6 +25,7 @@ import type {
   ProjectRole,
   UserLookupDto,
 } from '../../types/api';
+import { PROJECT_ROLE_BADGE_CLASSES } from '../../utils/workItemBadges';
 
 interface ProjectMembersModalProps {
   project: ProjectDto;
@@ -34,14 +35,7 @@ interface ProjectMembersModalProps {
   onShowToast: (message: string) => void;
 }
 
-const PROJECT_ROLES: ProjectRole[] = ['Admin', 'QALead', 'Tester', 'Viewer'];
-
-const ROLE_BADGE_CLASSES: Record<ProjectRole, string> = {
-  Admin: 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200',
-  QALead: 'bg-violet-50 text-violet-700 ring-1 ring-violet-200',
-  Tester: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
-  Viewer: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
-};
+const PROJECT_ROLES: ProjectRole[] = ['Admin', 'QALead', 'Tester', 'Developer', 'Viewer'];
 
 export function ProjectMembersModal({
   project,
@@ -420,7 +414,7 @@ export function ProjectMembersModal({
                             </>
                           ) : (
                             <span
-                              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${ROLE_BADGE_CLASSES[m.role]}`}
+                              className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${PROJECT_ROLE_BADGE_CLASSES[m.role]}`}
                             >
                               {m.role}
                             </span>

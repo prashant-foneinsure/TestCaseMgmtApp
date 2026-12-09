@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using TestCaseMgmt.Api.Domain;
 using TestCaseMgmt.Api.Domain.Entities;
 
 namespace TestCaseMgmt.Api.Data;
@@ -18,6 +19,9 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<TestRun> TestRuns => Set<TestRun>();
     public DbSet<TestRunItem> TestRunItems => Set<TestRunItem>();
     public DbSet<TestRunAttachment> TestRunAttachments => Set<TestRunAttachment>();
+    public DbSet<WorkItem> WorkItems => Set<WorkItem>();
+    public DbSet<WorkItemHistory> WorkItemHistory => Set<WorkItemHistory>();
+    public DbSet<WorkItemComment> WorkItemComments => Set<WorkItemComment>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -53,6 +57,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(p => p.Name).IsRequired().HasMaxLength(200);
             entity.Property(p => p.Description).HasMaxLength(1000);
             entity.Property(p => p.NextCaseNumber).HasDefaultValue(1);
+            entity.Property(p => p.NextWorkItemNumber).HasDefaultValue(1);
             entity.Property(p => p.IsArchived).HasDefaultValue(false);
             entity.Property(p => p.CreatedAt).IsRequired();
 
@@ -322,6 +327,122 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.HasQueryFilter(a =>
                 a.TestRunItem.TestRun.DeletedAt == null &&
                 a.TestRunItem.TestRun.Project.DeletedAt == null);
+        });
+
+        modelBuilder.Entity<WorkItem>(entity =>
+        {
+            entity.ToTable("WorkItems");
+            entity.HasKey(w => w.Id);
+
+            entity.Property(w => w.WorkItemNumber).IsRequired();
+            entity.Property(w => w.WorkItemKey).IsRequired().HasMaxLength(32);
+            entity.Property(w => w.Type)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasMaxLength(32);
+            entity.Property(w => w.Title).IsRequired().HasMaxLength(300);
+            entity.Property(w => w.Status)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasMaxLength(32)
+                .HasSentinel((WorkItemStatus)0)
+                .HasDefaultValue(WorkItemStatus.Backlog);
+            entity.Property(w => w.Priority)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasMaxLength(32)
+                .HasSentinel((WorkItemPriority)0)
+                .HasDefaultValue(WorkItemPriority.Medium);
+            entity.Property(w => w.RowVersion).IsRowVersion();
+            entity.Property(w => w.CreatedAt).IsRequired();
+            entity.Property(w => w.UpdatedAt).IsRequired();
+
+            entity.HasOne(w => w.Project)
+                .WithMany(p => p.WorkItems)
+                .HasForeignKey(w => w.ProjectId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(w => w.Parent)
+                .WithMany(w => w.Children)
+                .HasForeignKey(w => w.ParentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(w => w.AssigneeUser)
+                .WithMany()
+                .HasForeignKey(w => w.AssigneeUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(w => w.CreatedByUser)
+                .WithMany()
+                .HasForeignKey(w => w.CreatedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(w => w.UpdatedByUser)
+                .WithMany()
+                .HasForeignKey(w => w.UpdatedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(w => new { w.ProjectId, w.WorkItemNumber }).IsUnique();
+            entity.HasIndex(w => new { w.ProjectId, w.WorkItemKey });
+            entity.HasIndex(w => new { w.ProjectId, w.Status });
+            entity.HasIndex(w => new { w.ProjectId, w.Type });
+            entity.HasIndex(w => new { w.ProjectId, w.ParentId });
+            entity.HasIndex(w => new { w.ProjectId, w.AssigneeUserId });
+
+            entity.HasQueryFilter(w => w.DeletedAt == null && w.Project.DeletedAt == null);
+        });
+
+        modelBuilder.Entity<WorkItemHistory>(entity =>
+        {
+            entity.ToTable("WorkItemHistory");
+            entity.HasKey(h => h.Id);
+
+            entity.Property(h => h.ChangedAt).IsRequired();
+            entity.Property(h => h.FieldName).IsRequired().HasMaxLength(64);
+            entity.Property(h => h.Summary).IsRequired().HasMaxLength(500);
+
+            entity.HasOne(h => h.WorkItem)
+                .WithMany(w => w.History)
+                .HasForeignKey(h => h.WorkItemId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(h => h.ChangedByUser)
+                .WithMany()
+                .HasForeignKey(h => h.ChangedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(h => new { h.WorkItemId, h.ChangedAt });
+
+            entity.HasQueryFilter(h =>
+                h.WorkItem.DeletedAt == null &&
+                h.WorkItem.Project.DeletedAt == null);
+        });
+
+        modelBuilder.Entity<WorkItemComment>(entity =>
+        {
+            entity.ToTable("WorkItemComments");
+            entity.HasKey(c => c.Id);
+
+            entity.Property(c => c.Body).IsRequired();
+            entity.Property(c => c.CreatedAt).IsRequired();
+            entity.Property(c => c.UpdatedAt).IsRequired();
+
+            entity.HasOne(c => c.WorkItem)
+                .WithMany(w => w.Comments)
+                .HasForeignKey(c => c.WorkItemId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(c => c.AuthorUser)
+                .WithMany()
+                .HasForeignKey(c => c.AuthorUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(c => new { c.WorkItemId, c.CreatedAt });
+
+            entity.HasQueryFilter(c =>
+                c.DeletedAt == null &&
+                c.WorkItem.DeletedAt == null &&
+                c.WorkItem.Project.DeletedAt == null);
         });
     }
 }

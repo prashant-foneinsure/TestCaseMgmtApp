@@ -603,11 +603,18 @@ public sealed class TestRunsController(
     private static (string Prefix, int Number, string Raw) ParseCaseKeySortTuple(string caseKey)
     {
         var dashIndex = caseKey.LastIndexOf('-');
-        if (dashIndex > 0 &&
-            dashIndex + 1 < caseKey.Length &&
-            int.TryParse(caseKey[(dashIndex + 1)..], out var number))
+        if (dashIndex > 0 && dashIndex + 1 < caseKey.Length)
         {
-            return (caseKey[..dashIndex], number, caseKey);
+            var suffix = caseKey[(dashIndex + 1)..];
+            if (suffix.StartsWith("TC", StringComparison.OrdinalIgnoreCase))
+            {
+                suffix = suffix[2..];
+            }
+
+            if (int.TryParse(suffix, out var number))
+            {
+                return (caseKey[..dashIndex], number, caseKey);
+            }
         }
 
         return (caseKey, int.MaxValue, caseKey);

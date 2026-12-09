@@ -15,6 +15,7 @@ import { TopNavBar } from '../components/layout/TopNavBar';
 import { CreateProjectModal } from '../components/projects/CreateProjectModal';
 import { useAuth } from '../context/AuthContext';
 import type { ProjectDto } from '../types/api';
+import { PROJECT_ROLE_BADGE_CLASSES } from '../utils/workItemBadges';
 
 export function ProjectsDashboardPage() {
   const { user } = useAuth();
@@ -160,7 +161,9 @@ export function ProjectsDashboardPage() {
                           Archived
                         </span>
                       )}
-                      <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                      <span
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${PROJECT_ROLE_BADGE_CLASSES[project.effectiveRole]}`}
+                      >
                         {project.effectiveRole}
                       </span>
                     </div>

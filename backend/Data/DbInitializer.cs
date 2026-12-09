@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using TestCaseMgmt.Api.Domain;
 using TestCaseMgmt.Api.Domain.Entities;
@@ -31,6 +31,12 @@ public static class DbInitializer
         if (!await db.TestCases.IgnoreQueryFilters().AnyAsync(ct))
         {
             await SeedSampleTestCasesAsync(db, ct);
+        }
+
+        // Idempotent guard: seed sample work items only on an empty WorkItems table.
+        if (!await db.WorkItems.IgnoreQueryFilters().AnyAsync(ct))
+        {
+            await SeedSampleWorkItemsAsync(db, ct);
         }
     }
 
@@ -166,6 +172,7 @@ public static class DbInitializer
             Name = "Core Platform",
             Description = "Core insurance & platform test suite",
             NextCaseNumber = 1,
+            NextWorkItemNumber = 1,
             IsArchived = false,
             CreatedAt = now
         };
@@ -176,6 +183,7 @@ public static class DbInitializer
             Name = "Customer Portal",
             Description = "Self-service customer portal test suite",
             NextCaseNumber = 1,
+            NextWorkItemNumber = 1,
             IsArchived = false,
             CreatedAt = now
         };
@@ -483,6 +491,230 @@ public static class DbInitializer
             await db.SaveChangesAsync(ct);
         }
 
+        await transaction.CommitAsync(ct);
+    }
+
+    private static async Task SeedSampleWorkItemsAsync(AppDbContext db, CancellationToken ct)
+    {
+        var targetProject = await db.Projects
+            .AsNoTracking()
+            .Where(p => p.Code == "CORE")
+            .Select(p => new { p.Id, p.Code })
+            .FirstOrDefaultAsync(ct)
+            ?? await db.Projects
+                .AsNoTracking()
+                .OrderBy(p => p.Id)
+                .Select(p => new { p.Id, p.Code })
+                .FirstOrDefaultAsync(ct);
+
+        var users = await db.Users
+            .AsNoTracking()
+            .Where(u => u.IsActive)
+            .OrderBy(u => u.Id)
+            .Select(u => new { u.Id, u.FullName })
+            .Take(2)
+            .ToListAsync(ct);
+
+        if (targetProject is null || users.Count == 0)
+        {
+            return;
+        }
+
+        var primaryUser = users[0];
+        var secondaryUser = users.Count > 1 ? users[1] : users[0];
+        var numberService = new WorkItemNumberService(db);
+        var baseTime = DateTime.UtcNow.AddDays(-3);
+
+        await using var transaction = await db.Database.BeginTransactionAsync(ct);
+
+        async Task<WorkItem> AddItemAsync(
+            WorkItemType type,
+            int? parentId,
+            string title,
+            string? description,
+            string? acceptanceCriteria,
+            WorkItemStatus status,
+            WorkItemPriority priority,
+            int? assigneeUserId,
+            DateTime timestamp)
+        {
+            var (number, key) = await numberService.AllocateNextWorkItemKeyAsync(
+                targetProject.Id,
+                targetProject.Code,
+                ct);
+
+            var item = new WorkItem
+            {
+                ProjectId = targetProject.Id,
+                WorkItemNumber = number,
+                WorkItemKey = key,
+                Type = type,
+                ParentId = parentId,
+                Title = title,
+                Description = description,
+                AcceptanceCriteria = acceptanceCriteria,
+                Status = status,
+                Priority = priority,
+                AssigneeUserId = assigneeUserId,
+                CreatedByUserId = primaryUser.Id,
+                UpdatedByUserId = primaryUser.Id,
+                CreatedAt = timestamp,
+                UpdatedAt = timestamp
+            };
+
+            db.WorkItems.Add(item);
+            await db.SaveChangesAsync(ct);
+
+            db.WorkItemHistory.Add(new WorkItemHistory
+            {
+                WorkItemId = item.Id,
+                ChangedByUserId = primaryUser.Id,
+                ChangedAt = timestamp,
+                FieldName = "Created",
+                OldValue = null,
+                NewValue = item.WorkItemKey,
+                Summary = $"Created {item.Type} {item.WorkItemKey} (Backlog)"
+            });
+
+            return item;
+        }
+
+        var epic = await AddItemAsync(
+            WorkItemType.Epic,
+            null,
+            "Underwriting & Policy Issuance Automation",
+            "End-to-end automation for straight-through underwriting evaluation, document checks, and schedule generation.",
+            "All clean STP applications issue within 5 seconds and referral cases route cleanly to senior underwriters.",
+            WorkItemStatus.InProgress,
+            WorkItemPriority.High,
+            primaryUser.Id,
+            baseTime);
+
+        var requirement = await AddItemAsync(
+            WorkItemType.Requirement,
+            epic.Id,
+            "Straight-Through Processing (STP) Eligibility Rules",
+            "Evaluate applicant age, sum assured, BMI thresholds, and cumulative exposure against underwriting rule matrix v2.4.",
+            "- Age 18-45 and sum assured <= 500,000 auto-approves\n- Cumulative exposure > 1,000,000 refers to Senior Underwriter\n- BMI > 32 triggers tele-medical questionnaire",
+            WorkItemStatus.InReview,
+            WorkItemPriority.High,
+            secondaryUser.Id,
+            baseTime.AddHours(2));
+
+        var story = await AddItemAsync(
+            WorkItemType.Story,
+            epic.Id,
+            "Policy Schedule PDF Generation & Download",
+            "Generate a signed PDF policy schedule upon modal premium settlement and allow instant download.",
+            "- PDF renders policyholder, sum assured, riders, and effective dates\n- Download works when optional riders list is empty",
+            WorkItemStatus.InProgress,
+            WorkItemPriority.Medium,
+            primaryUser.Id,
+            baseTime.AddHours(3));
+
+        var taskDone = await AddItemAsync(
+            WorkItemType.Task,
+            requirement.Id,
+            "Implement BMI and cumulative exposure threshold calculator",
+            "Add deterministic rule evaluation service for combined policy exposure and BMI warning flags.",
+            null,
+            WorkItemStatus.Done,
+            WorkItemPriority.Medium,
+            secondaryUser.Id,
+            baseTime.AddHours(6));
+
+        var taskTodo = await AddItemAsync(
+            WorkItemType.Task,
+            story.Id,
+            "Configure PDF schedule template header and rider table bindings",
+            "Bind policyholder summary block and conditional rider endorsement rows in the schedule template.",
+            null,
+            WorkItemStatus.ToDo,
+            WorkItemPriority.Low,
+            null,
+            baseTime.AddHours(8));
+
+        var bugCritical = await AddItemAsync(
+            WorkItemType.Bug,
+            requirement.Id,
+            "Password-protected lab PDF upload returns HTTP 500 instead of 400 validation error",
+            "Uploading an encrypted PDF during document verification throws an unhandled PdfSharp exception instead of returning ProblemDetails 400.",
+            "Encrypted or corrupted PDFs return 400 Bad Request with clear validation details.",
+            WorkItemStatus.ToDo,
+            WorkItemPriority.Critical,
+            secondaryUser.Id,
+            baseTime.AddHours(12));
+
+        var bugBacklog = await AddItemAsync(
+            WorkItemType.Bug,
+            story.Id,
+            "Policy schedule download fails when zero rider endorsements are attached",
+            "Null reference occurs in the rider summary loop when a base-only policy is bound without riders.",
+            null,
+            WorkItemStatus.Backlog,
+            WorkItemPriority.High,
+            null,
+            baseTime.AddHours(14));
+
+        db.WorkItemHistory.AddRange(
+            new WorkItemHistory
+            {
+                WorkItemId = epic.Id,
+                ChangedByUserId = primaryUser.Id,
+                ChangedAt = baseTime.AddHours(1),
+                FieldName = "Status",
+                OldValue = nameof(WorkItemStatus.Backlog),
+                NewValue = nameof(WorkItemStatus.InProgress),
+                Summary = "Changed status from Backlog to InProgress"
+            },
+            new WorkItemHistory
+            {
+                WorkItemId = taskDone.Id,
+                ChangedByUserId = secondaryUser.Id,
+                ChangedAt = baseTime.AddHours(10),
+                FieldName = "Status",
+                OldValue = nameof(WorkItemStatus.InProgress),
+                NewValue = nameof(WorkItemStatus.Done),
+                Summary = "Changed status from InProgress to Done"
+            },
+            new WorkItemHistory
+            {
+                WorkItemId = bugCritical.Id,
+                ChangedByUserId = primaryUser.Id,
+                ChangedAt = baseTime.AddHours(13),
+                FieldName = "Priority",
+                OldValue = nameof(WorkItemPriority.High),
+                NewValue = nameof(WorkItemPriority.Critical),
+                Summary = "Changed priority from High to Critical"
+            });
+
+        db.WorkItemComments.AddRange(
+            new WorkItemComment
+            {
+                WorkItemId = requirement.Id,
+                AuthorUserId = primaryUser.Id,
+                Body = "Confirmed with underwriting leads that cumulative exposure checks apply across active and pending policies.",
+                CreatedAt = baseTime.AddHours(4),
+                UpdatedAt = baseTime.AddHours(4)
+            },
+            new WorkItemComment
+            {
+                WorkItemId = bugCritical.Id,
+                AuthorUserId = secondaryUser.Id,
+                Body = "Reproduced locally using an AES-encrypted lab report PDF; catching InvalidPasswordException fixes the 500.",
+                CreatedAt = baseTime.AddHours(15),
+                UpdatedAt = baseTime.AddHours(15)
+            },
+            new WorkItemComment
+            {
+                WorkItemId = bugCritical.Id,
+                AuthorUserId = primaryUser.Id,
+                Body = "Bumped priority to Critical so QA can re-verify against the Document Verification suite.",
+                CreatedAt = baseTime.AddHours(16),
+                UpdatedAt = baseTime.AddHours(16)
+            });
+
+        await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
     }
 

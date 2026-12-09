@@ -16,11 +16,20 @@ export interface WorkspaceRouteState {
   requirementsView: RequirementsSubView;
   issuesView: IssuesSubView;
   selectedRunId: number | null;
+  selectedWorkItemId: number | null;
   runsBaseSegment: RunsBaseSegment;
 }
 
+function parsePositiveIntSegment(segment: string | undefined): number | null {
+  if (!segment || !/^\d+$/.test(segment)) {
+    return null;
+  }
+  const parsed = Number(segment);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
 /**
- * Resolves the active product pillar, sub-view, and optional run execution ID
+ * Resolves the active product pillar, sub-view, and optional run/work-item ID
  * from the current router location.
  */
 export function resolveWorkspaceRoute(pathname: string, search = ''): WorkspaceRouteState {
@@ -38,15 +47,19 @@ export function resolveWorkspaceRoute(pathname: string, search = ''): WorkspaceR
       requirementsView: second === 'coverage' ? 'coverage' : 'tree',
       issuesView: 'all',
       selectedRunId: null,
+      selectedWorkItemId: null,
       runsBaseSegment: 'runs',
     };
   }
 
   if (first === 'issues') {
     let issuesView: IssuesSubView = 'all';
+    let selectedWorkItemId: number | null = null;
+
     if (second === 'board') {
       issuesView = 'board';
     } else {
+      selectedWorkItemId = parsePositiveIntSegment(rest[1]);
       const params = new URLSearchParams(search);
       if (params.get('type')?.toLowerCase() === 'bug') {
         issuesView = 'bugs';
@@ -61,16 +74,13 @@ export function resolveWorkspaceRoute(pathname: string, search = ''): WorkspaceR
       requirementsView: 'tree',
       issuesView,
       selectedRunId: null,
+      selectedWorkItemId,
       runsBaseSegment: 'runs',
     };
   }
 
   if (first === 'runs' || first === 'test-runs') {
-    const parsedRunId = rest[1] !== undefined ? Number(rest[1]) : null;
-    const selectedRunId =
-      parsedRunId !== null && Number.isInteger(parsedRunId) && parsedRunId > 0
-        ? parsedRunId
-        : null;
+    const selectedRunId = parsePositiveIntSegment(rest[1]);
 
     return {
       pillar: 'testing',
@@ -78,6 +88,7 @@ export function resolveWorkspaceRoute(pathname: string, search = ''): WorkspaceR
       requirementsView: 'tree',
       issuesView: 'all',
       selectedRunId,
+      selectedWorkItemId: null,
       runsBaseSegment: first === 'test-runs' ? 'test-runs' : 'runs',
     };
   }
@@ -91,6 +102,7 @@ export function resolveWorkspaceRoute(pathname: string, search = ''): WorkspaceR
     requirementsView: 'tree',
     issuesView: 'all',
     selectedRunId: null,
+    selectedWorkItemId: null,
     runsBaseSegment: 'runs',
   };
 }
@@ -137,6 +149,23 @@ export function getIssuesSubViewPath(projectId: number, subView: IssuesSubView):
     case 'all':
       return `/projects/${projectId}/issues`;
   }
+}
+
+export function getWorkItemDetailPath(
+  projectId: number,
+  workItemId: number,
+  search = '',
+): string {
+  return `/projects/${projectId}/issues/${workItemId}${search}`;
+}
+
+export function getIssuesListClosePath(projectId: number, search = ''): string {
+  return `/projects/${projectId}/issues${search}`;
+}
+
+export function getWorkItemPermalink(projectId: number, workItemId: number): string {
+  const path = `/projects/${projectId}/issues/${workItemId}`;
+  return typeof window !== 'undefined' ? `${window.location.origin}${path}` : path;
 }
 
 /**

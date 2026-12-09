@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TestCaseMgmt.Api.Contracts;
@@ -125,6 +125,11 @@ public sealed class ProjectMembersController(
             return Forbid();
         }
 
+        if (!Enum.IsDefined(request.Role))
+        {
+            return InvalidRequest("Invalid project role", "Specify a valid project role.");
+        }
+
         User? targetUser;
         if (request.UserId is int targetUserId)
         {
@@ -237,6 +242,11 @@ public sealed class ProjectMembersController(
         if (!access.CanManageProject)
         {
             return Forbid();
+        }
+
+        if (!Enum.IsDefined(request.Role))
+        {
+            return InvalidRequest("Invalid project role", "Specify a valid project role.");
         }
 
         var member = await db.ProjectMembers
