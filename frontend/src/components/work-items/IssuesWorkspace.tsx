@@ -10,13 +10,15 @@ import type {
   WorkItemType,
 } from '../../types/api';
 import {
+  getIssuesBoardItemClosePath,
+  getIssuesBoardItemDrawerPath,
   getIssuesListClosePath,
   getWorkItemDetailPath,
   type IssuesSubView,
   type WorkspaceRouteState,
 } from '../../utils/workspaceNavigation';
-import { PillarPlaceholderView } from '../layout/PillarPlaceholderView';
 import { DeleteWorkItemModal } from './DeleteWorkItemModal';
+import { IssuesBoardView } from './IssuesBoardView';
 import { IssuesListView } from './IssuesListView';
 import { WorkItemDrawer, type WorkItemDrawerMode } from './WorkItemDrawer';
 
@@ -25,7 +27,6 @@ interface IssuesWorkspaceProps {
   routeState: WorkspaceRouteState;
   canEditWorkItems: boolean;
   canDeleteWorkItems: boolean;
-  onOpenRepository: () => void;
   onSelectIssuesView: (view: IssuesSubView) => void;
   onShowToast: (message: string, tone?: 'success' | 'warning' | 'error') => void;
 }
@@ -37,14 +38,13 @@ interface CreateDrawerState {
 }
 
 /**
- * Coordinates the Issues pillar list, Slice 9 Board placeholder, URL-synced drawer, and modals.
+ * Coordinates the Issues pillar list, Kanban board, URL-synced drawer, and modals.
  */
 export function IssuesWorkspace({
   project,
   routeState,
   canEditWorkItems,
   canDeleteWorkItems,
-  onOpenRepository,
   onSelectIssuesView,
   onShowToast,
 }: IssuesWorkspaceProps) {
@@ -108,12 +108,12 @@ export function IssuesWorkspace({
     return () => controller.abort();
   }, [project.id, catalogNonce]);
 
-  // Clear local create mode if project changes or a URL workItemId / board route is navigated
+  // Clear local create mode if a URL workItemId is navigated
   useEffect(() => {
-    if (routeState.selectedWorkItemId !== null || routeState.issuesView === 'board') {
+    if (routeState.selectedWorkItemId !== null) {
       setCreateState(null);
     }
-  }, [project.id, routeState.selectedWorkItemId, routeState.issuesView]);
+  }, [project.id, routeState.selectedWorkItemId]);
 
   useEffect(() => {
     setCreateState(null);
@@ -121,12 +121,30 @@ export function IssuesWorkspace({
     setPatchedDetail(null);
   }, [project.id]);
 
+  const isBoardView = routeState.issuesView === 'board';
+
+  const getItemOpenPath = useCallback(
+    (workItemId: number) =>
+      isBoardView
+        ? getIssuesBoardItemDrawerPath(project.id, workItemId, location.search)
+        : getWorkItemDetailPath(project.id, workItemId, location.search),
+    [isBoardView, project.id, location.search],
+  );
+
+  const getItemClosePath = useCallback(
+    () =>
+      isBoardView
+        ? getIssuesBoardItemClosePath(project.id, location.search)
+        : getIssuesListClosePath(project.id, location.search),
+    [isBoardView, project.id, location.search],
+  );
+
   const handleOpenWorkItem = useCallback(
     (workItemId: number) => {
       setCreateState(null);
-      navigate(getWorkItemDetailPath(project.id, workItemId, location.search));
+      navigate(getItemOpenPath(workItemId));
     },
-    [project.id, location.search, navigate],
+    [getItemOpenPath, navigate],
   );
 
   const handleCloseDrawer = useCallback(() => {
@@ -134,18 +152,18 @@ export function IssuesWorkspace({
       const returnId = createState.returnToWorkItemId;
       setCreateState(null);
       if (returnId !== null) {
-        navigate(getWorkItemDetailPath(project.id, returnId, location.search));
+        navigate(getItemOpenPath(returnId));
       }
       return;
     }
-    navigate(getIssuesListClosePath(project.id, location.search));
-  }, [createState, project.id, location.search, navigate]);
+    navigate(getItemClosePath());
+  }, [createState, getItemOpenPath, getItemClosePath, navigate]);
 
   const handleOpenCreate = useCallback(
     (defaultType?: WorkItemType) => {
       if (!canEditWorkItems) return;
       if (routeState.selectedWorkItemId !== null) {
-        navigate(getIssuesListClosePath(project.id, location.search));
+        navigate(getItemClosePath());
       }
       setCreateState({
         defaultParentId: null,
@@ -153,20 +171,20 @@ export function IssuesWorkspace({
         returnToWorkItemId: null,
       });
     },
-    [canEditWorkItems, routeState.selectedWorkItemId, project.id, location.search, navigate],
+    [canEditWorkItems, routeState.selectedWorkItemId, getItemClosePath, navigate],
   );
 
   const handleCreateChild = useCallback(
     (parentId: number) => {
       if (!canEditWorkItems) return;
-      navigate(getIssuesListClosePath(project.id, location.search));
+      navigate(getItemClosePath());
       setCreateState({
         defaultParentId: parentId,
         defaultType: 'Task',
         returnToWorkItemId: parentId,
       });
     },
-    [canEditWorkItems, project.id, location.search, navigate],
+    [canEditWorkItems, getItemClosePath, navigate],
   );
 
   const handleCreated = useCallback(
@@ -175,9 +193,9 @@ export function IssuesWorkspace({
       setCatalogNonce((n) => n + 1);
       setListRefreshNonce((n) => n + 1);
       onShowToast(`Created ${created.workItemKey}.`);
-      navigate(getWorkItemDetailPath(project.id, created.id, location.search));
+      navigate(getItemOpenPath(created.id));
     },
-    [project.id, location.search, navigate, onShowToast],
+    [getItemOpenPath, navigate, onShowToast],
   );
 
   const handleWorkItemUpdated = useCallback((updated: WorkItemDetailDto) => {
@@ -213,29 +231,17 @@ export function IssuesWorkspace({
       setListRefreshNonce((n) => n + 1);
       onShowToast(`Deleted ${deletedKey}.`);
       if (routeState.selectedWorkItemId === deletedId) {
-        navigate(getIssuesListClosePath(project.id, location.search), { replace: true });
+        navigate(getItemClosePath(), { replace: true });
       }
     },
     [
       deleteTarget?.workItemKey,
       routeState.selectedWorkItemId,
-      project.id,
-      location.search,
+      getItemClosePath,
       navigate,
       onShowToast,
     ],
   );
-
-  if (routeState.issuesView === 'board') {
-    return (
-      <PillarPlaceholderView
-        project={project}
-        routeState={routeState}
-        onOpenRepository={onOpenRepository}
-        onSelectIssuesView={onSelectIssuesView}
-      />
-    );
-  }
 
   const drawerMode: WorkItemDrawerMode | null = createState
     ? {
@@ -249,23 +255,41 @@ export function IssuesWorkspace({
 
   return (
     <div className="relative flex min-w-0 flex-1 overflow-hidden">
-      <IssuesListView
-        project={project}
-        issuesView={routeState.issuesView}
-        members={members}
-        canEditWorkItems={canEditWorkItems}
-        selectedWorkItemId={routeState.selectedWorkItemId}
-        refreshNonce={listRefreshNonce}
-        patchedDetail={patchedDetail}
-        commentCountPatch={commentCountPatch}
-        linkedTestCountPatch={linkedTestCountPatch}
-        deletedItemPatch={deletedItemPatch}
-        onSelectIssuesView={onSelectIssuesView}
-        onOpenWorkItem={handleOpenWorkItem}
-        onOpenCreate={handleOpenCreate}
-        onWorkItemUpdated={handleWorkItemUpdated}
-        onShowToast={onShowToast}
-      />
+      {routeState.issuesView === 'board' ? (
+        <IssuesBoardView
+          project={project}
+          members={members}
+          canEditWorkItems={canEditWorkItems}
+          selectedWorkItemId={routeState.selectedWorkItemId}
+          refreshNonce={listRefreshNonce}
+          patchedDetail={patchedDetail}
+          commentCountPatch={commentCountPatch}
+          linkedTestCountPatch={linkedTestCountPatch}
+          deletedItemPatch={deletedItemPatch}
+          onOpenWorkItem={handleOpenWorkItem}
+          onOpenCreate={handleOpenCreate}
+          onWorkItemUpdated={handleWorkItemUpdated}
+          onShowToast={onShowToast}
+        />
+      ) : (
+        <IssuesListView
+          project={project}
+          issuesView={routeState.issuesView}
+          members={members}
+          canEditWorkItems={canEditWorkItems}
+          selectedWorkItemId={routeState.selectedWorkItemId}
+          refreshNonce={listRefreshNonce}
+          patchedDetail={patchedDetail}
+          commentCountPatch={commentCountPatch}
+          linkedTestCountPatch={linkedTestCountPatch}
+          deletedItemPatch={deletedItemPatch}
+          onSelectIssuesView={onSelectIssuesView}
+          onOpenWorkItem={handleOpenWorkItem}
+          onOpenCreate={handleOpenCreate}
+          onWorkItemUpdated={handleWorkItemUpdated}
+          onShowToast={onShowToast}
+        />
+      )}
 
       {drawerMode && (
         <WorkItemDrawer

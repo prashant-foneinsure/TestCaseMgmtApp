@@ -441,7 +441,6 @@ export function ProjectWorkspacePage() {
                 routeState={routeState}
                 canEditWorkItems={canEditWorkItems}
                 canDeleteWorkItems={canDeleteWorkItems}
-                onOpenRepository={() => handleSelectTestingView('repository')}
                 onSelectIssuesView={handleSelectIssuesView}
                 onShowToast={showToast}
               />

@@ -32,6 +32,7 @@ import type {
 } from '../../types/api';
 import {
   getUserInitials,
+  summaryFromWorkItemDetail,
   WORK_ITEM_PRIORITY_META,
   WORK_ITEM_PRIORITY_OPTIONS,
   WORK_ITEM_STATUS_META,
@@ -57,30 +58,6 @@ interface IssuesListViewProps {
   onOpenCreate: (defaultType?: WorkItemType) => void;
   onWorkItemUpdated: (updated: WorkItemDetailDto) => void;
   onShowToast: (message: string, tone?: 'success' | 'warning' | 'error') => void;
-}
-
-function summaryFromDetail(
-  existing: WorkItemSummaryDto,
-  detail: WorkItemDetailDto,
-): WorkItemSummaryDto {
-  return {
-    ...existing,
-    type: detail.type,
-    title: detail.title,
-    status: detail.status,
-    priority: detail.priority,
-    parentId: detail.parentId,
-    parentKey: detail.parent?.workItemKey ?? null,
-    parentTitle: detail.parent?.title ?? null,
-    assigneeUserId: detail.assigneeUserId,
-    assigneeName: detail.assigneeName,
-    childCount: detail.children.length,
-    commentCount: detail.commentCount,
-    linkedTestCaseCount: detail.linkedTestCaseCount,
-    rowVersion: detail.rowVersion,
-    updatedByUserId: detail.updatedByUserId,
-    updatedAt: detail.updatedAt,
-  };
 }
 
 const VIEW_HEADERS: Record<
@@ -206,7 +183,7 @@ export function IssuesListView({
     if (!patchedDetail) return;
     setItems((prev) =>
       prev.map((row) =>
-        row.id === patchedDetail.id ? summaryFromDetail(row, patchedDetail) : row,
+        row.id === patchedDetail.id ? summaryFromWorkItemDetail(row, patchedDetail) : row,
       ),
     );
   }, [patchedDetail]);
@@ -370,7 +347,7 @@ export function IssuesListView({
         rowVersion: item.rowVersion,
       });
       setItems((prev) =>
-        prev.map((row) => (row.id === item.id ? summaryFromDetail(row, updated) : row)),
+        prev.map((row) => (row.id === item.id ? summaryFromWorkItemDetail(row, updated) : row)),
       );
       onWorkItemUpdated(updated);
       onShowToast(
@@ -391,7 +368,7 @@ export function IssuesListView({
         try {
           const latest = await getWorkItemByIdApi(item.id);
           setItems((prev) =>
-            prev.map((row) => (row.id === item.id ? summaryFromDetail(row, latest) : row)),
+            prev.map((row) => (row.id === item.id ? summaryFromWorkItemDetail(row, latest) : row)),
           );
           onWorkItemUpdated(latest);
         } catch {

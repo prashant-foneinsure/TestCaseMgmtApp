@@ -8,8 +8,10 @@ import {
 } from 'lucide-react';
 import type {
   ProjectRole,
+  WorkItemDetailDto,
   WorkItemPriority,
   WorkItemStatus,
+  WorkItemSummaryDto,
   WorkItemType,
 } from '../types/api';
 
@@ -183,4 +185,32 @@ export function getUserInitials(fullName: string | null | undefined): string {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? '')
     .join('');
+}
+
+/**
+ * Patches an existing WorkItemSummaryDto row in-place from a freshly returned WorkItemDetailDto
+ * (e.g., after drawer save or PATCH /status) so rowVersion and counts stay synchronized.
+ */
+export function summaryFromWorkItemDetail(
+  existing: WorkItemSummaryDto,
+  detail: WorkItemDetailDto,
+): WorkItemSummaryDto {
+  return {
+    ...existing,
+    type: detail.type,
+    title: detail.title,
+    status: detail.status,
+    priority: detail.priority,
+    parentId: detail.parentId,
+    parentKey: detail.parent?.workItemKey ?? null,
+    parentTitle: detail.parent?.title ?? null,
+    assigneeUserId: detail.assigneeUserId,
+    assigneeName: detail.assigneeName,
+    childCount: detail.children.length,
+    commentCount: detail.commentCount,
+    linkedTestCaseCount: detail.linkedTestCaseCount,
+    rowVersion: detail.rowVersion,
+    updatedByUserId: detail.updatedByUserId,
+    updatedAt: detail.updatedAt,
+  };
 }

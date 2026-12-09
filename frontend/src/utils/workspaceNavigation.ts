@@ -61,6 +61,8 @@ export function resolveWorkspaceRoute(pathname: string, search = ''): WorkspaceR
 
     if (second === 'board') {
       issuesView = 'board';
+      const params = new URLSearchParams(search);
+      selectedWorkItemId = parsePositiveIntSegment(params.get('item') ?? undefined);
     } else {
       selectedWorkItemId = parsePositiveIntSegment(rest[1]);
       const params = new URLSearchParams(search);
@@ -188,6 +190,25 @@ export function getWorkItemDetailPath(
 
 export function getIssuesListClosePath(projectId: number, search = ''): string {
   return `/projects/${projectId}/issues${search}`;
+}
+
+export function getIssuesBoardItemDrawerPath(
+  projectId: number,
+  workItemId: number,
+  currentSearch = '',
+): string {
+  const base = `/projects/${projectId}/issues/board`;
+  const params = new URLSearchParams(currentSearch);
+  params.set('item', String(workItemId));
+  return `${base}?${params.toString()}`;
+}
+
+export function getIssuesBoardItemClosePath(projectId: number, currentSearch = ''): string {
+  const base = `/projects/${projectId}/issues/board`;
+  const params = new URLSearchParams(currentSearch);
+  params.delete('item');
+  const qs = params.toString();
+  return qs ? `${base}?${qs}` : base;
 }
 
 export function getWorkItemPermalink(projectId: number, workItemId: number): string {
