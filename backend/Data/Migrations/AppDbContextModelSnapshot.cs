@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209073842_AddWorkItemTestCases";
+    public override string LastMigrationId => "20261209083522_AddTestRunItemLinkedWorkItem";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -396,6 +396,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<int?>("ExecutedByUserId")
                     .HasColumnType("int");
 
+                b.Property<int?>("LinkedWorkItemId")
+                    .HasColumnType("int");
+
                 b.Property<string>("ModulePathSnapshot")
                     .IsRequired()
                     .HasMaxLength(1000)
@@ -433,6 +436,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("ExecutedByUserId");
+
+                b.HasIndex("LinkedWorkItemId");
 
                 b.HasIndex("TestCaseId");
 
@@ -872,6 +877,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("ExecutedByUserId")
                     .OnDelete(DeleteBehavior.Restrict);
 
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.WorkItem", "LinkedWorkItem")
+                    .WithMany("LinkedRunItems")
+                    .HasForeignKey("LinkedWorkItemId")
+                    .OnDelete(DeleteBehavior.Restrict);
+
                 b.HasOne("TestCaseMgmt.Api.Domain.Entities.TestCase", "TestCase")
                     .WithMany()
                     .HasForeignKey("TestCaseId")
@@ -884,6 +894,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("ExecutedByUser");
+
+                b.Navigation("LinkedWorkItem");
 
                 b.Navigation("TestCase");
 
@@ -1058,6 +1070,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Comments");
 
                 b.Navigation("History");
+
+                b.Navigation("LinkedRunItems");
 
                 b.Navigation("TestCaseLinks");
             });

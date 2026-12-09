@@ -64,6 +64,38 @@ public sealed record TestRunAttachmentDto(
     string UploadedByName,
     DateTime UploadedAt);
 
+public sealed record TestRunLinkedWorkItemDto(
+    int Id,
+    string WorkItemKey,
+    WorkItemType Type,
+    string Title,
+    WorkItemStatus Status,
+    WorkItemPriority Priority);
+
+public sealed record BugSuggestionDto(
+    int Id,
+    string WorkItemKey,
+    string Title,
+    WorkItemStatus Status,
+    WorkItemPriority Priority,
+    int? AssigneeUserId,
+    string? AssigneeName,
+    int LinkedFailureCount,
+    bool IsLinkedToTestCase,
+    DateTime CreatedAt,
+    DateTime UpdatedAt);
+
+public sealed record CreateBugFromTestRunItemRequest(
+    [MaxLength(300)] string? Title = null,
+    [MaxLength(20000)] string? Description = null,
+    WorkItemPriority? Priority = null,
+    int? AssigneeUserId = null,
+    int? ParentId = null,
+    bool LinkToTestCase = true);
+
+public sealed record LinkTestRunItemBugRequest(
+    [Range(1, int.MaxValue)] int WorkItemId);
+
 public sealed record TestRunItemDto(
     int Id,
     int TestRunId,
@@ -80,7 +112,8 @@ public sealed record TestRunItemDto(
     int? ExecutedByUserId,
     string? ExecutedByName,
     DateTime? ExecutedAt,
-    IReadOnlyList<TestRunAttachmentDto> Attachments);
+    IReadOnlyList<TestRunAttachmentDto> Attachments,
+    TestRunLinkedWorkItemDto? LinkedWorkItem);
 
 public sealed record TestRunDetailDto(
     int Id,

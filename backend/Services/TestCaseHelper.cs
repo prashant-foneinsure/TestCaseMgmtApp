@@ -315,4 +315,59 @@ public static class TestCaseHelper
                 s.TestData,
                 s.ExpectedResult)).ToList());
     }
+
+    public static TestRunLinkedWorkItemDto? ToTestRunLinkedWorkItemDto(WorkItem? linkedWorkItem)
+    {
+        if (linkedWorkItem is null || linkedWorkItem.DeletedAt != null)
+        {
+            return null;
+        }
+
+        return new TestRunLinkedWorkItemDto(
+            linkedWorkItem.Id,
+            linkedWorkItem.WorkItemKey,
+            linkedWorkItem.Type,
+            linkedWorkItem.Title,
+            linkedWorkItem.Status,
+            linkedWorkItem.Priority);
+    }
+
+    public static TestRunItemDto ToTestRunItemDto(
+        TestRunItem item,
+        string? executedByName,
+        TestRunLinkedWorkItemDto? linkedWorkItemOverride = null)
+    {
+        var attachments = item.Attachments
+            .OrderBy(a => a.UploadedAt)
+            .ThenBy(a => a.Id)
+            .Select(a => new TestRunAttachmentDto(
+                a.Id,
+                a.TestRunItemId,
+                a.OriginalFileName,
+                a.ContentType,
+                a.SizeBytes,
+                a.UploadedByUserId,
+                a.UploadedByUser.FullName,
+                a.UploadedAt))
+            .ToList();
+
+        return new TestRunItemDto(
+            item.Id,
+            item.TestRunId,
+            item.TestCaseId,
+            item.ModulePathSnapshot,
+            item.CaseKeySnapshot,
+            item.TitleSnapshot,
+            item.PreconditionsSnapshot,
+            ParseStepsSnapshotJson(item.StepsJsonSnapshot),
+            item.StepsJsonSnapshot,
+            item.PrioritySnapshot,
+            item.Status,
+            item.Comment,
+            item.ExecutedByUserId,
+            executedByName,
+            item.ExecutedAt,
+            attachments,
+            linkedWorkItemOverride ?? ToTestRunLinkedWorkItemDto(item.LinkedWorkItem));
+    }
 }

@@ -38,4 +38,5 @@ public sealed class WorkItem
     public ICollection<WorkItemHistory> History { get; set; } = [];
     public ICollection<WorkItemComment> Comments { get; set; } = [];
     public ICollection<WorkItemTestCase> TestCaseLinks { get; set; } = [];
+    public ICollection<TestRunItem> LinkedRunItems { get; set; } = [];
 }

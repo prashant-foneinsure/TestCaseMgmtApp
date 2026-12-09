@@ -293,8 +293,14 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
                 .HasForeignKey(i => i.ExecutedByUserId)
                 .OnDelete(DeleteBehavior.Restrict);
 
+            entity.HasOne(i => i.LinkedWorkItem)
+                .WithMany(w => w.LinkedRunItems)
+                .HasForeignKey(i => i.LinkedWorkItemId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             entity.HasIndex(i => new { i.TestRunId, i.Status });
             entity.HasIndex(i => i.TestCaseId);
+            entity.HasIndex(i => i.LinkedWorkItemId);
 
             // Only filter by TestRun/Project soft-delete so frozen snapshots remain visible even if the source TestCase is deleted.
             entity.HasQueryFilter(i =>

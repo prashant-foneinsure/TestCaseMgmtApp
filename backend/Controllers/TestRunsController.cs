@@ -257,7 +257,7 @@ public sealed class TestRunsController(
             .FirstAsync(ct);
 
         var itemDtos = run.Items
-            .Select(i => ToItemDto(i, null, []))
+            .Select(i => TestCaseHelper.ToTestRunItemDto(i, null))
             .ToList();
 
         var metrics = BuildMetrics(itemDtos);
@@ -321,6 +321,7 @@ public sealed class TestRunsController(
             .AsNoTracking()
             .Where(i => i.TestRunId == runId)
             .Include(i => i.ExecutedByUser)
+            .Include(i => i.LinkedWorkItem)
             .Include(i => i.Attachments)
                 .ThenInclude(a => a.UploadedByUser)
             .ToListAsync(ct);
@@ -328,24 +329,7 @@ public sealed class TestRunsController(
         var orderedItemDtos = items
             .OrderBy(i => i.ModulePathSnapshot, StringComparer.OrdinalIgnoreCase)
             .ThenBy(i => ParseCaseKeySortTuple(i.CaseKeySnapshot))
-            .Select(i =>
-            {
-                var attachments = i.Attachments
-                    .OrderBy(a => a.UploadedAt)
-                    .ThenBy(a => a.Id)
-                    .Select(a => new TestRunAttachmentDto(
-                        a.Id,
-                        a.TestRunItemId,
-                        a.OriginalFileName,
-                        a.ContentType,
-                        a.SizeBytes,
-                        a.UploadedByUserId,
-                        a.UploadedByUser.FullName,
-                        a.UploadedAt))
-                    .ToList();
-
-                return ToItemDto(i, i.ExecutedByUser?.FullName, attachments);
-            })
+            .Select(i => TestCaseHelper.ToTestRunItemDto(i, i.ExecutedByUser?.FullName))
             .ToList();
 
         var metrics = BuildMetrics(orderedItemDtos);
@@ -493,6 +477,7 @@ public sealed class TestRunsController(
 
         var item = await db.TestRunItems
             .Include(i => i.TestRun)
+            .Include(i => i.LinkedWorkItem)
             .Include(i => i.Attachments)
                 .ThenInclude(a => a.UploadedByUser)
             .FirstOrDefaultAsync(i => i.Id == itemId, ct);
@@ -537,45 +522,7 @@ public sealed class TestRunsController(
 
         await db.SaveChangesAsync(ct);
 
-        var attachments = item.Attachments
-            .OrderBy(a => a.UploadedAt)
-            .ThenBy(a => a.Id)
-            .Select(a => new TestRunAttachmentDto(
-                a.Id,
-                a.TestRunItemId,
-                a.OriginalFileName,
-                a.ContentType,
-                a.SizeBytes,
-                a.UploadedByUserId,
-                a.UploadedByUser.FullName,
-                a.UploadedAt))
-            .ToList();
-
-        return Ok(ToItemDto(item, executedByName, attachments));
-    }
-
-    private static TestRunItemDto ToItemDto(
-        TestRunItem item,
-        string? executedByName,
-        IReadOnlyList<TestRunAttachmentDto> attachments)
-    {
-        return new TestRunItemDto(
-            item.Id,
-            item.TestRunId,
-            item.TestCaseId,
-            item.ModulePathSnapshot,
-            item.CaseKeySnapshot,
-            item.TitleSnapshot,
-            item.PreconditionsSnapshot,
-            TestCaseHelper.ParseStepsSnapshotJson(item.StepsJsonSnapshot),
-            item.StepsJsonSnapshot,
-            item.PrioritySnapshot,
-            item.Status,
-            item.Comment,
-            item.ExecutedByUserId,
-            executedByName,
-            item.ExecutedAt,
-            attachments);
+        return Ok(TestCaseHelper.ToTestRunItemDto(item, executedByName));
     }
 
     private static TestRunMetricsDto BuildMetrics(IReadOnlyList<TestRunItemDto> items)

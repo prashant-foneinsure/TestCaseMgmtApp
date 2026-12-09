@@ -43,6 +43,25 @@ public sealed record WorkItemChildSummaryDto(
     int? AssigneeUserId,
     string? AssigneeName);
 
+public sealed record WorkItemLinkedAttachmentDto(
+    int Id,
+    string OriginalFileName,
+    string ContentType,
+    long SizeBytes);
+
+public sealed record WorkItemLinkedRunItemDto(
+    int TestRunItemId,
+    int TestRunId,
+    string TestRunName,
+    string? Environment,
+    string CaseKeySnapshot,
+    string TitleSnapshot,
+    TestRunItemStatus Status,
+    string? Comment,
+    string? ExecutedByName,
+    DateTime? ExecutedAt,
+    IReadOnlyList<WorkItemLinkedAttachmentDto> Attachments);
+
 public sealed record WorkItemDetailDto(
     int Id,
     int ProjectId,
@@ -57,6 +76,7 @@ public sealed record WorkItemDetailDto(
     int? ParentId,
     WorkItemParentSummaryDto? Parent,
     IReadOnlyList<WorkItemChildSummaryDto> Children,
+    IReadOnlyList<WorkItemLinkedRunItemDto> LinkedRunItems,
     int? AssigneeUserId,
     string? AssigneeName,
     int CreatedByUserId,

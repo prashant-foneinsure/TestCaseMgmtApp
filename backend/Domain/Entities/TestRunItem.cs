@@ -18,9 +18,11 @@ public sealed class TestRunItem
     public string? Comment { get; set; }
     public int? ExecutedByUserId { get; set; }
     public DateTime? ExecutedAt { get; set; }
+    public int? LinkedWorkItemId { get; set; }
 
     public TestRun TestRun { get; set; } = null!;
     public TestCase? TestCase { get; set; }
     public User? ExecutedByUser { get; set; }
+    public WorkItem? LinkedWorkItem { get; set; }
     public ICollection<TestRunAttachment> Attachments { get; set; } = [];
 }

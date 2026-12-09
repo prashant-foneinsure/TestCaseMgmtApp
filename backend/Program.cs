@@ -48,6 +48,7 @@ builder.Services.AddSingleton<JwtTokenService>();
 builder.Services.AddScoped<ProjectAccessService>();
 builder.Services.AddScoped<CaseNumberService>();
 builder.Services.AddScoped<WorkItemNumberService>();
+builder.Services.AddScoped<WorkItemService>();
 builder.Services.AddScoped<TraceabilityCoverageService>();
 builder.Services.AddScoped<TestCaseBulkImportService>();
 builder.Services.AddScoped<TestCaseSpreadsheetService>();
