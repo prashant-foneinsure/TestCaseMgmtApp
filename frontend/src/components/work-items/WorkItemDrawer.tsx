@@ -7,6 +7,7 @@ import {
   Copy,
   GitBranch,
   History,
+  Link2,
   Loader2,
   MessageSquare,
   Plus,
@@ -48,8 +49,10 @@ import {
   WORK_ITEM_TYPE_OPTIONS,
 } from '../../utils/workItemBadges';
 import { getWorkItemPermalink } from '../../utils/workspaceNavigation';
+import { TestCaseLinkPickerModal } from './TestCaseLinkPickerModal';
 import { WorkItemCommentsTab } from './WorkItemCommentsTab';
 import { WorkItemHistoryTab } from './WorkItemHistoryTab';
+import { WorkItemLinkedTestsTab } from './WorkItemLinkedTestsTab';
 
 export type WorkItemDrawerMode =
   | { kind: 'create'; defaultParentId: number | null; defaultType?: WorkItemType }
@@ -69,11 +72,13 @@ interface WorkItemDrawerProps {
   onCreated: (created: WorkItemDetailDto) => void;
   onUpdated: (updated: WorkItemDetailDto) => void;
   onCommentCountChanged: (workItemId: number, nextCount: number) => void;
+  onLinkedTestCasesChanged?: (workItemId: number, nextCount: number) => void;
+  externalRefreshNonce?: number;
   onRequestDelete: (workItem: { id: number; workItemKey: string; title: string }) => void;
   onShowToast: (message: string, tone?: 'success' | 'warning' | 'error') => void;
 }
 
-type DrawerTab = 'details' | 'comments' | 'history';
+type DrawerTab = 'details' | 'tests' | 'comments' | 'history';
 
 /**
  * Right slide-over drawer for creating, inspecting, and editing work items with comments and history.
@@ -92,6 +97,8 @@ export function WorkItemDrawer({
   onCreated,
   onUpdated,
   onCommentCountChanged,
+  onLinkedTestCasesChanged,
+  externalRefreshNonce = 0,
   onRequestDelete,
   onShowToast,
 }: WorkItemDrawerProps) {
@@ -100,6 +107,10 @@ export function WorkItemDrawer({
   const [activeTab, setActiveTab] = useState<DrawerTab>('details');
   const [detail, setDetail] = useState<WorkItemDetailDto | null>(null);
   const [commentCount, setCommentCount] = useState(0);
+  const [linkedTestCount, setLinkedTestCount] = useState(0);
+  const [linkedTestsRefreshNonce, setLinkedTestsRefreshNonce] = useState(0);
+  const [historyRefreshNonce, setHistoryRefreshNonce] = useState(0);
+  const [linkPickerLinkedIds, setLinkPickerLinkedIds] = useState<Set<number> | null>(null);
   const [isLoading, setIsLoading] = useState(mode.kind === 'edit');
   const [loadError, setLoadError] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
@@ -127,6 +138,7 @@ export function WorkItemDrawer({
   const applyDetailToForm = useCallback((dto: WorkItemDetailDto) => {
     setDetail(dto);
     setCommentCount(dto.commentCount);
+    setLinkedTestCount(dto.linkedTestCaseCount);
     setType(dto.type);
     setTitle(dto.title);
     setStatus(dto.status);
@@ -145,10 +157,12 @@ export function WorkItemDrawer({
     setFormError(null);
     setConflictMessage(null);
     setCopiedLink(false);
+    setLinkPickerLinkedIds(null);
 
     if (mode.kind === 'create') {
       setDetail(null);
       setCommentCount(0);
+      setLinkedTestCount(0);
       setIsLoading(false);
       setLoadError(null);
       setType(mode.defaultType ?? 'Task');
@@ -195,14 +209,21 @@ export function WorkItemDrawer({
   }, [mode, projectId, applyDetailToForm]);
 
   useEffect(() => {
+    if (externalRefreshNonce > 0 && mode.kind === 'edit') {
+      setLinkedTestsRefreshNonce((n) => n + 1);
+      setHistoryRefreshNonce((n) => n + 1);
+    }
+  }, [externalRefreshNonce, mode.kind]);
+
+  useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape' && !isModalOpenAbove) {
+      if (e.key === 'Escape' && !isModalOpenAbove && !linkPickerLinkedIds) {
         onClose();
       }
     }
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isModalOpenAbove, onClose]);
+  }, [isModalOpenAbove, linkPickerLinkedIds, onClose]);
 
   const assigneeOptions = useMemo(() => {
     const activeMembers = members.filter((m) => m.isActive);
@@ -275,6 +296,21 @@ export function WorkItemDrawer({
       }
     },
     [mode, onCommentCountChanged],
+  );
+
+  const handleLinksSyncedFromTab = useCallback((count: number) => {
+    setLinkedTestCount(count);
+  }, []);
+
+  const handleLinksMutatedFromTab = useCallback(
+    (nextCount: number) => {
+      setLinkedTestCount(nextCount);
+      setHistoryRefreshNonce((n) => n + 1);
+      if (mode.kind === 'edit') {
+        onLinkedTestCasesChanged?.(mode.workItemId, nextCount);
+      }
+    },
+    [mode, onLinkedTestCasesChanged],
   );
 
   async function handleCopyLink() {
@@ -490,6 +526,22 @@ export function WorkItemDrawer({
 
             <button
               type="button"
+              onClick={() => setActiveTab('tests')}
+              className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
+                activeTab === 'tests'
+                  ? 'border-indigo-600 text-indigo-700'
+                  : 'border-transparent text-slate-500 hover:text-slate-800'
+              }`}
+            >
+              <Link2 className="h-3.5 w-3.5" />
+              <span>Linked Tests</span>
+              <span className="rounded-full bg-slate-200/80 px-1.5 py-0.2 text-[10px] font-semibold text-slate-600">
+                {linkedTestCount}
+              </span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setActiveTab('comments')}
               className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
                 activeTab === 'comments'
@@ -539,6 +591,20 @@ export function WorkItemDrawer({
               </button>
             </div>
           </div>
+        ) : activeTab === 'tests' && mode.kind === 'edit' && detail ? (
+          <WorkItemLinkedTestsTab
+            workItemId={mode.workItemId}
+            workItemKey={detail.workItemKey}
+            workItemType={detail.type}
+            canManageLinks={canEditWorkItems}
+            refreshNonce={linkedTestsRefreshNonce}
+            onRequestOpenLinkModal={(alreadyLinkedIds) =>
+              setLinkPickerLinkedIds(alreadyLinkedIds)
+            }
+            onLinksSynced={handleLinksSyncedFromTab}
+            onLinksMutated={handleLinksMutatedFromTab}
+            onShowToast={onShowToast}
+          />
         ) : activeTab === 'comments' && mode.kind === 'edit' ? (
           <WorkItemCommentsTab
             workItemId={mode.workItemId}
@@ -549,7 +615,7 @@ export function WorkItemDrawer({
         ) : activeTab === 'history' && mode.kind === 'edit' ? (
           <WorkItemHistoryTab
             workItemId={mode.workItemId}
-            refreshKey={detail?.rowVersion ?? ''}
+            refreshKey={`${detail?.rowVersion ?? ''}-${historyRefreshNonce}`}
           />
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-1 flex-col overflow-hidden">
@@ -937,6 +1003,23 @@ export function WorkItemDrawer({
           </form>
         )}
       </div>
+
+      {linkPickerLinkedIds && mode.kind === 'edit' && detail && (
+        <TestCaseLinkPickerModal
+          projectId={projectId}
+          workItem={{ id: detail.id, workItemKey: detail.workItemKey, title: detail.title }}
+          initialLinkedIds={linkPickerLinkedIds}
+          onClose={() => setLinkPickerLinkedIds(null)}
+          onLinked={(updated) => {
+            setLinkPickerLinkedIds(null);
+            setLinkedTestCount(updated.length);
+            setLinkedTestsRefreshNonce((n) => n + 1);
+            setHistoryRefreshNonce((n) => n + 1);
+            onLinkedTestCasesChanged?.(detail.id, updated.length);
+            onShowToast(`Linked test cases on ${detail.workItemKey}.`);
+          }}
+        />
+      )}
     </div>
   );
 }

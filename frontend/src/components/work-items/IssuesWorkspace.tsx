@@ -63,6 +63,11 @@ export function IssuesWorkspace({
     count: number;
     nonce: number;
   } | null>(null);
+  const [linkedTestCountPatch, setLinkedTestCountPatch] = useState<{
+    workItemId: number;
+    count: number;
+    nonce: number;
+  } | null>(null);
   const [deletedItemPatch, setDeletedItemPatch] = useState<{
     workItemId: number;
     nonce: number;
@@ -188,6 +193,14 @@ export function IssuesWorkspace({
     }));
   }, []);
 
+  const handleLinkedTestCasesChanged = useCallback((workItemId: number, count: number) => {
+    setLinkedTestCountPatch((prev) => ({
+      workItemId,
+      count,
+      nonce: (prev?.nonce ?? 0) + 1,
+    }));
+  }, []);
+
   const handleDeleted = useCallback(
     (deletedId: number) => {
       const deletedKey = deleteTarget?.workItemKey ?? `#${deletedId}`;
@@ -245,6 +258,7 @@ export function IssuesWorkspace({
         refreshNonce={listRefreshNonce}
         patchedDetail={patchedDetail}
         commentCountPatch={commentCountPatch}
+        linkedTestCountPatch={linkedTestCountPatch}
         deletedItemPatch={deletedItemPatch}
         onSelectIssuesView={onSelectIssuesView}
         onOpenWorkItem={handleOpenWorkItem}
@@ -268,6 +282,7 @@ export function IssuesWorkspace({
           onCreated={handleCreated}
           onUpdated={handleWorkItemUpdated}
           onCommentCountChanged={handleCommentCountChanged}
+          onLinkedTestCasesChanged={handleLinkedTestCasesChanged}
           onRequestDelete={(wi) => setDeleteTarget(wi)}
           onShowToast={onShowToast}
         />

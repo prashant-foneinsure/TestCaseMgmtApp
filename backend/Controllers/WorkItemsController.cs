@@ -127,6 +127,7 @@ public sealed class WorkItemsController(
                 AssigneeName = w.AssigneeUser != null ? w.AssigneeUser.FullName : null,
                 ChildCount = w.Children.Count(),
                 CommentCount = w.Comments.Count(),
+                LinkedTestCaseCount = w.TestCaseLinks.Count(),
                 w.RowVersion,
                 w.CreatedByUserId,
                 w.UpdatedByUserId,
@@ -151,6 +152,7 @@ public sealed class WorkItemsController(
             r.AssigneeName,
             r.ChildCount,
             r.CommentCount,
+            r.LinkedTestCaseCount,
             Convert.ToBase64String(r.RowVersion),
             r.CreatedByUserId,
             r.UpdatedByUserId,
@@ -686,6 +688,7 @@ public sealed class WorkItemsController(
                 w.UpdatedByUserId,
                 UpdatedByName = w.UpdatedByUser.FullName,
                 CommentCount = w.Comments.Count(),
+                LinkedTestCaseCount = w.TestCaseLinks.Count(),
                 w.RowVersion,
                 w.CreatedAt,
                 w.UpdatedAt
@@ -718,6 +721,7 @@ public sealed class WorkItemsController(
             row.UpdatedByUserId,
             row.UpdatedByName,
             row.CommentCount,
+            row.LinkedTestCaseCount,
             Convert.ToBase64String(row.RowVersion),
             row.CreatedAt,
             row.UpdatedAt);

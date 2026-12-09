@@ -19,6 +19,7 @@ public sealed record WorkItemSummaryDto(
     string? AssigneeName,
     int ChildCount,
     int CommentCount,
+    int LinkedTestCaseCount,
     string RowVersion,
     int CreatedByUserId,
     int UpdatedByUserId,
@@ -63,6 +64,7 @@ public sealed record WorkItemDetailDto(
     int UpdatedByUserId,
     string UpdatedByName,
     int CommentCount,
+    int LinkedTestCaseCount,
     string RowVersion,
     DateTime CreatedAt,
     DateTime UpdatedAt);

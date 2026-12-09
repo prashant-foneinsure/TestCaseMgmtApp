@@ -111,3 +111,15 @@ public enum WorkItemPriority
     High = 3,
     Critical = 4
 }
+
+/// <summary>
+/// Aggregated test execution coverage status for a requirement, story, or epic.
+/// </summary>
+public enum CoverageStatus
+{
+    Uncovered = 1,
+    Failing = 2,
+    Blocked = 3,
+    Passing = 4,
+    Partial = 5
+}

@@ -35,4 +35,5 @@ public sealed class TestCase
     public User UpdatedByUser { get; set; } = null!;
     public ICollection<TestStep> Steps { get; set; } = [];
     public ICollection<TestCaseHistory> History { get; set; } = [];
+    public ICollection<WorkItemTestCase> WorkItemLinks { get; set; } = [];
 }

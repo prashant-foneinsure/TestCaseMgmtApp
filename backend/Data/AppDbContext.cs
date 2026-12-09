@@ -22,6 +22,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public DbSet<WorkItem> WorkItems => Set<WorkItem>();
     public DbSet<WorkItemHistory> WorkItemHistory => Set<WorkItemHistory>();
     public DbSet<WorkItemComment> WorkItemComments => Set<WorkItemComment>();
+    public DbSet<WorkItemTestCase> WorkItemTestCases => Set<WorkItemTestCase>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -443,6 +444,39 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
                 c.DeletedAt == null &&
                 c.WorkItem.DeletedAt == null &&
                 c.WorkItem.Project.DeletedAt == null);
+        });
+
+        modelBuilder.Entity<WorkItemTestCase>(entity =>
+        {
+            entity.ToTable("WorkItemTestCases");
+            entity.HasKey(wt => new { wt.WorkItemId, wt.TestCaseId });
+
+            entity.Property(wt => wt.CreatedAt).IsRequired();
+
+            entity.HasOne(wt => wt.WorkItem)
+                .WithMany(w => w.TestCaseLinks)
+                .HasForeignKey(wt => wt.WorkItemId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(wt => wt.TestCase)
+                .WithMany(tc => tc.WorkItemLinks)
+                .HasForeignKey(wt => wt.TestCaseId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne(wt => wt.CreatedByUser)
+                .WithMany()
+                .HasForeignKey(wt => wt.CreatedByUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasIndex(wt => wt.TestCaseId);
+
+            // Matches both WorkItem and TestCase soft-delete filters to avoid required-navigation warnings.
+            entity.HasQueryFilter(wt =>
+                wt.WorkItem.DeletedAt == null &&
+                wt.WorkItem.Project.DeletedAt == null &&
+                wt.TestCase.DeletedAt == null &&
+                wt.TestCase.Module.DeletedAt == null &&
+                wt.TestCase.Project.DeletedAt == null);
         });
     }
 }

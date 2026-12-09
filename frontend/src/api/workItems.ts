@@ -1,6 +1,8 @@
 import type {
   CreateWorkItemCommentRequest,
   CreateWorkItemRequest,
+  LinkedTestCaseDto,
+  LinkWorkItemTestCasesRequest,
   UpdateWorkItemCommentRequest,
   UpdateWorkItemRequest,
   UpdateWorkItemStatusRequest,
@@ -173,6 +175,38 @@ export function updateWorkItemCommentApi(
  */
 export function deleteWorkItemCommentApi(commentId: number): Promise<void> {
   return apiFetch<void>(`/api/work-item-comments/${commentId}`, {
+    method: 'DELETE',
+  });
+}
+
+/**
+ * Lists active test cases linked to a work item along with their latest execution status.
+ */
+export function getWorkItemTestCasesApi(
+  workItemId: number,
+  signal?: AbortSignal,
+): Promise<LinkedTestCaseDto[]> {
+  return apiFetch<LinkedTestCaseDto[]>(`/api/work-items/${workItemId}/test-cases`, { signal });
+}
+
+/**
+ * Links one or more test cases to a work item idempotently and returns the updated linked list.
+ */
+export function linkWorkItemTestCasesApi(
+  workItemId: number,
+  request: LinkWorkItemTestCasesRequest,
+): Promise<LinkedTestCaseDto[]> {
+  return apiFetch<LinkedTestCaseDto[]>(`/api/work-items/${workItemId}/test-cases`, {
+    method: 'POST',
+    body: JSON.stringify(request),
+  });
+}
+
+/**
+ * Unlinks a test case from a work item.
+ */
+export function unlinkWorkItemTestCaseApi(workItemId: number, testCaseId: number): Promise<void> {
+  return apiFetch<void>(`/api/work-items/${workItemId}/test-cases/${testCaseId}`, {
     method: 'DELETE',
   });
 }

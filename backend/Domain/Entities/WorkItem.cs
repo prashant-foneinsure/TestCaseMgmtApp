@@ -37,4 +37,5 @@ public sealed class WorkItem
     public User UpdatedByUser { get; set; } = null!;
     public ICollection<WorkItemHistory> History { get; set; } = [];
     public ICollection<WorkItemComment> Comments { get; set; } = [];
+    public ICollection<WorkItemTestCase> TestCaseLinks { get; set; } = [];
 }

@@ -41,13 +41,16 @@ export function resolveWorkspaceRoute(pathname: string, search = ''): WorkspaceR
   const second = rest[1]?.toLowerCase();
 
   if (first === 'requirements') {
+    const params = new URLSearchParams(search);
+    const selectedWorkItemId = parsePositiveIntSegment(params.get('item') ?? undefined);
+
     return {
       pillar: 'requirements',
       testingView: 'repository',
       requirementsView: second === 'coverage' ? 'coverage' : 'tree',
       issuesView: 'all',
       selectedRunId: null,
-      selectedWorkItemId: null,
+      selectedWorkItemId,
       runsBaseSegment: 'runs',
     };
   }
@@ -136,6 +139,30 @@ export function getRequirementsSubViewPath(
   return subView === 'coverage'
     ? `/projects/${projectId}/requirements/coverage`
     : `/projects/${projectId}/requirements`;
+}
+
+export function getRequirementsItemDrawerPath(
+  projectId: number,
+  subView: RequirementsSubView,
+  workItemId: number,
+  currentSearch = '',
+): string {
+  const base = getRequirementsSubViewPath(projectId, subView);
+  const params = new URLSearchParams(currentSearch);
+  params.set('item', String(workItemId));
+  return `${base}?${params.toString()}`;
+}
+
+export function getRequirementsItemClosePath(
+  projectId: number,
+  subView: RequirementsSubView,
+  currentSearch = '',
+): string {
+  const base = getRequirementsSubViewPath(projectId, subView);
+  const params = new URLSearchParams(currentSearch);
+  params.delete('item');
+  const qs = params.toString();
+  return qs ? `${base}?${qs}` : base;
 }
 
 export function getIssuesSubViewPath(projectId: number, subView: IssuesSubView): string {

@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261209055508_AddWorkItemsAndDeveloperRole";
+    public override string LastMigrationId => "20261209073842_AddWorkItemTestCases";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -713,6 +713,29 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("WorkItemHistory");
             });
 
+        modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.WorkItemTestCase", b =>
+            {
+                b.Property<int>("WorkItemId")
+                    .HasColumnType("int");
+
+                b.Property<int>("TestCaseId")
+                    .HasColumnType("int");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<int>("CreatedByUserId")
+                    .HasColumnType("int");
+
+                b.HasKey("WorkItemId", "TestCaseId");
+
+                b.HasIndex("CreatedByUserId");
+
+                b.HasIndex("TestCaseId");
+
+                b.ToTable("WorkItemTestCases");
+            });
+
         modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.Module", b =>
             {
                 b.HasOne("TestCaseMgmt.Api.Domain.Entities.Module", "Parent")
@@ -957,6 +980,33 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("WorkItem");
             });
 
+        modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.WorkItemTestCase", b =>
+            {
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.User", "CreatedByUser")
+                    .WithMany()
+                    .HasForeignKey("CreatedByUserId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.TestCase", "TestCase")
+                    .WithMany("WorkItemLinks")
+                    .HasForeignKey("TestCaseId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("TestCaseMgmt.Api.Domain.Entities.WorkItem", "WorkItem")
+                    .WithMany("TestCaseLinks")
+                    .HasForeignKey("WorkItemId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("CreatedByUser");
+
+                b.Navigation("TestCase");
+
+                b.Navigation("WorkItem");
+            });
+
         modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.Module", b =>
             {
                 b.Navigation("Children");
@@ -982,6 +1032,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("History");
 
                 b.Navigation("Steps");
+
+                b.Navigation("WorkItemLinks");
             });
 
         modelBuilder.Entity("TestCaseMgmt.Api.Domain.Entities.TestRun", b =>
@@ -1006,6 +1058,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Comments");
 
                 b.Navigation("History");
+
+                b.Navigation("TestCaseLinks");
             });
 #pragma warning restore 612, 618
     }

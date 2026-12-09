@@ -604,6 +604,7 @@ export interface WorkItemSummaryDto {
   assigneeName: string | null;
   childCount: number;
   commentCount: number;
+  linkedTestCaseCount: number;
   rowVersion: string;
   createdByUserId: number;
   updatedByUserId: number;
@@ -651,6 +652,7 @@ export interface WorkItemDetailDto {
   updatedByUserId: number;
   updatedByName: string;
   commentCount: number;
+  linkedTestCaseCount: number;
   rowVersion: string;
   createdAt: string;
   updatedAt: string;
@@ -713,6 +715,101 @@ export interface CreateWorkItemCommentRequest {
 
 export interface UpdateWorkItemCommentRequest {
   body: string;
+}
+
+export type CoverageStatus = 'Uncovered' | 'Failing' | 'Blocked' | 'Passing' | 'Partial';
+
+export interface LinkedTestCaseDto {
+  testCaseId: number;
+  caseKey: string;
+  title: string;
+  moduleId: number;
+  modulePath: string;
+  priority: TestCasePriority;
+  type: TestCaseType;
+  automationStatus: AutomationStatus;
+  latestRunStatus: TestRunItemStatus;
+  latestRunId: number | null;
+  latestExecutedAt: string | null;
+}
+
+export interface LinkWorkItemTestCasesRequest {
+  testCaseIds: number[];
+}
+
+export interface LinkedWorkItemDto {
+  workItemId: number;
+  workItemKey: string;
+  type: WorkItemType;
+  title: string;
+  status: WorkItemStatus;
+  priority: WorkItemPriority;
+}
+
+export interface RequirementTreeNodeDto {
+  id: number;
+  parentId: number | null;
+  workItemKey: string;
+  type: WorkItemType;
+  title: string;
+  status: WorkItemStatus;
+  priority: WorkItemPriority;
+  assigneeName: string | null;
+  hasAcceptanceCriteria: boolean;
+  linkedTestCaseCount: number;
+  passedCount: number;
+  failedCount: number;
+  blockedCount: number;
+  skippedCount: number;
+  untestedCount: number;
+  coverageStatus: CoverageStatus;
+  childCount: number;
+  children: RequirementTreeNodeDto[];
+}
+
+export interface RequirementEpicSummaryDto {
+  id: number;
+  workItemKey: string;
+  title: string;
+  status: WorkItemStatus;
+}
+
+export interface RequirementsCoverageSummaryDto {
+  totalRequirements: number;
+  coveredCount: number;
+  uncoveredCount: number;
+  coveragePercent: number;
+  passingCount: number;
+  failingCount: number;
+  blockedCount: number;
+  partialCount: number;
+}
+
+export interface RequirementCoverageItemDto {
+  id: number;
+  workItemKey: string;
+  type: WorkItemType;
+  title: string;
+  status: WorkItemStatus;
+  priority: WorkItemPriority;
+  assigneeUserId: number | null;
+  assigneeName: string | null;
+  hasAcceptanceCriteria: boolean;
+  parentId: number | null;
+  epic: RequirementEpicSummaryDto | null;
+  coverageStatus: CoverageStatus;
+  linkedTestCaseCount: number;
+  passedCount: number;
+  failedCount: number;
+  blockedCount: number;
+  skippedCount: number;
+  untestedCount: number;
+  linkedTestCases: LinkedTestCaseDto[];
+}
+
+export interface RequirementsCoverageResponseDto {
+  summary: RequirementsCoverageSummaryDto;
+  items: RequirementCoverageItemDto[];
 }
 
 

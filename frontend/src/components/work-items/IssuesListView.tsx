@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Bug,
   GitBranch,
+  Link2,
   ListTodo,
   Loader2,
   MessageSquare,
@@ -49,6 +50,7 @@ interface IssuesListViewProps {
   refreshNonce: number;
   patchedDetail: WorkItemDetailDto | null;
   commentCountPatch: { workItemId: number; count: number; nonce: number } | null;
+  linkedTestCountPatch: { workItemId: number; count: number; nonce: number } | null;
   deletedItemPatch: { workItemId: number; nonce: number } | null;
   onSelectIssuesView: (view: IssuesSubView) => void;
   onOpenWorkItem: (workItemId: number) => void;
@@ -74,6 +76,7 @@ function summaryFromDetail(
     assigneeName: detail.assigneeName,
     childCount: detail.children.length,
     commentCount: detail.commentCount,
+    linkedTestCaseCount: detail.linkedTestCaseCount,
     rowVersion: detail.rowVersion,
     updatedByUserId: detail.updatedByUserId,
     updatedAt: detail.updatedAt,
@@ -113,6 +116,7 @@ export function IssuesListView({
   refreshNonce,
   patchedDetail,
   commentCountPatch,
+  linkedTestCountPatch,
   deletedItemPatch,
   onSelectIssuesView,
   onOpenWorkItem,
@@ -218,6 +222,18 @@ export function IssuesListView({
       ),
     );
   }, [commentCountPatch]);
+
+  // Patch linked test case count immediately when links change in drawer
+  useEffect(() => {
+    if (!linkedTestCountPatch) return;
+    setItems((prev) =>
+      prev.map((row) =>
+        row.id === linkedTestCountPatch.workItemId
+          ? { ...row, linkedTestCaseCount: linkedTestCountPatch.count }
+          : row,
+      ),
+    );
+  }, [linkedTestCountPatch]);
 
   // Remove deleted item immediately from list
   useEffect(() => {
@@ -683,6 +699,16 @@ export function IssuesListView({
                               >
                                 <MessageSquare className="h-3 w-3 text-slate-400" />
                                 {item.commentCount}
+                              </span>
+                            )}
+
+                            {item.linkedTestCaseCount > 0 && (
+                              <span
+                                className="inline-flex shrink-0 items-center gap-0.5 rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700"
+                                title={`${item.linkedTestCaseCount} linked test ${item.linkedTestCaseCount === 1 ? 'case' : 'cases'}`}
+                              >
+                                <Link2 className="h-3 w-3 text-indigo-500" />
+                                {item.linkedTestCaseCount}
                               </span>
                             )}
                           </div>

@@ -10,7 +10,6 @@ import { ApiError } from '../api/client';
 import { getModuleTreeApi } from '../api/modules';
 import { getProjectByIdApi, getProjectsApi } from '../api/projects';
 import { ProjectDashboardView } from '../components/dashboard/ProjectDashboardView';
-import { PillarPlaceholderView } from '../components/layout/PillarPlaceholderView';
 import { TopNavBar } from '../components/layout/TopNavBar';
 import { WorkspaceRail } from '../components/layout/WorkspaceRail';
 import { DeleteModuleModal } from '../components/modules/DeleteModuleModal';
@@ -18,6 +17,7 @@ import { ModuleFormModal } from '../components/modules/ModuleFormModal';
 import { ModuleTreeSidebar } from '../components/modules/ModuleTreeSidebar';
 import { MoveModuleModal } from '../components/modules/MoveModuleModal';
 import { ProjectMembersModal } from '../components/projects/ProjectMembersModal';
+import { RequirementsWorkspace } from '../components/requirements/RequirementsWorkspace';
 import { TestCaseRepositoryPane } from '../components/test-cases/TestCaseRepositoryPane';
 import { TestRunsWorkspace } from '../components/test-runs/TestRunsWorkspace';
 import { ProjectTrashView } from '../components/trash/ProjectTrashView';
@@ -444,11 +444,12 @@ export function ProjectWorkspacePage() {
                 onShowToast={showToast}
               />
             ) : (
-              <PillarPlaceholderView
+              <RequirementsWorkspace
                 project={project}
                 routeState={routeState}
-                onOpenRepository={() => handleSelectTestingView('repository')}
-                onSelectIssuesView={handleSelectIssuesView}
+                canEditWorkItems={canEditWorkItems}
+                canDeleteWorkItems={canDeleteWorkItems}
+                onShowToast={showToast}
               />
             )}
           </div>

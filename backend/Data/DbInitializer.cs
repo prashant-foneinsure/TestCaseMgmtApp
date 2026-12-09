@@ -38,6 +38,12 @@ public static class DbInitializer
         {
             await SeedSampleWorkItemsAsync(db, ct);
         }
+
+        // Idempotent guard: seed requirement-to-test-case links only on an empty WorkItemTestCases table.
+        if (!await db.WorkItemTestCases.IgnoreQueryFilters().AnyAsync(ct))
+        {
+            await SeedSampleWorkItemTestCasesAsync(db, ct);
+        }
     }
 
     private static async Task EnsureLegacyUsersHaveUsernamesAsync(AppDbContext db, CancellationToken ct)
@@ -716,6 +722,96 @@ public static class DbInitializer
 
         await db.SaveChangesAsync(ct);
         await transaction.CommitAsync(ct);
+    }
+
+    private static async Task SeedSampleWorkItemTestCasesAsync(AppDbContext db, CancellationToken ct)
+    {
+        const string stpRequirementTitle = "Straight-Through Processing (STP) Eligibility Rules";
+
+        var coreProjectId = await db.Projects
+            .AsNoTracking()
+            .Where(p => p.Code == "CORE")
+            .Select(p => (int?)p.Id)
+            .FirstOrDefaultAsync(ct);
+
+        var stpRequirement = await db.WorkItems
+            .AsNoTracking()
+            .Where(w =>
+                (coreProjectId == null || w.ProjectId == coreProjectId.Value) &&
+                w.Type == WorkItemType.Requirement &&
+                w.Title == stpRequirementTitle)
+            .OrderBy(w => w.Id)
+            .Select(w => new { w.Id, w.ProjectId })
+            .FirstOrDefaultAsync(ct);
+
+        var creatorId = await db.Users
+            .AsNoTracking()
+            .Where(u => u.IsActive)
+            .OrderBy(u => u.Id)
+            .Select(u => (int?)u.Id)
+            .FirstOrDefaultAsync(ct);
+
+        if (stpRequirement is null || creatorId is null)
+        {
+            return;
+        }
+
+        var hasOtherRequirementOrStory = await db.WorkItems
+            .AsNoTracking()
+            .AnyAsync(w =>
+                w.ProjectId == stpRequirement.ProjectId &&
+                (w.Type == WorkItemType.Requirement || w.Type == WorkItemType.Story) &&
+                w.Id != stpRequirement.Id, ct);
+
+        if (!hasOtherRequirementOrStory)
+        {
+            return;
+        }
+
+        var targetCaseTitles = new[]
+        {
+            "Auto-approve standard risk application within STP threshold",
+            "Refer application to senior underwriter when cumulative exposure exceeds limit",
+            "Require tele-medical questionnaire when BMI exceeds configured threshold"
+        };
+
+        var stpCases = await db.TestCases
+            .AsNoTracking()
+            .Where(tc => tc.ProjectId == stpRequirement.ProjectId && targetCaseTitles.Contains(tc.Title))
+            .OrderBy(tc => tc.CaseNumber)
+            .Select(tc => new { tc.Id, tc.CaseKey })
+            .ToListAsync(ct);
+
+        if (stpCases.Count == 0)
+        {
+            return;
+        }
+
+        var now = DateTime.UtcNow;
+        foreach (var tc in stpCases)
+        {
+            db.WorkItemTestCases.Add(new WorkItemTestCase
+            {
+                WorkItemId = stpRequirement.Id,
+                TestCaseId = tc.Id,
+                CreatedByUserId = creatorId.Value,
+                CreatedAt = now
+            });
+        }
+
+        var linkedKeys = stpCases.Select(tc => tc.CaseKey).ToList();
+        db.WorkItemHistory.Add(new WorkItemHistory
+        {
+            WorkItemId = stpRequirement.Id,
+            ChangedByUserId = creatorId.Value,
+            ChangedAt = now,
+            FieldName = "TestCases",
+            OldValue = null,
+            NewValue = string.Join(", ", linkedKeys),
+            Summary = $"Linked {linkedKeys.Count} test cases ({string.Join(", ", linkedKeys)})"
+        });
+
+        await db.SaveChangesAsync(ct);
     }
 
     private sealed record SampleCaseSeed(

@@ -6,6 +6,7 @@ import type {
   BulkMoveTestCasesResponse,
   CloneTestCaseRequest,
   CreateTestCaseRequest,
+  LinkedWorkItemDto,
   TestCaseDetailDto,
   TestCaseHistoryDto,
   TestCasePriority,
@@ -120,6 +121,13 @@ export function getTestCaseHistoryApi(
   signal?: AbortSignal,
 ): Promise<TestCaseHistoryDto[]> {
   return apiFetch<TestCaseHistoryDto[]>(`/api/test-cases/${id}/history`, { signal });
+}
+
+export function getTestCaseWorkItemsApi(
+  id: number,
+  signal?: AbortSignal,
+): Promise<LinkedWorkItemDto[]> {
+  return apiFetch<LinkedWorkItemDto[]>(`/api/test-cases/${id}/work-items`, { signal });
 }
 
 export function bulkCreateTestCasesApi(
