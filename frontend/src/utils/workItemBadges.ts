@@ -50,32 +50,32 @@ export const WORK_ITEM_TYPE_META: Record<
   Epic: {
     label: 'Epic',
     icon: Zap,
-    badgeClass: 'bg-violet-50 text-violet-700 ring-1 ring-violet-200',
-    iconClass: 'text-violet-600',
+    badgeClass: 'bg-stone-100 text-stone-800 ring-1 ring-inset ring-stone-500/25',
+    iconClass: 'text-stone-700',
   },
   Requirement: {
     label: 'Requirement',
     icon: ClipboardList,
-    badgeClass: 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200',
-    iconClass: 'text-indigo-600',
+    badgeClass: 'bg-sage-100/90 text-sage-800 ring-1 ring-inset ring-sage-600/25',
+    iconClass: 'text-sage-700',
   },
   Story: {
     label: 'Story',
     icon: Bookmark,
-    badgeClass: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
-    iconClass: 'text-emerald-600',
+    badgeClass: 'bg-emerald-50/90 text-emerald-800 ring-1 ring-inset ring-emerald-600/25',
+    iconClass: 'text-emerald-700',
   },
   Task: {
     label: 'Task',
     icon: SquareCheck,
-    badgeClass: 'bg-sky-50 text-sky-700 ring-1 ring-sky-200',
-    iconClass: 'text-sky-600',
+    badgeClass: 'bg-sand-200/90 text-sand-800 ring-1 ring-inset ring-sand-500/30',
+    iconClass: 'text-sand-700',
   },
   Bug: {
     label: 'Bug',
     icon: Bug,
-    badgeClass: 'bg-rose-50 text-rose-700 ring-1 ring-rose-200',
-    iconClass: 'text-rose-600',
+    badgeClass: 'bg-terracotta-50 text-terracotta-700 ring-1 ring-inset ring-terracotta-600/25',
+    iconClass: 'text-terracotta-600',
   },
 };
 
@@ -90,33 +90,33 @@ export const WORK_ITEM_STATUS_META: Record<
 > = {
   Backlog: {
     label: 'Backlog',
-    badgeClass: 'bg-slate-100 text-slate-700 ring-1 ring-slate-200',
-    selectClass: 'border-slate-200 bg-slate-100/80 text-slate-700',
-    dotClass: 'bg-slate-400',
+    badgeClass: 'bg-sand-200/90 text-sand-800 ring-1 ring-inset ring-sand-500/30',
+    selectClass: 'border-sand-350 bg-sand-200/80 text-sand-800',
+    dotClass: 'bg-sand-500',
   },
   ToDo: {
     label: 'To Do',
-    badgeClass: 'bg-sky-50 text-sky-700 ring-1 ring-sky-200',
-    selectClass: 'border-sky-200 bg-sky-50 text-sky-700',
-    dotClass: 'bg-sky-500',
+    badgeClass: 'bg-stone-100 text-stone-700 ring-1 ring-inset ring-stone-500/25',
+    selectClass: 'border-stone-300 bg-stone-100 text-stone-700',
+    dotClass: 'bg-stone-500',
   },
   InProgress: {
     label: 'In Progress',
-    badgeClass: 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200',
-    selectClass: 'border-indigo-200 bg-indigo-50 text-indigo-700',
-    dotClass: 'bg-indigo-500',
+    badgeClass: 'bg-sage-50 text-sage-700 ring-1 ring-inset ring-sage-600/25',
+    selectClass: 'border-sage-200 bg-sage-50 text-sage-700',
+    dotClass: 'bg-sage-600',
   },
   InReview: {
     label: 'In Review',
-    badgeClass: 'bg-amber-50 text-amber-800 ring-1 ring-amber-200',
+    badgeClass: 'bg-amber-50/90 text-amber-800 ring-1 ring-inset ring-amber-600/25',
     selectClass: 'border-amber-200 bg-amber-50 text-amber-800',
     dotClass: 'bg-amber-500',
   },
   Done: {
     label: 'Done',
-    badgeClass: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
-    selectClass: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-    dotClass: 'bg-emerald-500',
+    badgeClass: 'bg-sage-100/90 text-sage-800 ring-1 ring-inset ring-sage-600/25',
+    selectClass: 'border-sage-200 bg-sage-100 text-sage-800',
+    dotClass: 'bg-sage-700',
   },
 };
 
@@ -130,32 +130,32 @@ export const WORK_ITEM_PRIORITY_META: Record<
 > = {
   Critical: {
     label: 'Critical',
-    badgeClass: 'bg-red-50 text-red-700 ring-1 ring-red-200',
-    dotClass: 'bg-red-500',
+    badgeClass: 'bg-terracotta-50 text-terracotta-700 ring-1 ring-inset ring-terracotta-600/25',
+    dotClass: 'bg-terracotta-600',
   },
   High: {
     label: 'High',
-    badgeClass: 'bg-amber-50 text-amber-800 ring-1 ring-amber-200',
+    badgeClass: 'bg-amber-50/90 text-amber-800 ring-1 ring-inset ring-amber-600/25',
     dotClass: 'bg-amber-500',
   },
   Medium: {
     label: 'Medium',
-    badgeClass: 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200',
-    dotClass: 'bg-indigo-500',
+    badgeClass: 'bg-sand-200/90 text-sand-800 ring-1 ring-inset ring-sand-500/30',
+    dotClass: 'bg-sand-600',
   },
   Low: {
     label: 'Low',
-    badgeClass: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
-    dotClass: 'bg-slate-400',
+    badgeClass: 'bg-sand-100 text-sand-700 ring-1 ring-inset ring-sand-400/50',
+    dotClass: 'bg-sand-500',
   },
 };
 
 export const PROJECT_ROLE_BADGE_CLASSES: Record<ProjectRole, string> = {
-  Admin: 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200',
-  QALead: 'bg-violet-50 text-violet-700 ring-1 ring-violet-200',
-  Tester: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
-  Developer: 'bg-sky-50 text-sky-700 ring-1 ring-sky-200',
-  Viewer: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
+  Admin: 'bg-sage-100/90 text-sage-800 ring-1 ring-inset ring-sage-600/25',
+  QALead: 'bg-stone-100 text-stone-800 ring-1 ring-inset ring-stone-500/25',
+  Tester: 'bg-emerald-50/90 text-emerald-800 ring-1 ring-inset ring-emerald-600/25',
+  Developer: 'bg-amber-50/90 text-amber-800 ring-1 ring-inset ring-amber-600/25',
+  Viewer: 'bg-sand-200/80 text-sand-700 ring-1 ring-inset ring-sand-500/30',
 };
 
 /**

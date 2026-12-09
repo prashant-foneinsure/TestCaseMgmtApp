@@ -95,13 +95,13 @@ export function KanbanCard({
         }
       }}
       aria-label={`${item.workItemKey} ${item.title}`}
-      className={`group relative flex flex-col gap-2 rounded-lg border bg-white p-2.5 text-left shadow-xs transition select-none focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+      className={`group relative flex flex-col gap-2 rounded-lg border bg-white p-2.5 text-left shadow-xs transition-all select-none focus:outline-none focus:ring-2 focus:ring-sage-500 ${
         canEditWorkItems && !isMoving ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
       } ${
         isSelected
-          ? 'border-indigo-400 bg-indigo-50/30 ring-2 ring-indigo-500/80'
-          : 'border-slate-200 hover:border-slate-300 hover:shadow-sm'
-      } ${isDragging ? 'opacity-45 ring-2 ring-indigo-300' : ''} ${
+          ? 'border-sage-400 bg-sage-50/30 ring-2 ring-sage-500/80'
+          : 'border-sand-300/80 hover:border-sand-350 hover:shadow-sm'
+      } ${isDragging ? 'opacity-45 ring-2 ring-sage-300' : ''} ${
         isMoving ? 'pointer-events-none opacity-75' : ''
       }`}
     >
@@ -114,7 +114,7 @@ export function KanbanCard({
           >
             <TypeIcon className="h-3 w-3" />
           </span>
-          <span className="truncate font-mono text-[11px] font-semibold text-slate-600">
+          <span className="truncate font-mono text-[11px] font-semibold text-sand-700">
             {item.workItemKey}
           </span>
         </div>
@@ -122,7 +122,7 @@ export function KanbanCard({
         <div className="flex shrink-0 items-center gap-1">
           {isMoving && (
             <Loader2
-              className="h-3.5 w-3.5 animate-spin text-indigo-500"
+              className="h-3.5 w-3.5 animate-spin text-sage-500"
               aria-label="Updating status"
             />
           )}
@@ -140,8 +140,8 @@ export function KanbanCard({
                 title="Move to status"
                 aria-label={`Move ${item.workItemKey} to another status`}
                 aria-expanded={menuOpen}
-                className={`inline-flex h-6 w-6 items-center justify-center rounded text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus:opacity-100 focus:outline-none focus:ring-1 focus:ring-indigo-500 ${
-                  menuOpen ? 'bg-slate-100 text-slate-700 opacity-100' : 'opacity-0 group-hover:opacity-100'
+                className={`inline-flex h-6 w-6 items-center justify-center rounded text-sand-600 transition hover:bg-sand-200 hover:text-sand-800 focus:opacity-100 focus:outline-none focus:ring-1 focus:ring-sage-500 ${
+                  menuOpen ? 'bg-sand-200 text-sand-800 opacity-100' : 'opacity-0 group-hover:opacity-100'
                 }`}
               >
                 <ArrowRightLeft className="h-3.5 w-3.5" />
@@ -151,9 +151,9 @@ export function KanbanCard({
                 <div
                   role="menu"
                   aria-label="Move to column"
-                  className="absolute right-0 top-7 z-30 w-40 rounded-lg border border-slate-200 bg-white py-1 shadow-lg"
+                  className="absolute right-0 top-7 z-30 w-40 rounded-lg border border-sand-300 bg-white py-1 shadow-lg"
                 >
-                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-sand-600">
                     Move to
                   </div>
                   {targetStatuses.map((statusOption) => {
@@ -167,7 +167,7 @@ export function KanbanCard({
                           setMenuOpen(false);
                           onMoveStatus(item, statusOption);
                         }}
-                        className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs font-medium text-slate-700 transition hover:bg-slate-50"
+                        className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-xs font-medium text-sand-800 transition hover:bg-sand-150"
                       >
                         <span className={`h-2 w-2 shrink-0 rounded-full ${meta.dotClass}`} />
                         <span>{meta.label}</span>
@@ -182,7 +182,7 @@ export function KanbanCard({
       </div>
 
       {/* Title (2-line clamp) */}
-      <p className="line-clamp-2 text-[13px] font-medium leading-snug text-slate-900">
+      <p className="line-clamp-2 text-[13px] font-medium leading-snug text-sand-900">
         {item.title}
       </p>
 
@@ -191,9 +191,9 @@ export function KanbanCard({
         <div>
           <span
             title={item.parentTitle ? `${item.parentKey}: ${item.parentTitle}` : item.parentKey}
-            className="inline-flex max-w-full items-center gap-1 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-600 ring-1 ring-slate-200/80"
+            className="inline-flex max-w-full items-center gap-1 rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[10px] font-medium text-sand-700 ring-1 ring-sand-300/80"
           >
-            <GitBranch className="h-2.5 w-2.5 shrink-0 text-slate-400" />
+            <GitBranch className="h-2.5 w-2.5 shrink-0 text-sand-600" />
             <span className="truncate">{item.parentKey}</span>
           </span>
         </div>
@@ -214,9 +214,9 @@ export function KanbanCard({
               title={`${item.linkedTestCaseCount} linked test case${
                 item.linkedTestCaseCount === 1 ? '' : 's'
               }`}
-              className="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-500"
+              className="inline-flex items-center gap-0.5 text-[11px] font-medium text-sand-700"
             >
-              <Link2 className="h-3 w-3 text-slate-400" />
+              <Link2 className="h-3 w-3 text-sand-600" />
               {item.linkedTestCaseCount}
             </span>
           )}
@@ -224,9 +224,9 @@ export function KanbanCard({
           {item.childCount > 0 && (
             <span
               title={`${item.childCount} child item${item.childCount === 1 ? '' : 's'}`}
-              className="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-500"
+              className="inline-flex items-center gap-0.5 text-[11px] font-medium text-sand-700"
             >
-              <GitBranch className="h-3 w-3 text-slate-400" />
+              <GitBranch className="h-3 w-3 text-sand-600" />
               {item.childCount}
             </span>
           )}
@@ -234,9 +234,9 @@ export function KanbanCard({
           {item.commentCount > 0 && (
             <span
               title={`${item.commentCount} comment${item.commentCount === 1 ? '' : 's'}`}
-              className="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-500"
+              className="inline-flex items-center gap-0.5 text-[11px] font-medium text-sand-700"
             >
-              <MessageSquare className="h-3 w-3 text-slate-400" />
+              <MessageSquare className="h-3 w-3 text-sand-600" />
               {item.commentCount}
             </span>
           )}
@@ -246,9 +246,9 @@ export function KanbanCard({
         {item.assigneeName ? (
           <span
             title={`Assigned to ${item.assigneeName}`}
-            className="inline-flex h-5 shrink-0 items-center gap-1 rounded-full bg-slate-100 pl-0.5 pr-1.5 text-[10px] font-medium text-slate-700 ring-1 ring-slate-200/80"
+            className="inline-flex h-5 shrink-0 items-center gap-1 rounded-full bg-sand-200 pl-0.5 pr-1.5 text-[10px] font-medium text-sand-800 ring-1 ring-sand-300/80"
           >
-            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-indigo-100 text-[9px] font-semibold text-indigo-700">
+            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-sage-100 text-[9px] font-semibold text-sage-700">
               {getUserInitials(item.assigneeName)}
             </span>
             <span className="max-w-[76px] truncate">{item.assigneeName.split(' ')[0]}</span>
@@ -256,9 +256,9 @@ export function KanbanCard({
         ) : (
           <span
             title="Unassigned"
-            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-dashed border-slate-300 text-[9px] font-medium text-slate-400"
+            className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-dashed border-sand-350 text-[9px] font-medium text-sand-600"
           >
-            —
+            â€”
           </span>
         )}
       </div>

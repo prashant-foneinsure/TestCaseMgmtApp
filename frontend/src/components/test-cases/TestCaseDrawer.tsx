@@ -489,7 +489,7 @@ export function TestCaseDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex justify-end bg-slate-900/30 backdrop-blur-[1px]"
+      className="fixed inset-0 z-40 flex justify-end bg-olive-950/30 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-label={mode.kind === 'create' ? 'New Test Case' : 'Test Case Inspector'}
@@ -499,28 +499,28 @@ export function TestCaseDrawer({
         }
       }}
     >
-      <div className="flex h-full w-full max-w-2xl flex-col border-l border-slate-200 bg-white shadow-2xl">
+      <div className="flex h-full w-full max-w-2xl flex-col border-l border-sand-300 bg-white shadow-2xl">
         {/* Drawer Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-sand-300/80 bg-sand-150/70 px-5 py-3.5 backdrop-blur-xs">
           <div className="flex min-w-0 items-center gap-2">
             {mode.kind === 'create' ? (
-              <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200">
+              <span className="rounded-md bg-sage-50 px-2 py-0.5 text-xs font-semibold text-sage-700 ring-1 ring-inset ring-sage-600/20">
                 New Test Case
               </span>
             ) : (
               <>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-800">
+                <span className="rounded-md bg-sand-200 px-2 py-0.5 font-mono text-xs font-semibold text-sand-900 ring-1 ring-inset ring-sand-300">
                   {detail?.caseKey ?? `#${mode.testCaseId}`}
                 </span>
                 {detail && (
-                  <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
+                  <span className="rounded-full bg-sage-50 px-2 py-0.5 text-[11px] font-medium text-sage-700 ring-1 ring-inset ring-sage-600/20">
                     v{detail.version}
                   </span>
                 )}
               </>
             )}
             {!canEditTestCases && (
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
+              <span className="rounded-full bg-sand-200 px-2 py-0.5 text-[11px] font-medium text-sand-700">
                 Read-only
               </span>
             )}
@@ -532,10 +532,10 @@ export function TestCaseDrawer({
                 type="button"
                 onClick={handleCloneInDrawer}
                 disabled={isCloning}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-md border border-sand-300 bg-white px-2.5 py-1 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:opacity-50"
                 title="Clone test case"
               >
-                <Copy className="h-3.5 w-3.5 text-slate-500" />
+                <Copy className="h-3.5 w-3.5 text-sand-700" />
                 <span>{isCloning ? 'Cloning...' : 'Clone'}</span>
               </button>
             )}
@@ -561,7 +561,7 @@ export function TestCaseDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="rounded-md p-1.5 text-sand-600 hover:bg-sand-200 hover:text-sand-800"
               aria-label="Close drawer"
             >
               <X className="h-4 w-4" />
@@ -571,14 +571,14 @@ export function TestCaseDrawer({
 
         {/* Drawer Tabs */}
         {mode.kind === 'edit' && (
-          <div className="flex items-center gap-1 border-b border-slate-200 bg-slate-50/70 px-5">
+          <div className="flex items-center gap-1 border-b border-sand-300 bg-sand-150/70 px-5">
             <button
               type="button"
               onClick={() => setActiveTab('details')}
               className={`border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
                 activeTab === 'details'
-                  ? 'border-indigo-600 text-indigo-700'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-sage-600 text-sage-700'
+                  : 'border-transparent text-sand-700 hover:text-sand-900'
               }`}
             >
               Details & Steps
@@ -588,14 +588,14 @@ export function TestCaseDrawer({
               onClick={() => setActiveTab('history')}
               className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
                 activeTab === 'history'
-                  ? 'border-indigo-600 text-indigo-700'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-sage-600 text-sage-700'
+                  : 'border-transparent text-sand-700 hover:text-sand-900'
               }`}
             >
               <History className="h-3.5 w-3.5" />
               <span>History</span>
               {detail && (
-                <span className="rounded-full bg-slate-200/80 px-1.5 py-0.2 text-[10px] font-semibold text-slate-600">
+                <span className="rounded-full bg-sand-300/80 px-1.5 py-0.2 text-[10px] font-semibold text-sand-700">
                   v{detail.version}
                 </span>
               )}
@@ -605,8 +605,8 @@ export function TestCaseDrawer({
 
         {/* Drawer Body */}
         {isLoading ? (
-          <div className="flex flex-1 items-center justify-center text-xs text-slate-500">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+          <div className="flex flex-1 items-center justify-center text-xs text-sand-700">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
             <span>Loading test case...</span>
           </div>
         ) : loadError ? (
@@ -619,8 +619,8 @@ export function TestCaseDrawer({
         ) : activeTab === 'history' && mode.kind === 'edit' ? (
           <div className="tcm-scroll flex-1 overflow-y-auto p-5">
             {isLoadingHistory ? (
-              <div className="flex items-center justify-center py-12 text-xs text-slate-500">
-                <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+              <div className="flex items-center justify-center py-12 text-xs text-sand-700">
+                <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
                 <span>Loading version history...</span>
               </div>
             ) : historyError ? (
@@ -629,30 +629,30 @@ export function TestCaseDrawer({
                 <span>{historyError}</span>
               </div>
             ) : history.length === 0 ? (
-              <div className="py-12 text-center text-xs text-slate-500">
+              <div className="py-12 text-center text-xs text-sand-700">
                 No history entries recorded for this test case.
               </div>
             ) : (
-              <ol className="relative ml-2.5 space-y-4 border-l border-slate-200 pl-5">
+              <ol className="relative ml-2.5 space-y-4 border-l border-sand-300 pl-5">
                 {history.map((entry) => (
                   <li key={entry.id} className="relative">
-                    <span className="absolute -left-[25px] top-1 flex h-2.5 w-2.5 rounded-full border-2 border-white bg-indigo-500 ring-1 ring-indigo-200" />
-                    <div className="rounded-lg border border-slate-200 bg-white p-3 shadow-2xs">
+                    <span className="absolute -left-[25px] top-1 flex h-2.5 w-2.5 rounded-full border-2 border-white bg-sage-500 ring-1 ring-sage-200" />
+                    <div className="rounded-lg border border-sand-300 bg-white p-3 shadow-2xs">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="rounded bg-indigo-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-700">
+                          <span className="rounded bg-sage-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sage-700">
                             v{entry.version}
                           </span>
-                          <span className="text-xs font-medium text-slate-800">
+                          <span className="text-xs font-medium text-sand-900">
                             {entry.changedByName}
                           </span>
                         </div>
-                        <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-sand-600">
                           <Clock className="h-3 w-3" />
                           {formatDateTime(entry.changedAt)}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-xs text-slate-600">{entry.summary}</p>
+                      <p className="mt-1.5 text-xs text-sand-700">{entry.summary}</p>
                     </div>
                   </li>
                 ))}
@@ -703,7 +703,7 @@ export function TestCaseDrawer({
               <div>
                 <label
                   htmlFor="tc-title"
-                  className="mb-1 block text-xs font-medium text-slate-700"
+                  className="mb-1 block text-xs font-medium text-sand-800"
                 >
                   Title <span className="text-red-500">*</span>
                 </label>
@@ -716,7 +716,7 @@ export function TestCaseDrawer({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Verify user can sign in with valid credentials"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                  className="w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                 />
               </div>
 
@@ -725,7 +725,7 @@ export function TestCaseDrawer({
                 <div>
                   <label
                     htmlFor="tc-module"
-                    className="mb-1 block text-xs font-medium text-slate-700"
+                    className="mb-1 block text-xs font-medium text-sand-800"
                   >
                     Module <span className="text-red-500">*</span>
                   </label>
@@ -734,11 +734,11 @@ export function TestCaseDrawer({
                     disabled={!canEditTestCases}
                     value={moduleId}
                     onChange={(e) => setModuleId(Number(e.target.value))}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                    className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                   >
                     {flatModules.map(({ node, depth }) => (
                       <option key={node.id} value={node.id}>
-                        {`${'— '.repeat(depth)}${node.name}`}
+                        {`${'â€” '.repeat(depth)}${node.name}`}
                       </option>
                     ))}
                   </select>
@@ -747,7 +747,7 @@ export function TestCaseDrawer({
                 <div>
                   <label
                     htmlFor="tc-priority"
-                    className="mb-1 block text-xs font-medium text-slate-700"
+                    className="mb-1 block text-xs font-medium text-sand-800"
                   >
                     Priority
                   </label>
@@ -756,7 +756,7 @@ export function TestCaseDrawer({
                     disabled={!canEditTestCases}
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as TestCasePriority)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                    className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                   >
                     {PRIORITY_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -769,7 +769,7 @@ export function TestCaseDrawer({
                 <div>
                   <label
                     htmlFor="tc-type"
-                    className="mb-1 block text-xs font-medium text-slate-700"
+                    className="mb-1 block text-xs font-medium text-sand-800"
                   >
                     Type
                   </label>
@@ -778,7 +778,7 @@ export function TestCaseDrawer({
                     disabled={!canEditTestCases}
                     value={type}
                     onChange={(e) => setType(e.target.value as TestCaseType)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                    className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                   >
                     {TYPE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -791,7 +791,7 @@ export function TestCaseDrawer({
                 <div>
                   <label
                     htmlFor="tc-automation"
-                    className="mb-1 block text-xs font-medium text-slate-700"
+                    className="mb-1 block text-xs font-medium text-sand-800"
                   >
                     Automation Status
                   </label>
@@ -800,7 +800,7 @@ export function TestCaseDrawer({
                     disabled={!canEditTestCases}
                     value={automationStatus}
                     onChange={(e) => setAutomationStatus(e.target.value as AutomationStatus)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                    className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                   >
                     {AUTOMATION_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -815,23 +815,23 @@ export function TestCaseDrawer({
               <div>
                 <label
                   htmlFor="tc-tags"
-                  className="mb-1 block text-xs font-medium text-slate-700"
+                  className="mb-1 block text-xs font-medium text-sand-800"
                 >
                   Tags
                 </label>
-                <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100">
-                  <Tag className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 focus-within:border-sage-500 focus-within:ring-2 focus-within:ring-sage-100">
+                  <Tag className="h-3.5 w-3.5 shrink-0 text-sand-600" />
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700"
+                      className="inline-flex items-center gap-1 rounded-full bg-sand-200 px-2 py-0.5 text-[11px] font-medium text-sand-800"
                     >
                       <span>{tag}</span>
                       {canEditTestCases && (
                         <button
                           type="button"
                           onClick={() => removeTag(tag)}
-                          className="rounded-full text-slate-400 hover:text-slate-700"
+                          className="rounded-full text-sand-600 hover:text-sand-800"
                           aria-label={`Remove tag ${tag}`}
                         >
                           <X className="h-3 w-3" />
@@ -848,11 +848,11 @@ export function TestCaseDrawer({
                       onKeyDown={handleTagKeyDown}
                       onBlur={() => addDraftTags(tagDraft)}
                       placeholder={tags.length === 0 ? 'Add tag and press Enter...' : 'Add tag...'}
-                      className="min-w-[120px] flex-1 border-0 bg-transparent py-0.5 text-xs text-slate-800 outline-none placeholder:text-slate-400"
+                      className="min-w-[120px] flex-1 border-0 bg-transparent py-0.5 text-xs text-sand-900 outline-none placeholder:text-sand-600"
                     />
                   )}
                   {!canEditTestCases && tags.length === 0 && (
-                    <span className="py-0.5 text-xs text-slate-400">No tags</span>
+                    <span className="py-0.5 text-xs text-sand-600">No tags</span>
                   )}
                 </div>
               </div>
@@ -861,7 +861,7 @@ export function TestCaseDrawer({
               <div>
                 <label
                   htmlFor="tc-preconditions"
-                  className="mb-1 block text-xs font-medium text-slate-700"
+                  className="mb-1 block text-xs font-medium text-sand-800"
                 >
                   Preconditions
                 </label>
@@ -873,18 +873,18 @@ export function TestCaseDrawer({
                   value={preconditions}
                   onChange={(e) => setPreconditions(e.target.value)}
                   placeholder="Optional setup state or test data prerequisites..."
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                  className="w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                 />
               </div>
 
               {/* Ordered Test Steps */}
-              <div className="border-t border-slate-200 pt-4">
+              <div className="border-t border-sand-300 pt-4">
                 <div className="mb-2.5 flex items-center justify-between">
                   <div>
-                    <h3 className="text-xs font-semibold text-slate-900">
+                    <h3 className="text-xs font-semibold text-sand-900">
                       Test Steps ({steps.length})
                     </h3>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-sand-700">
                       Define ordered actions and expected outcomes.
                     </p>
                   </div>
@@ -892,7 +892,7 @@ export function TestCaseDrawer({
                     <button
                       type="button"
                       onClick={handleAddStep}
-                      className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 ring-1 ring-indigo-200 hover:bg-indigo-100"
+                      className="inline-flex items-center gap-1 rounded-md bg-sage-50 px-2.5 py-1 text-xs font-medium text-sage-700 ring-1 ring-sage-200 hover:bg-sage-100"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Add Step</span>
@@ -901,13 +901,13 @@ export function TestCaseDrawer({
                 </div>
 
                 {steps.length === 0 ? (
-                  <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/70 px-4 py-6 text-center text-xs text-slate-500">
+                  <div className="rounded-lg border border-dashed border-sand-300 bg-sand-150/70 px-4 py-6 text-center text-xs text-sand-700">
                     No steps yet.{' '}
                     {canEditTestCases && (
                       <button
                         type="button"
                         onClick={handleAddStep}
-                        className="font-medium text-indigo-600 hover:underline"
+                        className="font-medium text-sage-600 hover:underline"
                       >
                         Add your first step
                       </button>
@@ -918,10 +918,10 @@ export function TestCaseDrawer({
                     {steps.map((step, index) => (
                       <div
                         key={step.localId}
-                        className="rounded-lg border border-slate-200 bg-slate-50/60 p-3"
+                        className="rounded-lg border border-sand-300 bg-sand-150/60 p-3"
                       >
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="inline-flex h-5 items-center rounded bg-slate-200/80 px-2 text-[11px] font-semibold text-slate-700">
+                          <span className="inline-flex h-5 items-center rounded bg-sand-300/80 px-2 text-[11px] font-semibold text-sand-800">
                             Step {index + 1}
                           </span>
                           {canEditTestCases && (
@@ -932,7 +932,7 @@ export function TestCaseDrawer({
                                 onClick={() => handleMoveStep(index, -1)}
                                 title="Move step up"
                                 aria-label={`Move step ${index + 1} up`}
-                                className="rounded p-1 text-slate-500 hover:bg-slate-200 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-35"
+                                className="rounded p-1 text-sand-700 hover:bg-sand-300 hover:text-sand-900 disabled:cursor-not-allowed disabled:opacity-35"
                               >
                                 <ArrowUp className="h-3.5 w-3.5" />
                               </button>
@@ -942,7 +942,7 @@ export function TestCaseDrawer({
                                 onClick={() => handleMoveStep(index, 1)}
                                 title="Move step down"
                                 aria-label={`Move step ${index + 1} down`}
-                                className="rounded p-1 text-slate-500 hover:bg-slate-200 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-35"
+                                className="rounded p-1 text-sand-700 hover:bg-sand-300 hover:text-sand-900 disabled:cursor-not-allowed disabled:opacity-35"
                               >
                                 <ArrowDown className="h-3.5 w-3.5" />
                               </button>
@@ -951,7 +951,7 @@ export function TestCaseDrawer({
                                 onClick={() => handleRemoveStep(step.localId)}
                                 title="Delete step"
                                 aria-label={`Delete step ${index + 1}`}
-                                className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                                className="rounded p-1 text-sand-600 hover:bg-red-50 hover:text-red-600"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -961,7 +961,7 @@ export function TestCaseDrawer({
 
                         <div className="space-y-2">
                           <div>
-                            <label className="mb-0.5 block text-[11px] font-medium text-slate-600">
+                            <label className="mb-0.5 block text-[11px] font-medium text-sand-700">
                               Action <span className="text-red-500">*</span>
                             </label>
                             <textarea
@@ -973,13 +973,13 @@ export function TestCaseDrawer({
                                 handleUpdateStep(step.localId, 'action', e.target.value)
                               }
                               placeholder="Action performed by the tester..."
-                              className="w-full rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100 disabled:text-slate-600"
+                              className="w-full rounded-md border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-200 disabled:text-sand-700"
                             />
                           </div>
 
                           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                             <div>
-                              <label className="mb-0.5 block text-[11px] font-medium text-slate-600">
+                              <label className="mb-0.5 block text-[11px] font-medium text-sand-700">
                                 Test Data
                               </label>
                               <textarea
@@ -991,11 +991,11 @@ export function TestCaseDrawer({
                                   handleUpdateStep(step.localId, 'testData', e.target.value)
                                 }
                                 placeholder="Optional input values..."
-                                className="w-full rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100 disabled:text-slate-600"
+                                className="w-full rounded-md border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-200 disabled:text-sand-700"
                               />
                             </div>
                             <div>
-                              <label className="mb-0.5 block text-[11px] font-medium text-slate-600">
+                              <label className="mb-0.5 block text-[11px] font-medium text-sand-700">
                                 Expected Result
                               </label>
                               <textarea
@@ -1011,7 +1011,7 @@ export function TestCaseDrawer({
                                   )
                                 }
                                 placeholder="Optional expected system response..."
-                                className="w-full rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100 disabled:text-slate-600"
+                                className="w-full rounded-md border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-200 disabled:text-sand-700"
                               />
                             </div>
                           </div>
@@ -1023,17 +1023,17 @@ export function TestCaseDrawer({
               </div>
 
               {mode.kind === 'edit' && detail && (
-                <div className="border-t border-slate-200 pt-4">
+                <div className="border-t border-sand-300 pt-4">
                   <div className="mb-2 flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900">
-                      <Link2 className="h-3.5 w-3.5 text-indigo-600" />
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-sand-900">
+                      <Link2 className="h-3.5 w-3.5 text-sage-600" />
                       <span>Linked Work Items / Requirements ({linkedWorkItems.length})</span>
                     </div>
                   </div>
 
                   {isLoadingLinkedWorkItems ? (
-                    <div className="flex items-center py-3 text-xs text-slate-500">
-                      <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin text-indigo-600" />
+                    <div className="flex items-center py-3 text-xs text-sand-700">
+                      <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin text-sage-600" />
                       <span>Loading linked work items...</span>
                     </div>
                   ) : linkedWorkItemsError ? (
@@ -1042,11 +1042,11 @@ export function TestCaseDrawer({
                       <span>{linkedWorkItemsError}</span>
                     </div>
                   ) : linkedWorkItems.length === 0 ? (
-                    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/70 px-3 py-3 text-center text-[11px] text-slate-500">
+                    <div className="rounded-lg border border-dashed border-sand-300 bg-sand-150/70 px-3 py-3 text-center text-[11px] text-sand-700">
                       Not linked to any requirements or work items yet.
                     </div>
                   ) : (
-                    <div className="divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200 bg-white">
+                    <div className="divide-y divide-sand-200 overflow-hidden rounded-lg border border-sand-300 bg-white">
                       {linkedWorkItems.map((wi) => {
                         const wiTypeMeta = WORK_ITEM_TYPE_META[wi.type];
                         const WiTypeIcon = wiTypeMeta.icon;
@@ -1058,7 +1058,7 @@ export function TestCaseDrawer({
                             type="button"
                             onClick={() => navigate(getWorkItemDetailPath(projectId, wi.workItemId))}
                             title={`Open ${wi.workItemKey} in Issues`}
-                            className="group flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors hover:bg-indigo-50/40"
+                            className="group flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors hover:bg-sage-50/40"
                           >
                             <div className="flex min-w-0 items-center gap-2">
                               <span
@@ -1067,10 +1067,10 @@ export function TestCaseDrawer({
                                 <WiTypeIcon className={`h-3 w-3 ${wiTypeMeta.iconClass}`} />
                                 <span>{wiTypeMeta.label}</span>
                               </span>
-                              <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                              <span className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800">
                                 {wi.workItemKey}
                               </span>
-                              <span className="truncate font-medium text-slate-800 group-hover:text-indigo-700">
+                              <span className="truncate font-medium text-sand-900 group-hover:text-sage-700">
                                 {wi.title}
                               </span>
                             </div>
@@ -1081,7 +1081,7 @@ export function TestCaseDrawer({
                               >
                                 {wiStatusMeta.label}
                               </span>
-                              <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-indigo-600" />
+                              <ArrowUpRight className="h-3.5 w-3.5 text-sand-600 group-hover:text-sage-600" />
                             </div>
                           </button>
                         );
@@ -1092,14 +1092,14 @@ export function TestCaseDrawer({
               )}
 
               {mode.kind === 'edit' && detail && (
-                <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
+                <div className="rounded-lg border border-sand-200 bg-sand-150 px-3 py-2 text-[11px] text-sand-700">
                   <div>
-                    Created by <span className="font-medium text-slate-700">{detail.createdByName}</span>{' '}
+                    Created by <span className="font-medium text-sand-800">{detail.createdByName}</span>{' '}
                     on {formatDateTime(detail.createdAt)}
                   </div>
                   <div className="mt-0.5">
                     Last updated by{' '}
-                    <span className="font-medium text-slate-700">{detail.updatedByName}</span> on{' '}
+                    <span className="font-medium text-sand-800">{detail.updatedByName}</span> on{' '}
                     {formatDateTime(detail.updatedAt)}
                   </div>
                 </div>
@@ -1107,11 +1107,11 @@ export function TestCaseDrawer({
             </div>
 
             {/* Sticky Drawer Footer */}
-            <div className="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3">
+            <div className="flex items-center justify-end gap-2 border-t border-sand-300 bg-sand-150 px-5 py-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
               >
                 {canEditTestCases ? 'Cancel' : 'Close'}
               </button>
@@ -1119,7 +1119,7 @@ export function TestCaseDrawer({
                 <button
                   type="submit"
                   disabled={isSaving || Boolean(conflictMessage)}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-sage-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Save className="h-3.5 w-3.5" />
                   <span>

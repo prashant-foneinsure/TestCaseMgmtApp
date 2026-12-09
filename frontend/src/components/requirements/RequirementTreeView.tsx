@@ -237,26 +237,26 @@ export function RequirementTreeView({
   }
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-slate-50">
+    <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-sand-150">
       {/* Header & Toolbar */}
-      <div className="border-b border-slate-200 bg-white px-5 py-3.5">
+      <div className="border-b border-sand-300 bg-white px-5 py-3.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200/80">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-sage-50 text-sage-600 ring-1 ring-sage-200/80">
               <ListTree className="h-4 w-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-semibold text-slate-900">Requirement Tree</h1>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                <h1 className="text-base font-semibold text-sand-900">Requirement Tree</h1>
+                <span className="rounded-full bg-sand-200 px-2 py-0.5 text-[11px] font-medium text-sand-700">
                   {totalNodeCount} {totalNodeCount === 1 ? 'item' : 'items'}
                 </span>
                 {isRefreshing && (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-600" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-sage-600" />
                 )}
               </div>
-              <p className="text-xs text-slate-500">
-                Epic → Requirement → Story hierarchy with live test execution coverage roll-ups.
+              <p className="text-xs text-sand-700">
+                Epic â†’ Requirement â†’ Story hierarchy with live test execution coverage roll-ups.
               </p>
             </div>
           </div>
@@ -266,10 +266,10 @@ export function RequirementTreeView({
               type="button"
               onClick={handleExpandAll}
               disabled={tree.length === 0}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-45"
+              className="inline-flex items-center gap-1 rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:opacity-45"
               title="Expand all nodes"
             >
-              <ChevronsUpDown className="h-3.5 w-3.5 text-slate-500" />
+              <ChevronsUpDown className="h-3.5 w-3.5 text-sand-700" />
               <span className="hidden md:inline">Expand All</span>
             </button>
 
@@ -277,17 +277,17 @@ export function RequirementTreeView({
               type="button"
               onClick={handleCollapseAll}
               disabled={tree.length === 0}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-45"
+              className="inline-flex items-center gap-1 rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:opacity-45"
               title="Collapse all nodes"
             >
-              <ChevronsDownUp className="h-3.5 w-3.5 text-slate-500" />
+              <ChevronsDownUp className="h-3.5 w-3.5 text-sand-700" />
               <span className="hidden md:inline">Collapse All</span>
             </button>
 
             <button
               type="button"
               onClick={() => setManualRefreshNonce((n) => n + 1)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
               title="Refresh requirement tree"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
@@ -303,7 +303,7 @@ export function RequirementTreeView({
                   ? 'Create a new Epic'
                   : 'Viewers have read-only access'
               }
-              className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-lg border border-sage-200 bg-sage-50 px-3 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-100 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>New Epic</span>
@@ -318,7 +318,7 @@ export function RequirementTreeView({
                   ? 'Create a new Requirement'
                   : 'Viewers have read-only access'
               }
-              className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-lg bg-sage-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>New Requirement</span>
@@ -329,21 +329,21 @@ export function RequirementTreeView({
         {/* Search & Filters */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <div className="relative min-w-52 flex-1 sm:max-w-xs">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-sand-600" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder={`Search ${project.code}-1, title, or assignee...`}
               aria-label="Search requirements tree"
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pr-7 pl-8 text-xs text-slate-900 placeholder:text-slate-400 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-lg border border-sand-300 bg-sand-150 py-1.5 pr-7 pl-8 text-xs text-sand-900 placeholder:text-sand-600 outline-none focus:border-sage-500 focus:bg-white focus:ring-2 focus:ring-sage-100"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-sand-600 hover:text-sand-700"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -354,7 +354,7 @@ export function RequirementTreeView({
             aria-label="Filter by type"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as WorkItemType | '')}
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-800 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
           >
             <option value="">All Types</option>
             {REQUIREMENT_TREE_TYPES.map((t) => (
@@ -368,7 +368,7 @@ export function RequirementTreeView({
             aria-label="Filter by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as WorkItemStatus | '')}
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-800 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
           >
             <option value="">All Statuses</option>
             {WORK_ITEM_STATUS_OPTIONS.map((s) => (
@@ -382,7 +382,7 @@ export function RequirementTreeView({
             aria-label="Filter by coverage status"
             value={coverageFilter}
             onChange={(e) => setCoverageFilter(e.target.value as CoverageStatus | '')}
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-800 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
           >
             <option value="">All Coverage</option>
             {COVERAGE_STATUS_OPTIONS.map((c) => (
@@ -396,7 +396,7 @@ export function RequirementTreeView({
             <button
               type="button"
               onClick={handleClearFilters}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              className="inline-flex items-center gap-1 rounded-lg border border-sand-300 bg-sand-150 px-2.5 py-1.5 text-xs font-medium text-sand-700 hover:bg-sand-200 hover:text-sand-900"
             >
               <X className="h-3.5 w-3.5" />
               <span>Clear filters</span>
@@ -427,19 +427,19 @@ export function RequirementTreeView({
         )}
 
         {isLoading ? (
-          <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-white py-16 text-xs text-slate-500">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+          <div className="flex items-center justify-center rounded-xl border border-sand-300 bg-white py-16 text-xs text-sand-700">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
             <span>Loading requirement tree...</span>
           </div>
         ) : visibleRows.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-sand-350 bg-white px-6 py-16 text-center">
+            <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-sage-50 text-sage-600">
               <ListTree className="h-5 w-5" />
             </div>
-            <p className="text-sm font-medium text-slate-900">
+            <p className="text-sm font-medium text-sand-900">
               {filtersActive ? 'No matching requirements' : 'No requirements or epics yet'}
             </p>
-            <p className="mt-1 max-w-md text-xs text-slate-500">
+            <p className="mt-1 max-w-md text-xs text-sand-700">
               {filtersActive
                 ? 'Try adjusting or clearing your search and coverage filters.'
                 : `Start structuring ${project.code} with Epics, Requirements, and Stories.`}
@@ -449,7 +449,7 @@ export function RequirementTreeView({
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
                 >
                   Clear filters
                 </button>
@@ -459,7 +459,7 @@ export function RequirementTreeView({
                   <button
                     type="button"
                     onClick={() => onOpenCreate('Epic', null)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-sage-200 bg-sage-50 px-3.5 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-100"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>New Epic</span>
@@ -467,7 +467,7 @@ export function RequirementTreeView({
                   <button
                     type="button"
                     onClick={() => onOpenCreate('Requirement', null)}
-                    className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700"
+                    className="inline-flex items-center gap-1 rounded-lg bg-sage-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>New Requirement</span>
@@ -477,11 +477,11 @@ export function RequirementTreeView({
             </div>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs">
+          <div className="overflow-hidden rounded-xl border border-sand-300 bg-white shadow-2xs">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/70 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+                  <tr className="border-b border-sand-300/80 bg-sand-150/80 text-[11px] font-semibold tracking-wider text-sand-700 uppercase">
                     <th className="min-w-[340px] px-3 py-2.5">Hierarchy &amp; Title</th>
                     <th className="w-28 px-2 py-2.5">Status</th>
                     <th className="w-24 px-2 py-2.5">Priority</th>
@@ -492,7 +492,7 @@ export function RequirementTreeView({
                     )}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-sand-200">
                   {visibleRows.map(({ node, depth, hasChildren, isExpanded }) => {
                     const typeMeta = WORK_ITEM_TYPE_META[node.type];
                     const TypeIcon = typeMeta.icon;
@@ -508,10 +508,10 @@ export function RequirementTreeView({
                         onClick={() => onOpenWorkItem(node.id)}
                         className={`group cursor-pointer transition-colors ${
                           isSelected
-                            ? 'bg-indigo-50/70 hover:bg-indigo-50'
+                            ? 'bg-sage-50/70 hover:bg-sage-50'
                             : node.type === 'Epic'
-                              ? 'bg-slate-50/40 hover:bg-slate-100/70'
-                              : 'hover:bg-slate-50'
+                              ? 'bg-sand-150/50 hover:bg-sage-50/30'
+                              : 'hover:bg-sage-50/30'
                         }`}
                       >
                         <td className="px-3 py-2">
@@ -531,7 +531,7 @@ export function RequirementTreeView({
                                     ? `Collapse ${node.workItemKey}`
                                     : `Expand ${node.workItemKey}`
                                 }
-                                className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+                                className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-sand-600 hover:bg-sand-300/70 hover:text-sand-800"
                               >
                                 {isExpanded ? (
                                   <ChevronDown className="h-3.5 w-3.5" />
@@ -550,15 +550,15 @@ export function RequirementTreeView({
                               <span>{typeMeta.label}</span>
                             </span>
 
-                            <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                            <span className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800">
                               {node.workItemKey}
                             </span>
 
                             <span
-                              className={`truncate group-hover:text-indigo-700 ${
+                              className={`truncate group-hover:text-sage-700 ${
                                 node.type === 'Epic'
-                                  ? 'font-semibold text-slate-900'
-                                  : 'font-medium text-slate-800'
+                                  ? 'font-semibold text-sand-900'
+                                  : 'font-medium text-sand-900'
                               }`}
                             >
                               {node.title}
@@ -566,7 +566,7 @@ export function RequirementTreeView({
 
                             {node.hasAcceptanceCriteria && (
                               <span
-                                className="inline-flex shrink-0 items-center gap-0.5 rounded bg-indigo-50 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 ring-1 ring-indigo-200/70"
+                                className="inline-flex shrink-0 items-center gap-0.5 rounded bg-sage-50 px-1.5 py-0.5 text-[10px] font-medium text-sage-700 ring-1 ring-sage-200/70"
                                 title="Acceptance criteria defined"
                               >
                                 <FileCheck2 className="h-3 w-3" />
@@ -597,15 +597,15 @@ export function RequirementTreeView({
                         <td className="px-2 py-2 whitespace-nowrap">
                           {node.assigneeName ? (
                             <div className="flex items-center gap-1.5">
-                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[10px] font-semibold text-indigo-700">
+                              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sage-100 text-[10px] font-semibold text-sage-700">
                                 {getUserInitials(node.assigneeName)}
                               </span>
-                              <span className="max-w-24 truncate text-slate-700">
+                              <span className="max-w-24 truncate text-sand-800">
                                 {node.assigneeName}
                               </span>
                             </div>
                           ) : (
-                            <span className="text-slate-400">Unassigned</span>
+                            <span className="text-sand-600">Unassigned</span>
                           )}
                         </td>
 
@@ -620,19 +620,19 @@ export function RequirementTreeView({
                             </span>
 
                             <span
-                              className="inline-flex items-center gap-0.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-700"
+                              className="inline-flex items-center gap-0.5 rounded bg-sand-200 px-1.5 py-0.5 text-[10px] font-medium text-sand-800"
                               title={
                                 node.type === 'Epic'
                                   ? `${node.linkedTestCaseCount} distinct test cases rolled up across child items`
                                   : `${node.linkedTestCaseCount} linked test ${node.linkedTestCaseCount === 1 ? 'case' : 'cases'}`
                               }
                             >
-                              <Link2 className="h-3 w-3 text-slate-400" />
+                              <Link2 className="h-3 w-3 text-sand-600" />
                               <span>{node.linkedTestCaseCount}</span>
                             </span>
 
                             {node.linkedTestCaseCount > 0 && (
-                              <span className="text-[10px] text-slate-500">
+                              <span className="text-[10px] text-sand-700">
                                 {[
                                   node.passedCount > 0 ? `${node.passedCount}P` : null,
                                   node.failedCount > 0 ? `${node.failedCount}F` : null,
@@ -641,7 +641,7 @@ export function RequirementTreeView({
                                   node.untestedCount > 0 ? `${node.untestedCount}U` : null,
                                 ]
                                   .filter(Boolean)
-                                  .join(' · ')}
+                                  .join(' Â· ')}
                               </span>
                             )}
                           </div>
@@ -659,7 +659,7 @@ export function RequirementTreeView({
                                   onOpenCreate(defaultChildTypeForParent(node.type), node.id)
                                 }
                                 title={`Add child item under ${node.workItemKey}`}
-                                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                                className="inline-flex items-center gap-1 rounded-md border border-sand-300 bg-white px-2 py-1 text-[11px] font-medium text-sand-800 hover:border-sage-200 hover:bg-sage-50 hover:text-sage-700"
                               >
                                 <Plus className="h-3 w-3" />
                                 <span>Add Child</span>
@@ -676,7 +676,7 @@ export function RequirementTreeView({
                                     })
                                   }
                                   title={`Link test cases to ${node.workItemKey}`}
-                                  className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+                                  className="inline-flex items-center gap-1 rounded-md border border-sand-300 bg-white px-2 py-1 text-[11px] font-medium text-sand-800 hover:border-sage-200 hover:bg-sage-50 hover:text-sage-700"
                                 >
                                   <Link2 className="h-3 w-3" />
                                   <span>Link Tests</span>

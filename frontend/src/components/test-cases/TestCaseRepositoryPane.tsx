@@ -497,17 +497,17 @@ export function TestCaseRepositoryPane({
   const defaultCreateModuleAvailable = selectedModuleId !== null || flatModules.length > 0;
 
   return (
-    <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-slate-50">
+    <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-sand-150">
       {/* Clickable Breadcrumb & Module Header */}
-      <div className="border-b border-slate-200 bg-white px-5 py-3">
+      <div className="border-b border-sand-300 bg-white px-5 py-3">
         <nav aria-label="Module breadcrumb" className="flex flex-wrap items-center gap-1 text-xs">
           <button
             type="button"
             onClick={() => onSelectModule(null)}
             className={`inline-flex items-center gap-1.5 rounded px-1.5 py-0.5 font-medium transition-colors ${
               selectedModule === null
-                ? 'bg-indigo-50 text-indigo-700'
-                : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
+                ? 'bg-sage-50 text-sage-700'
+                : 'text-sand-700 hover:bg-sand-200 hover:text-sand-900'
             }`}
           >
             <span className="font-mono text-[11px] font-semibold">{project.code}</span>
@@ -518,14 +518,14 @@ export function TestCaseRepositoryPane({
             const isLast = index === breadcrumb.length - 1;
             return (
               <div key={segment.id} className="flex items-center gap-1">
-                <ChevronRight className="h-3.5 w-3.5 text-slate-300" />
+                <ChevronRight className="h-3.5 w-3.5 text-sand-500" />
                 <button
                   type="button"
                   onClick={() => onSelectModule(segment.id)}
                   className={`rounded px-1.5 py-0.5 transition-colors ${
                     isLast
-                      ? 'bg-indigo-50 font-semibold text-indigo-800'
-                      : 'font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-sage-50 font-semibold text-sage-800'
+                      : 'font-medium text-sand-700 hover:bg-sand-200 hover:text-sand-900'
                   }`}
                 >
                   {segment.name}
@@ -538,11 +538,11 @@ export function TestCaseRepositoryPane({
         <div className="mt-2 flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-semibold text-slate-900">
+              <h1 className="text-base font-semibold text-sand-900">
                 {selectedModule ? selectedModule.name : project.name}
               </h1>
               <span
-                className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                className="rounded-full bg-sand-200 px-2 py-0.5 text-[11px] font-medium text-sand-700"
                 title={
                   selectedModule && selectedModule.directCaseCount !== selectedModule.caseCount
                     ? `${selectedModule.caseCount} total cases (${selectedModule.directCaseCount} direct)`
@@ -554,7 +554,7 @@ export function TestCaseRepositoryPane({
                   : `${cases.length} ${cases.length === 1 ? 'case' : 'cases'}`}
               </span>
             </div>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-sand-700">
               {selectedModule
                 ? selectedModule.description || 'No module description provided.'
                 : project.description || 'Browse test cases across all modules or select a module on the left.'}
@@ -564,25 +564,25 @@ export function TestCaseRepositoryPane({
       </div>
 
       {/* Corporate Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-200 bg-slate-50/90 px-5 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-sand-300 bg-sand-150/90 px-5 py-2.5">
         <div className="flex flex-wrap items-center gap-2">
           {/* Search */}
           <div className="relative w-56">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-sand-600" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search key or title..."
               aria-label="Search test cases"
-              className="w-full rounded-md border border-slate-200 bg-white py-1.5 pr-7 pl-8 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-md border border-sand-300 bg-white py-1.5 pr-7 pl-8 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput('')}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute top-1/2 right-2 -translate-y-1/2 text-sand-600 hover:text-sand-700"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -594,7 +594,7 @@ export function TestCaseRepositoryPane({
             aria-label="Filter by priority"
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value as TestCasePriority | '')}
-            className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-md border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-800 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
           >
             <option value="">All Priorities</option>
             {PRIORITY_OPTIONS.map((opt) => (
@@ -609,7 +609,7 @@ export function TestCaseRepositoryPane({
             aria-label="Filter by type"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as TestCaseType | '')}
-            className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-md border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-800 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
           >
             <option value="">All Types</option>
             {TYPE_OPTIONS.map((opt) => (
@@ -624,7 +624,7 @@ export function TestCaseRepositoryPane({
             aria-label="Filter by automation status"
             value={automationFilter}
             onChange={(e) => setAutomationFilter(e.target.value as AutomationStatus | '')}
-            className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-md border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-800 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
           >
             <option value="">All Automation</option>
             {AUTOMATION_OPTIONS.map((opt) => (
@@ -639,7 +639,7 @@ export function TestCaseRepositoryPane({
             aria-label="Filter by tag"
             value={tagFilter}
             onChange={(e) => setTagFilter(e.target.value)}
-            className="rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="rounded-md border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-800 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
           >
             <option value="">All Tags</option>
             {availableTags.map((tag) => (
@@ -653,7 +653,7 @@ export function TestCaseRepositoryPane({
             <button
               type="button"
               onClick={handleClearFilters}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+              className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-sage-600 hover:bg-sage-50"
             >
               <X className="h-3.5 w-3.5" />
               <span>Clear filters</span>
@@ -666,15 +666,15 @@ export function TestCaseRepositoryPane({
           <div
             role="group"
             aria-label="Repository view mode"
-            className="inline-flex rounded-md border border-slate-200 bg-white p-0.5 text-[11px]"
+            className="inline-flex rounded-lg bg-sand-200 p-0.5 text-[11px] ring-1 ring-inset ring-sand-300/70"
           >
             <button
               type="button"
               onClick={() => setIncludeDescendants(true)}
-              className={`inline-flex items-center gap-1 rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-all ${
                 includeDescendants
-                  ? 'bg-indigo-50 text-indigo-700'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-white text-sage-700 shadow-xs'
+                  : 'text-sand-700 hover:text-sand-900'
               }`}
               title="Show test cases from this module and all sub-modules"
             >
@@ -684,10 +684,10 @@ export function TestCaseRepositoryPane({
             <button
               type="button"
               onClick={() => setIncludeDescendants(false)}
-              className={`inline-flex items-center gap-1 rounded px-2.5 py-1 font-medium transition-colors ${
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-all ${
                 !includeDescendants
-                  ? 'bg-indigo-50 text-indigo-700'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'bg-white text-sage-700 shadow-xs'
+                  : 'text-sand-700 hover:text-sand-900'
               }`}
               title="Show only test cases directly inside the selected module"
             >
@@ -703,23 +703,23 @@ export function TestCaseRepositoryPane({
               disabled={isExporting}
               onClick={() => setExportMenuOpen((prev) => !prev)}
               aria-expanded={exportMenuOpen}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-md border border-sand-300 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:opacity-50"
             >
               {isExporting ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <Download className="h-3.5 w-3.5 text-slate-500" />
+                <Download className="h-3.5 w-3.5 text-sand-700" />
               )}
               <span>Export</span>
-              <ChevronDown className="h-3 w-3 text-slate-400" />
+              <ChevronDown className="h-3 w-3 text-sand-600" />
             </button>
 
             {exportMenuOpen && (
-              <div className="absolute right-0 z-30 mt-1 w-44 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+              <div className="absolute right-0 z-30 mt-1 w-44 rounded-lg border border-sand-300 bg-white py-1 shadow-lg">
                 <button
                   type="button"
                   onClick={() => void handleExport('xlsx')}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-sand-800 hover:bg-sand-150"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5 text-emerald-600" />
                   <span>Excel (.xlsx)</span>
@@ -727,9 +727,9 @@ export function TestCaseRepositoryPane({
                 <button
                   type="button"
                   onClick={() => void handleExport('csv')}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-sand-800 hover:bg-sand-150"
                 >
-                  <FileText className="h-3.5 w-3.5 text-indigo-600" />
+                  <FileText className="h-3.5 w-3.5 text-sage-600" />
                   <span>CSV (.csv)</span>
                 </button>
               </div>
@@ -741,16 +741,16 @@ export function TestCaseRepositoryPane({
               <button
                 type="button"
                 onClick={() => setIsImportModalOpen(true)}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-md border border-sand-300 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
               >
-                <FileSpreadsheet className="h-3.5 w-3.5 text-slate-500" />
+                <FileSpreadsheet className="h-3.5 w-3.5 text-sand-700" />
                 <span>Import</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setIsAiModalOpen(true)}
-                className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                className="inline-flex items-center gap-1 rounded-md border border-sage-200 bg-sage-50 px-2.5 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-100"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Paste from AI</span>
@@ -771,7 +771,7 @@ export function TestCaseRepositoryPane({
                   ? 'Create a module first'
                   : 'Create a new test case'
             }
-            className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-md bg-sage-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>New Test Case</span>
@@ -781,11 +781,11 @@ export function TestCaseRepositoryPane({
 
       {/* Inline Quick-Add Case Bar */}
       {canEditTestCases && (
-        <div className="border-b border-slate-200 bg-white px-5 py-2">
+        <div className="border-b border-sand-300 bg-white px-5 py-2">
           {selectedModule ? (
             <div>
               <div className="flex items-center gap-2">
-                <Plus className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
+                <Plus className="h-3.5 w-3.5 shrink-0 text-sage-500" />
                 <input
                   type="text"
                   maxLength={300}
@@ -796,12 +796,12 @@ export function TestCaseRepositoryPane({
                     if (quickAddError) setQuickAddError(null);
                   }}
                   onKeyDown={handleQuickAddKeyDown}
-                  placeholder={`Quick-add test case to "${selectedModule.name}" — type a title and press Enter...`}
+                  placeholder={`Quick-add test case to "${selectedModule.name}" â€” type a title and press Enter...`}
                   aria-label="Quick-add test case title"
-                  className="flex-1 bg-transparent py-1 text-xs text-slate-900 outline-none placeholder:text-slate-400 disabled:opacity-60"
+                  className="flex-1 bg-transparent py-1 text-xs text-sand-900 outline-none placeholder:text-sand-600 disabled:opacity-60"
                 />
                 {isQuickAdding && (
-                  <span className="inline-flex items-center gap-1 text-[11px] text-indigo-600">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-sage-600">
                     <Loader2 className="h-3 w-3 animate-spin" />
                     <span>Adding...</span>
                   </span>
@@ -812,11 +812,11 @@ export function TestCaseRepositoryPane({
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-2 py-0.5 text-[11px] text-slate-400">
+            <div className="flex items-center gap-2 py-0.5 text-[11px] text-sand-600">
               <Plus className="h-3.5 w-3.5 shrink-0" />
               <span>
                 Select a module on the left to quick-add test cases inline, or click{' '}
-                <strong className="font-medium text-slate-600">+ New Test Case</strong>.
+                <strong className="font-medium text-sand-700">+ New Test Case</strong>.
               </span>
             </div>
           )}
@@ -825,9 +825,9 @@ export function TestCaseRepositoryPane({
 
       {/* Contextual Bulk Action Bar */}
       {selectedCaseIds.size > 0 && (
-        <div className="flex items-center justify-between gap-3 border-b border-indigo-200 bg-indigo-50 px-5 py-2 text-xs">
-          <div className="flex items-center gap-2 font-medium text-indigo-900">
-            <ListChecks className="h-4 w-4 text-indigo-600" />
+        <div className="flex items-center justify-between gap-3 border-b border-sage-200 bg-sage-50 px-5 py-2 text-xs">
+          <div className="flex items-center gap-2 font-medium text-sage-900">
+            <ListChecks className="h-4 w-4 text-sage-600" />
             <span>
               {selectedCaseIds.size} {selectedCaseIds.size === 1 ? 'case' : 'cases'} selected
             </span>
@@ -837,7 +837,7 @@ export function TestCaseRepositoryPane({
               <button
                 type="button"
                 onClick={() => setIsBulkMoveOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1 text-xs font-medium text-white shadow-xs hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-md bg-sage-600 px-3 py-1 text-xs font-medium text-white shadow-xs hover:bg-sage-700"
               >
                 <ArrowRightLeft className="h-3.5 w-3.5" />
                 <span>Move to Module</span>
@@ -846,7 +846,7 @@ export function TestCaseRepositoryPane({
             <button
               type="button"
               onClick={() => setSelectedCaseIds(new Set())}
-              className="rounded-md border border-indigo-200 bg-white px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100/60"
+              className="rounded-md border border-sage-200 bg-white px-2.5 py-1 text-xs font-medium text-sage-700 hover:bg-sage-100/60"
             >
               Clear selection
             </button>
@@ -857,49 +857,49 @@ export function TestCaseRepositoryPane({
       {/* Repository Table Body */}
       <div className="tcm-scroll flex-1 overflow-y-auto p-5">
         {isLoading ? (
-          <div className="flex items-center justify-center py-16 text-xs text-slate-500">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+          <div className="flex items-center justify-center py-16 text-xs text-sand-700">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
             <span>Loading test cases...</span>
           </div>
         ) : loadError ? (
           <div className="mx-auto max-w-md rounded-xl border border-red-200 bg-white p-6 text-center shadow-2xs">
             <AlertCircle className="mx-auto mb-2 h-6 w-6 text-red-600" />
-            <h2 className="text-sm font-semibold text-slate-900">Failed to load test cases</h2>
-            <p className="mt-1 text-xs text-slate-500">{loadError}</p>
+            <h2 className="text-sm font-semibold text-sand-900">Failed to load test cases</h2>
+            <p className="mt-1 text-xs text-sand-700">{loadError}</p>
             <button
               type="button"
               onClick={() => triggerReload(false)}
-              className="mt-3 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+              className="mt-3 rounded-md bg-sage-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-sage-700"
             >
               Retry
             </button>
           </div>
         ) : selectedModuleId === null && !includeDescendants ? (
-          <div className="mx-auto max-w-lg rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center shadow-2xs">
-            <Layers className="mx-auto mb-2.5 h-7 w-7 text-slate-400" />
-            <h2 className="text-sm font-semibold text-slate-900">
+          <div className="mx-auto max-w-lg rounded-xl border border-dashed border-sand-350 bg-white p-8 text-center shadow-2xs">
+            <Layers className="mx-auto mb-2.5 h-7 w-7 text-sand-600" />
+            <h2 className="text-sm font-semibold text-sand-900">
               Folder View requires a selected module
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-sand-700">
               Test cases always belong to a module. Pick any module in the left tree, or switch
               to Nested View to browse all cases in {project.name}.
             </p>
             <button
               type="button"
               onClick={() => setIncludeDescendants(true)}
-              className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+              className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-sage-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-sage-700"
             >
               <FolderTree className="h-3.5 w-3.5" />
               <span>Switch to Nested View</span>
             </button>
           </div>
         ) : cases.length === 0 ? (
-          <div className="mx-auto max-w-lg rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center shadow-2xs">
-            <FileText className="mx-auto mb-2.5 h-7 w-7 text-slate-300" />
-            <h2 className="text-sm font-semibold text-slate-900">
+          <div className="mx-auto max-w-lg rounded-xl border border-dashed border-sand-350 bg-white p-8 text-center shadow-2xs">
+            <FileText className="mx-auto mb-2.5 h-7 w-7 text-sand-500" />
+            <h2 className="text-sm font-semibold text-sand-900">
               {hasActiveFilters ? 'No matching test cases' : 'No test cases here yet'}
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-sand-700">
               {hasActiveFilters
                 ? 'Try clearing or adjusting your search and facet filters.'
                 : selectedModule
@@ -910,7 +910,7 @@ export function TestCaseRepositoryPane({
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="mt-3 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="mt-3 rounded-md border border-sand-300 bg-white px-3 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
               >
                 Clear filters
               </button>
@@ -920,7 +920,7 @@ export function TestCaseRepositoryPane({
                 <button
                   type="button"
                   onClick={handleOpenCreateDrawer}
-                  className="mt-4 inline-flex items-center gap-1 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+                  className="mt-4 inline-flex items-center gap-1 rounded-md bg-sage-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-sage-700"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>New Test Case</span>
@@ -939,31 +939,31 @@ export function TestCaseRepositoryPane({
               return (
                 <section
                   key={group.moduleId}
-                  className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xs"
+                  className="overflow-hidden rounded-lg border border-sand-300 bg-white shadow-2xs"
                 >
-                  <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/80 px-3 py-2">
+                  <div className="flex items-center justify-between border-b border-sand-300 bg-sand-150/80 px-3 py-2">
                     <div className="flex min-w-0 items-center gap-2">
                       <input
                         type="checkbox"
                         checked={groupAllChecked}
                         onChange={() => toggleSelectGroup(group.cases)}
                         aria-label={`Select all cases in ${group.modulePath}`}
-                        className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                        className="h-3.5 w-3.5 rounded border-sand-350 text-sage-600 focus:ring-sage-500"
                       />
                       <button
                         type="button"
                         onClick={() => toggleGroupCollapse(group.moduleId)}
-                        className="flex min-w-0 items-center gap-1.5 text-left text-xs font-semibold text-slate-800 hover:text-indigo-700"
+                        className="flex min-w-0 items-center gap-1.5 text-left text-xs font-semibold text-sand-900 hover:text-sage-700"
                       >
                         {isCollapsed ? (
-                          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                          <ChevronRight className="h-3.5 w-3.5 shrink-0 text-sand-600" />
                         ) : (
-                          <ChevronDown className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                          <ChevronDown className="h-3.5 w-3.5 shrink-0 text-sand-600" />
                         )}
-                        <Folder className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
+                        <Folder className="h-3.5 w-3.5 shrink-0 text-sage-500" />
                         <span className="truncate">{group.modulePath}</span>
                       </button>
-                      <span className="rounded-full bg-slate-200/70 px-2 py-0.5 text-[10px] font-semibold text-slate-600">
+                      <span className="rounded-full bg-sand-300/70 px-2 py-0.5 text-[10px] font-semibold text-sand-700">
                         {group.cases.length}
                       </span>
                     </div>
@@ -992,7 +992,7 @@ export function TestCaseRepositoryPane({
             })}
           </div>
         ) : (
-          <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-2xs">
+          <div className="overflow-hidden rounded-lg border border-sand-300 bg-white shadow-2xs">
             <TestCaseTable
               cases={cases}
               selectedIds={selectedCaseIds}
@@ -1150,29 +1150,29 @@ function TestCaseTable({
       <table className="w-full border-collapse text-left text-xs">
         {showHeader && (
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50/50 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
-              <th className="w-9 px-3 py-2">
+            <tr className="border-b border-sand-300/80 bg-sand-150/80 text-[11px] font-semibold tracking-wider text-sand-700 uppercase">
+              <th className="w-9 px-3 py-2.5">
                 <input
                   type="checkbox"
                   checked={allSelected}
                   onChange={onToggleSelectAll}
                   aria-label="Select all visible test cases"
-                  className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                  className="h-3.5 w-3.5 rounded border-sand-350 text-sage-600 focus:ring-sage-500"
                 />
               </th>
-              <th className="w-24 px-2 py-2">Key</th>
-              <th className="px-2 py-2">Title</th>
-              <th className="w-24 px-2 py-2">Priority</th>
-              <th className="w-28 px-2 py-2">Type</th>
-              <th className="w-32 px-2 py-2">Automation</th>
-              <th className="w-44 px-2 py-2">Tags</th>
+              <th className="w-24 px-2 py-2.5">Key</th>
+              <th className="px-2 py-2.5">Title</th>
+              <th className="w-24 px-2 py-2.5">Priority</th>
+              <th className="w-28 px-2 py-2.5">Type</th>
+              <th className="w-32 px-2 py-2.5">Automation</th>
+              <th className="w-44 px-2 py-2.5">Tags</th>
               {(canEditTestCases || canDeleteTestCases) && (
-                <th className="w-20 px-3 py-2 text-right">Actions</th>
+                <th className="w-20 px-3 py-2.5 text-right">Actions</th>
               )}
             </tr>
           </thead>
         )}
-        <tbody className="divide-y divide-slate-100">
+        <tbody className="divide-y divide-sand-200">
           {cases.map((tc) => {
             const isChecked = selectedIds.has(tc.id);
             const priorityMeta = PRIORITY_META[tc.priority];
@@ -1185,11 +1185,11 @@ function TestCaseTable({
                 key={tc.id}
                 onClick={() => onOpenCase(tc.id)}
                 className={`group cursor-pointer transition-colors ${
-                  isChecked ? 'bg-indigo-50/60 hover:bg-indigo-50' : 'hover:bg-slate-50'
+                  isChecked ? 'bg-sage-50/60 hover:bg-sage-50' : 'hover:bg-sage-50/30'
                 }`}
               >
                 <td
-                  className="px-3 py-2"
+                  className="px-3 py-2.5"
                   onClick={(e) => {
                     e.stopPropagation();
                   }}
@@ -1199,24 +1199,24 @@ function TestCaseTable({
                     checked={isChecked}
                     onChange={() => onToggleSelectOne(tc.id)}
                     aria-label={`Select ${tc.caseKey}`}
-                    className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                    className="h-3.5 w-3.5 rounded border-sand-350 text-sage-600 focus:ring-sage-500"
                   />
                 </td>
 
-                <td className="px-2 py-2 whitespace-nowrap">
-                  <span className="inline-block rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                <td className="px-2 py-2.5 whitespace-nowrap">
+                  <span className="inline-block rounded-md bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800 ring-1 ring-inset ring-sand-300/80">
                     {tc.caseKey}
                   </span>
                 </td>
 
                 <td className="max-w-md px-2 py-2">
                   <div className="flex items-center gap-2">
-                    <span className="truncate font-medium text-slate-900 group-hover:text-indigo-700">
+                    <span className="truncate font-medium text-sand-900 group-hover:text-sage-700">
                       {tc.title}
                     </span>
                     {tc.stepCount > 0 && (
                       <span
-                        className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500"
+                        className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 text-[10px] font-medium text-sand-700"
                         title={`${tc.stepCount} test ${tc.stepCount === 1 ? 'step' : 'steps'}`}
                       >
                         {tc.stepCount} {tc.stepCount === 1 ? 'step' : 'steps'}
@@ -1234,7 +1234,7 @@ function TestCaseTable({
                   </span>
                 </td>
 
-                <td className="px-2 py-2 whitespace-nowrap text-slate-600">{tc.type}</td>
+                <td className="px-2 py-2 whitespace-nowrap text-sand-700">{tc.type}</td>
 
                 <td className="px-2 py-2 whitespace-nowrap">
                   <span
@@ -1249,14 +1249,14 @@ function TestCaseTable({
                     {visibleTags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600"
+                        className="rounded bg-sand-200 px-1.5 py-0.5 text-[10px] font-medium text-sand-700"
                       >
                         #{tag}
                       </span>
                     ))}
                     {extraTagCount > 0 && (
                       <span
-                        className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500"
+                        className="rounded bg-sand-200 px-1.5 py-0.5 text-[10px] font-medium text-sand-700"
                         title={tc.tags.slice(2).join(', ')}
                       >
                         +{extraTagCount}
@@ -1278,7 +1278,7 @@ function TestCaseTable({
                           onClick={() => onClone(tc)}
                           title="Clone test case"
                           aria-label={`Clone ${tc.caseKey}`}
-                          className="rounded p-1 text-slate-500 hover:bg-slate-200/70 hover:text-indigo-700 disabled:opacity-40"
+                          className="rounded p-1 text-sand-700 hover:bg-sand-300/70 hover:text-sage-700 disabled:opacity-40"
                         >
                           {cloningId === tc.id ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1293,7 +1293,7 @@ function TestCaseTable({
                           onClick={() => onDelete(tc)}
                           title="Delete test case"
                           aria-label={`Delete ${tc.caseKey}`}
-                          className="rounded p-1 text-slate-500 hover:bg-red-50 hover:text-red-600"
+                          className="rounded p-1 text-sand-700 hover:bg-red-50 hover:text-red-600"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>

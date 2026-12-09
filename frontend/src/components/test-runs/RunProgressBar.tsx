@@ -35,7 +35,7 @@ export function RunProgressBar({
     <div className="space-y-1.5">
       <div className="flex items-center gap-3">
         <div
-          className={`flex flex-1 overflow-hidden rounded-full bg-slate-100 ring-1 ring-slate-200/80 ${
+          className={`flex flex-1 overflow-hidden rounded-full bg-sand-200 ring-1 ring-sand-300/80 ${
             compact ? 'h-2' : 'h-2.5'
           }`}
           role="progressbar"
@@ -58,23 +58,23 @@ export function RunProgressBar({
             )}
         </div>
         <div className="shrink-0 text-right">
-          <span className="text-xs font-semibold text-slate-900 tabular-nums">
+          <span className="text-xs font-semibold text-sand-900 tabular-nums">
             {passRate.toFixed(total === 0 ? 0 : 1)}%
           </span>
-          <span className="ml-1 text-[11px] text-slate-500">pass</span>
+          <span className="ml-1 text-[11px] text-sand-700">pass</span>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-600">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-sand-700">
         {segments.map(({ key, count }) => (
           <span key={key} className="inline-flex items-center gap-1 tabular-nums">
             <span className={`h-2 w-2 rounded-full ${RUN_ITEM_STATUS_META[key].dotClass}`} />
-            <span className="font-medium text-slate-800">{count}</span>
-            <span className="text-slate-500">{RUN_ITEM_STATUS_META[key].label}</span>
+            <span className="font-medium text-sand-900">{count}</span>
+            <span className="text-sand-700">{RUN_ITEM_STATUS_META[key].label}</span>
           </span>
         ))}
-        <span className="text-slate-300">•</span>
-        <span className="font-medium text-slate-700 tabular-nums">{total} Total</span>
+        <span className="text-sand-500">â€¢</span>
+        <span className="font-medium text-sand-800 tabular-nums">{total} Total</span>
       </div>
     </div>
   );

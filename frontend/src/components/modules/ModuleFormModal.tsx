@@ -76,20 +76,20 @@ export function ModuleFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-olive-950/50 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="module-form-title"
     >
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-          <h2 id="module-form-title" className="text-sm font-semibold text-slate-900">
+      <div className="w-full max-w-md rounded-xl border border-sand-300 bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-sand-300 px-5 py-3.5">
+          <h2 id="module-form-title" className="text-sm font-semibold text-sand-900">
             {title}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-md p-1 text-sand-600 hover:bg-sand-200 hover:text-sand-700"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -98,9 +98,9 @@ export function ModuleFormModal({
 
         <form onSubmit={handleSubmit} className="space-y-4 px-5 py-4">
           {mode.kind === 'create-child' && (
-            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+            <div className="rounded-lg border border-sand-300 bg-sand-150 px-3 py-2 text-xs text-sand-700">
               Parent module:{' '}
-              <span className="font-semibold text-slate-900">{mode.parent.name}</span>
+              <span className="font-semibold text-sand-900">{mode.parent.name}</span>
             </div>
           )}
 
@@ -115,7 +115,7 @@ export function ModuleFormModal({
           )}
 
           <div>
-            <label htmlFor="module-name" className="mb-1 block text-xs font-medium text-slate-700">
+            <label htmlFor="module-name" className="mb-1 block text-xs font-medium text-sand-800">
               Module Name
             </label>
             <input
@@ -127,13 +127,13 @@ export function ModuleFormModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Document Verification"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-sand-350 px-3 py-2 text-sm text-sand-900 placeholder:text-sand-600 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="module-desc" className="mb-1 block text-xs font-medium text-slate-700">
-              Description <span className="font-normal text-slate-400">(optional)</span>
+            <label htmlFor="module-desc" className="mb-1 block text-xs font-medium text-sand-800">
+              Description <span className="font-normal text-sand-600">(optional)</span>
             </label>
             <textarea
               id="module-desc"
@@ -142,22 +142,22 @@ export function ModuleFormModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Scope or notes for this module"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-sand-350 px-3 py-2 text-sm text-sand-900 placeholder:text-sand-600 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 focus:outline-none"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex items-center justify-end gap-2 border-t border-sand-200 pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-lg bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-lg bg-sage-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? 'Saving...' : isEdit ? 'Save Changes' : 'Create Module'}
             </button>

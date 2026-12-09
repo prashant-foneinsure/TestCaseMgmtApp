@@ -27,8 +27,8 @@ export function RunItemBugPanel({
 }: RunItemBugPanelProps) {
   if (item.linkedWorkItem) {
     return (
-      <div className="mt-3 space-y-1.5 rounded-lg border border-slate-200 bg-slate-50/70 p-2.5">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+      <div className="mt-3 space-y-1.5 rounded-lg border border-sand-300 bg-sand-150/70 p-2.5">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-sand-700 uppercase">
           <Bug className="h-3.5 w-3.5 text-rose-500" />
           <span>Linked {item.linkedWorkItem.type === 'Bug' ? 'Bug' : 'Work Item'}</span>
         </div>
@@ -43,7 +43,7 @@ export function RunItemBugPanel({
               type="button"
               disabled={isUnlinking}
               onClick={onUnlink}
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-[11px] font-medium text-slate-600 hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-[11px] font-medium text-sand-700 hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:opacity-60"
               title="Unlink bug from this test run item"
             >
               {isUnlinking ? (
@@ -65,8 +65,8 @@ export function RunItemBugPanel({
 
   if (!canManageTestRunBugs) {
     return (
-      <div className="mt-3 flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
-        <Bug className="h-3.5 w-3.5 text-slate-400" />
+      <div className="mt-3 flex items-center gap-2 rounded-lg border border-sand-300 bg-sand-150 px-3 py-2 text-[11px] text-sand-700">
+        <Bug className="h-3.5 w-3.5 text-sand-600" />
         <span>No bug linked to this failure.</span>
       </div>
     );

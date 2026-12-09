@@ -110,11 +110,11 @@ export function WorkItemLinkedTestsTab({
   if (workItemType === 'Epic') {
     return (
       <div className="tcm-scroll flex-1 overflow-y-auto p-5">
-        <div className="flex items-start gap-3 rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 text-xs text-indigo-950">
-          <Info className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+        <div className="flex items-start gap-3 rounded-xl border border-sage-200 bg-sage-50/50 p-4 text-xs text-sage-900">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-sage-600" />
           <div>
             <div className="font-semibold">Epics roll up coverage automatically</div>
-            <p className="mt-1 leading-relaxed text-indigo-900/80">
+            <p className="mt-1 leading-relaxed text-sage-900/80">
               Epics do not support direct test case links. Link test cases to child Requirements
               or Stories under this Epic to track aggregated execution coverage in the Requirement
               Tree.
@@ -129,10 +129,10 @@ export function WorkItemLinkedTestsTab({
     <div className="tcm-scroll flex-1 overflow-y-auto p-5">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-xs font-semibold text-slate-900">
+          <h3 className="text-xs font-semibold text-sand-900">
             Linked Test Cases ({items.length})
           </h3>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-sand-700">
             Traceability links with each test case&apos;s latest active execution result.
           </p>
         </div>
@@ -141,7 +141,7 @@ export function WorkItemLinkedTestsTab({
           <button
             type="button"
             onClick={() => onRequestOpenLinkModal(new Set(items.map((i) => i.testCaseId)))}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-sage-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Link Test Cases</span>
@@ -150,8 +150,8 @@ export function WorkItemLinkedTestsTab({
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-12 text-xs text-slate-500">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+        <div className="flex items-center justify-center py-12 text-xs text-sand-700">
+          <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
           <span>Loading linked test cases...</span>
         </div>
       ) : error ? (
@@ -163,10 +163,10 @@ export function WorkItemLinkedTestsTab({
           <span>{error}</span>
         </div>
       ) : items.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-10 text-center">
-          <Link2 className="mx-auto mb-2 h-5 w-5 text-slate-400" />
-          <p className="text-xs font-medium text-slate-700">No test cases linked yet</p>
-          <p className="mt-1 text-[11px] text-slate-500">
+        <div className="rounded-xl border border-dashed border-sand-300 bg-sand-150/70 px-4 py-10 text-center">
+          <Link2 className="mx-auto mb-2 h-5 w-5 text-sand-600" />
+          <p className="text-xs font-medium text-sand-800">No test cases linked yet</p>
+          <p className="mt-1 text-[11px] text-sand-700">
             {canManageLinks
               ? `Link existing test cases to track verification coverage for ${workItemKey}.`
               : `${workItemKey} currently has no linked test cases.`}
@@ -175,7 +175,7 @@ export function WorkItemLinkedTestsTab({
             <button
               type="button"
               onClick={() => onRequestOpenLinkModal(new Set())}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-sage-200 bg-sage-50 px-3 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-100"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Link Test Cases</span>
@@ -183,7 +183,7 @@ export function WorkItemLinkedTestsTab({
           )}
         </div>
       ) : (
-        <div className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div className="divide-y divide-sand-200 overflow-hidden rounded-xl border border-sand-300 bg-white">
           {items.map((tc) => {
             const priorityMeta = PRIORITY_META[tc.priority];
             const runStatusMeta = LINKED_TEST_RUN_STATUS_META[tc.latestRunStatus];
@@ -192,17 +192,17 @@ export function WorkItemLinkedTestsTab({
             return (
               <div
                 key={tc.testCaseId}
-                className="flex items-start justify-between gap-3 px-3.5 py-2.5 text-xs hover:bg-slate-50/70"
+                className="flex items-start justify-between gap-3 px-3.5 py-2.5 text-xs hover:bg-sand-150/70"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                    <span className="rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800">
                       {tc.caseKey}
                     </span>
-                    <span className="font-medium text-slate-900">{tc.title}</span>
+                    <span className="font-medium text-sand-900">{tc.title}</span>
                   </div>
 
-                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] text-sand-700">
                     <span className="truncate">{tc.modulePath}</span>
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2 py-0.2 text-[10px] font-medium ${priorityMeta.className}`}
@@ -231,7 +231,7 @@ export function WorkItemLinkedTestsTab({
                     onClick={() => void handleUnlink(tc)}
                     title={`Unlink ${tc.caseKey}`}
                     aria-label={`Unlink ${tc.caseKey}`}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-md border border-sand-300 bg-white px-2 py-1 text-[11px] font-medium text-sand-700 hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                   >
                     {isBusy ? (
                       <Loader2 className="h-3 w-3 animate-spin" />

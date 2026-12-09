@@ -71,43 +71,43 @@ export function TopNavBar({
       .join('') || 'U';
 
   return (
-    <header className="flex h-13 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4">
+    <header className="flex h-13 shrink-0 items-center justify-between border-b border-olive-800 bg-olive-950 px-4 text-sand-50">
       <div className="flex items-center gap-3">
         <Link
           to="/projects"
-          className="flex items-center gap-2 rounded-md px-1.5 py-1 text-slate-900 hover:bg-slate-100"
+          className="group flex items-center gap-2 rounded-lg px-1.5 py-1 text-sand-50 transition-colors hover:bg-olive-850"
           title="All Projects"
         >
-          <div className="flex h-7 w-7 items-center justify-center rounded-md bg-indigo-600 text-white shadow-xs">
+          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-sage-500 to-sage-700 text-white shadow-sm ring-1 ring-white/15">
             <FolderGit2 className="h-4 w-4" />
           </div>
-          <span className="text-sm font-semibold tracking-tight">TestCaseManager</span>
+          <span className="text-sm font-semibold tracking-tight text-sand-50">ProjectMgmtApp</span>
         </Link>
 
         {currentProject && projects && (
           <>
-            <span className="text-slate-300">/</span>
+            <span className="text-olive-700 select-none">/</span>
             <div className="relative" ref={switcherRef}>
               <button
                 type="button"
                 onClick={() => setSwitcherOpen((prev) => !prev)}
-                className="flex items-center gap-2 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-800 hover:border-slate-300 hover:bg-slate-100"
+                className="flex items-center gap-2 rounded-lg border border-olive-800 bg-olive-850 px-2.5 py-1 text-xs font-medium text-sand-100 shadow-xs transition-colors hover:border-olive-700 hover:bg-olive-900"
                 aria-expanded={switcherOpen}
                 aria-label="Switch project"
               >
-                <span className="rounded bg-indigo-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-700">
+                <span className="rounded bg-sage-600/25 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sage-200 ring-1 ring-inset ring-sage-400/35">
                   {currentProject.code}
                 </span>
-                <span className="max-w-44 truncate">{currentProject.name}</span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                <span className="max-w-44 truncate text-sand-100">{currentProject.name}</span>
+                <ChevronDown className="h-3.5 w-3.5 text-sand-500" />
               </button>
 
               {switcherOpen && (
-                <div className="absolute left-0 z-40 mt-1.5 w-72 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
-                  <div className="border-b border-slate-100 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                <div className="absolute left-0 z-40 mt-1.5 w-72 rounded-xl border border-sand-300 bg-sand-50 py-1 text-sand-900 shadow-xl ring-1 ring-sand-900/5">
+                  <div className="border-b border-sand-200 px-3 py-1.5 text-[11px] font-semibold tracking-wider text-sand-600 uppercase">
                     Switch Project
                   </div>
-                  <div className="max-h-64 overflow-y-auto py-1">
+                  <div className="tcm-scroll max-h-64 overflow-y-auto py-1">
                     {projects.map((proj) => {
                       const isCurrent = proj.id === currentProject.id;
                       return (
@@ -124,26 +124,26 @@ export function TopNavBar({
                               }
                             }
                           }}
-                          className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs hover:bg-slate-50 ${
-                            isCurrent ? 'bg-indigo-50/60 font-medium text-indigo-900' : 'text-slate-700'
+                          className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs transition-colors hover:bg-sand-100 ${
+                            isCurrent ? 'bg-sage-100/80 font-medium text-sage-900' : 'text-sand-800'
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-2">
-                            <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
+                            <span className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sand-800 ring-1 ring-inset ring-sand-300">
                               {proj.code}
                             </span>
                             <span className="truncate">{proj.name}</span>
                           </div>
-                          {isCurrent && <Check className="h-3.5 w-3.5 shrink-0 text-indigo-600" />}
+                          {isCurrent && <Check className="h-3.5 w-3.5 shrink-0 text-sage-700" />}
                         </button>
                       );
                     })}
                   </div>
-                  <div className="border-t border-slate-100 px-2 pt-1">
+                  <div className="border-t border-sand-200 px-2 pt-1">
                     <Link
                       to="/projects"
                       onClick={() => setSwitcherOpen(false)}
-                      className="block rounded-md px-2 py-1.5 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                      className="block rounded-lg px-2 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-50"
                     >
                       View all projects
                     </Link>
@@ -155,7 +155,10 @@ export function TopNavBar({
         )}
 
         {currentProject && onPillarChange && (
-          <nav className="ml-4 flex items-center gap-1" aria-label="Product pillars">
+          <nav
+            className="ml-3 flex items-center gap-1 rounded-lg bg-olive-850/90 p-0.5 ring-1 ring-inset ring-olive-800"
+            aria-label="Product pillars"
+          >
             {PRODUCT_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               const isActive = activePillar === pillar.id;
@@ -169,13 +172,13 @@ export function TopNavBar({
                     }
                   }}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`relative inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-all ${
                     isActive
-                      ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-sage-600 text-white shadow-sm ring-1 ring-inset ring-sage-400/40'
+                      : 'text-sand-300 hover:bg-olive-800/80 hover:text-sand-50'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-sage-100' : 'text-sand-500'}`} />
                   <span>{pillar.label}</span>
                 </button>
               );
@@ -189,10 +192,10 @@ export function TopNavBar({
           <button
             type="button"
             onClick={onOpenProjectTeam}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-olive-800 bg-olive-850 px-2.5 py-1.5 text-xs font-medium text-sand-200 transition-colors hover:border-olive-700 hover:bg-olive-900 hover:text-white"
             title="Project Members & Settings"
           >
-            <Users className="h-3.5 w-3.5 text-slate-500" />
+            <Users className="h-3.5 w-3.5 text-sand-500" />
             <span className="hidden md:inline">Team</span>
           </button>
         )}
@@ -200,10 +203,10 @@ export function TopNavBar({
         {isSystemAdmin && (
           <Link
             to="/users"
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-olive-800 bg-olive-850 px-2.5 py-1.5 text-xs font-medium text-sand-200 transition-colors hover:border-olive-700 hover:bg-olive-900 hover:text-white"
             title="Manage System Users"
           >
-            <Users className="h-3.5 w-3.5 text-indigo-600" />
+            <Users className="h-3.5 w-3.5 text-sage-400" />
             <span className="hidden sm:inline">Users</span>
           </Link>
         )}
@@ -212,26 +215,26 @@ export function TopNavBar({
         <button
           type="button"
           onClick={() => setUserMenuOpen((prev) => !prev)}
-          className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-slate-100"
+          className="flex items-center gap-2 rounded-lg px-2 py-1 transition-colors hover:bg-olive-850"
           aria-expanded={userMenuOpen}
           aria-label="User menu"
         >
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700">
+          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-sage-600/30 text-xs font-semibold text-sage-200 ring-1 ring-inset ring-sage-400/40">
             {initials}
           </div>
           <div className="hidden text-left sm:block">
-            <div className="text-xs font-medium text-slate-800">{user?.fullName}</div>
-            <div className="text-[11px] text-slate-500">{user?.systemRole}</div>
+            <div className="text-xs font-medium text-sand-100">{user?.fullName}</div>
+            <div className="text-[11px] text-sand-500">{user?.systemRole}</div>
           </div>
-          <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+          <ChevronDown className="h-3.5 w-3.5 text-sand-500" />
         </button>
 
         {userMenuOpen && (
-          <div className="absolute right-0 z-40 mt-1.5 w-60 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
-            <div className="border-b border-slate-100 px-3.5 py-2.5">
-              <p className="truncate text-xs font-semibold text-slate-900">{user?.fullName}</p>
-              <p className="truncate text-[11px] text-slate-500">{user?.username}{user?.email ? ' (' + user.email + ')' : ''}</p>
-              <span className="mt-1.5 inline-block rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+          <div className="absolute right-0 z-40 mt-1.5 w-60 rounded-xl border border-sand-300 bg-sand-50 py-1 text-sand-900 shadow-xl ring-1 ring-sand-900/5">
+            <div className="border-b border-sand-200 px-3.5 py-2.5">
+              <p className="truncate text-xs font-semibold text-sand-900">{user?.fullName}</p>
+              <p className="truncate text-[11px] text-sand-700">{user?.username}{user?.email ? ' (' + user.email + ')' : ''}</p>
+              <span className="mt-1.5 inline-block rounded bg-sand-200 px-1.5 py-0.5 text-[10px] font-medium text-sand-700">
                 System Role: {user?.systemRole}
               </span>
             </div>
@@ -239,9 +242,9 @@ export function TopNavBar({
               <Link
                 to="/users"
                 onClick={() => setUserMenuOpen(false)}
-                className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-sand-800 hover:bg-sand-100"
               >
-                <Users className="h-3.5 w-3.5 text-indigo-600" />
+                <Users className="h-3.5 w-3.5 text-sage-700" />
                 <span>Manage Users</span>
               </Link>
             )}
@@ -251,7 +254,7 @@ export function TopNavBar({
                 setUserMenuOpen(false);
                 logout();
               }}
-              className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-red-600 hover:bg-red-50"
+              className="flex w-full items-center gap-2 px-3.5 py-2 text-left text-xs font-medium text-terracotta-700 hover:bg-terracotta-50"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Logout</span>

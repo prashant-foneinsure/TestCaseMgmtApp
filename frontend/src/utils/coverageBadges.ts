@@ -29,43 +29,43 @@ export const COVERAGE_STATUS_META: Record<
   Passing: {
     label: 'Passing',
     icon: CheckCircle2,
-    badgeClass: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
-    dotClass: 'bg-emerald-500',
-    cardAccentClass: 'text-emerald-700',
+    badgeClass: 'bg-sage-100/90 text-sage-800 ring-1 ring-inset ring-sage-600/25',
+    dotClass: 'bg-sage-600',
+    cardAccentClass: 'text-sage-700',
   },
   Failing: {
     label: 'Failing',
     icon: AlertCircle,
-    badgeClass: 'bg-red-50 text-red-700 ring-1 ring-red-200',
-    dotClass: 'bg-red-500',
-    cardAccentClass: 'text-red-700',
+    badgeClass: 'bg-terracotta-50 text-terracotta-700 ring-1 ring-inset ring-terracotta-600/25',
+    dotClass: 'bg-terracotta-600',
+    cardAccentClass: 'text-terracotta-700',
   },
   Blocked: {
     label: 'Blocked',
     icon: ShieldAlert,
-    badgeClass: 'bg-amber-50 text-amber-800 ring-1 ring-amber-200',
+    badgeClass: 'bg-amber-50/90 text-amber-800 ring-1 ring-inset ring-amber-600/25',
     dotClass: 'bg-amber-500',
     cardAccentClass: 'text-amber-700',
   },
   Partial: {
     label: 'Partial',
     icon: Clock,
-    badgeClass: 'bg-sky-50 text-sky-700 ring-1 ring-sky-200',
-    dotClass: 'bg-sky-500',
-    cardAccentClass: 'text-sky-700',
+    badgeClass: 'bg-stone-100 text-stone-700 ring-1 ring-inset ring-stone-500/25',
+    dotClass: 'bg-stone-500',
+    cardAccentClass: 'text-stone-700',
   },
   Uncovered: {
     label: 'Uncovered',
     icon: CircleDashed,
-    badgeClass: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
-    dotClass: 'bg-slate-400',
-    cardAccentClass: 'text-slate-700',
+    badgeClass: 'bg-sand-200/80 text-sand-700 ring-1 ring-inset ring-sand-500/30',
+    dotClass: 'bg-sand-500',
+    cardAccentClass: 'text-sand-700',
   },
 };
 
 /**
  * Traceability color coding for linked test case chips and pills:
- * Passed = green, Failed = red, Blocked = amber, Skipped/Untested = slate.
+ * Passed = sage, Failed = terracotta, Blocked = amber, Skipped/Untested = sand.
  */
 export const LINKED_TEST_RUN_STATUS_META: Record<
   TestRunItemStatus,
@@ -77,27 +77,27 @@ export const LINKED_TEST_RUN_STATUS_META: Record<
 > = {
   Passed: {
     label: 'Passed',
-    chipClass: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
-    dotClass: 'bg-emerald-500',
+    chipClass: 'bg-sage-100/90 text-sage-800 ring-1 ring-inset ring-sage-600/25',
+    dotClass: 'bg-sage-600',
   },
   Failed: {
     label: 'Failed',
-    chipClass: 'bg-red-50 text-red-700 ring-1 ring-red-200',
-    dotClass: 'bg-red-500',
+    chipClass: 'bg-terracotta-50 text-terracotta-700 ring-1 ring-inset ring-terracotta-600/25',
+    dotClass: 'bg-terracotta-600',
   },
   Blocked: {
     label: 'Blocked',
-    chipClass: 'bg-amber-50 text-amber-800 ring-1 ring-amber-200',
+    chipClass: 'bg-amber-50/90 text-amber-800 ring-1 ring-inset ring-amber-600/25',
     dotClass: 'bg-amber-500',
   },
   Skipped: {
     label: 'Skipped',
-    chipClass: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
-    dotClass: 'bg-slate-400',
+    chipClass: 'bg-sand-200/80 text-sand-700 ring-1 ring-inset ring-sand-500/30',
+    dotClass: 'bg-sand-500',
   },
   Untested: {
     label: 'Untested',
-    chipClass: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
-    dotClass: 'bg-slate-400',
+    chipClass: 'bg-sand-200/80 text-sand-700 ring-1 ring-inset ring-sand-500/30',
+    dotClass: 'bg-sand-500',
   },
 };

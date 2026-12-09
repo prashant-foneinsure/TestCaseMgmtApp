@@ -51,7 +51,7 @@ export function AuthenticatedAttachmentImage({
 
   if (isLoading) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-slate-100 text-slate-400">
+      <div className="flex h-full w-full items-center justify-center bg-sand-200 text-sand-600">
         <Loader2 className="h-4 w-4 animate-spin" />
       </div>
     );
@@ -59,8 +59,8 @@ export function AuthenticatedAttachmentImage({
 
   if (hasError || !objectUrl) {
     return (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-slate-100 p-2 text-[10px] text-slate-500">
-        <ImageOff className="h-4 w-4 text-slate-400" />
+      <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-sand-200 p-2 text-[10px] text-sand-700">
+        <ImageOff className="h-4 w-4 text-sand-600" />
         <span>Preview unavailable</span>
       </div>
     );

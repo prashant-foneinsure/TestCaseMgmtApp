@@ -243,7 +243,7 @@ export function WorkItemDrawer({
     const seen = new Set(activeMembers.map((m) => m.userId));
     const options = activeMembers.map((m) => ({
       userId: m.userId,
-      label: `${m.fullName} (${m.role})${m.userId === currentUser?.id ? ' — You' : ''}`,
+      label: `${m.fullName} (${m.role})${m.userId === currentUser?.id ? ' â€” You' : ''}`,
     }));
 
     if (
@@ -254,7 +254,7 @@ export function WorkItemDrawer({
       seen.add(currentUser.id);
       options.push({
         userId: currentUser.id,
-        label: `${currentUser.fullName} (System Admin — You)`,
+        label: `${currentUser.fullName} (System Admin â€” You)`,
       });
     }
 
@@ -425,7 +425,7 @@ export function WorkItemDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex justify-end bg-slate-900/30 backdrop-blur-[1px]"
+      className="fixed inset-0 z-40 flex justify-end bg-olive-950/30 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-label={mode.kind === 'create' ? 'New Work Item' : 'Work Item Inspector'}
@@ -435,17 +435,17 @@ export function WorkItemDrawer({
         }
       }}
     >
-      <div className="flex h-full w-full max-w-2xl flex-col border-l border-slate-200 bg-white shadow-2xl">
+      <div className="flex h-full w-full max-w-2xl flex-col border-l border-sand-300 bg-white shadow-2xl">
         {/* Drawer Header */}
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-sand-300/80 bg-sand-150/70 px-5 py-3.5 backdrop-blur-xs">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             {mode.kind === 'create' ? (
               <>
-                <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200">
+                <span className="rounded-md bg-sage-50 px-2 py-0.5 text-xs font-semibold text-sage-700 ring-1 ring-inset ring-sage-600/20">
                   New Work Item
                 </span>
                 {createParentSummary && (
-                  <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] font-medium text-slate-600">
+                  <span className="rounded-md bg-sand-200 px-2 py-0.5 font-mono text-[11px] font-medium text-sand-700 ring-1 ring-inset ring-sand-300">
                     Child of {createParentSummary.workItemKey}
                   </span>
                 )}
@@ -458,14 +458,14 @@ export function WorkItemDrawer({
                   <TypeIcon className={`h-3 w-3 ${typeMeta.iconClass}`} />
                   <span>{typeMeta.label}</span>
                 </span>
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-800">
+                <span className="rounded-md bg-sand-200 px-2 py-0.5 font-mono text-xs font-semibold text-sand-900 ring-1 ring-inset ring-sand-300">
                   {detail?.workItemKey ?? `#${mode.workItemId}`}
                 </span>
               </>
             )}
 
             {!canEditWorkItems && (
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500">
+              <span className="rounded-full bg-sand-200 px-2 py-0.5 text-[11px] font-medium text-sand-700">
                 Read-only
               </span>
             )}
@@ -476,7 +476,7 @@ export function WorkItemDrawer({
               <button
                 type="button"
                 onClick={() => void handleCopyLink()}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-1 rounded-md border border-sand-300 bg-white px-2.5 py-1 text-xs font-medium text-sand-800 hover:bg-sand-150"
                 title="Copy permalink to work item"
               >
                 {copiedLink ? (
@@ -486,7 +486,7 @@ export function WorkItemDrawer({
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5 text-slate-500" />
+                    <Copy className="h-3.5 w-3.5 text-sand-700" />
                     <span>Copy link</span>
                   </>
                 )}
@@ -514,7 +514,7 @@ export function WorkItemDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="rounded-md p-1.5 text-sand-600 hover:bg-sand-200 hover:text-sand-800"
               aria-label="Close drawer"
             >
               <X className="h-4 w-4" />
@@ -524,14 +524,14 @@ export function WorkItemDrawer({
 
         {/* Drawer Tabs (Edit Mode) */}
         {mode.kind === 'edit' && !isLoading && !loadError && (
-          <div className="flex items-center gap-1 border-b border-slate-200 bg-slate-50/70 px-5">
+          <div className="flex items-center gap-1 border-b border-sand-300 bg-sand-150/70 px-5">
             <button
               type="button"
               onClick={() => setActiveTab('details')}
               className={`border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
                 activeTab === 'details'
-                  ? 'border-indigo-600 text-indigo-700'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-sage-600 text-sage-700'
+                  : 'border-transparent text-sand-700 hover:text-sand-900'
               }`}
             >
               Details
@@ -543,8 +543,8 @@ export function WorkItemDrawer({
                 onClick={() => setActiveTab('failures')}
                 className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
                   activeTab === 'failures'
-                    ? 'border-indigo-600 text-indigo-700'
-                    : 'border-transparent text-slate-500 hover:text-slate-800'
+                    ? 'border-sage-600 text-sage-700'
+                    : 'border-transparent text-sand-700 hover:text-sand-900'
                 }`}
               >
                 <Bug className="h-3.5 w-3.5 text-rose-500" />
@@ -560,13 +560,13 @@ export function WorkItemDrawer({
               onClick={() => setActiveTab('tests')}
               className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
                 activeTab === 'tests'
-                  ? 'border-indigo-600 text-indigo-700'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-sage-600 text-sage-700'
+                  : 'border-transparent text-sand-700 hover:text-sand-900'
               }`}
             >
               <Link2 className="h-3.5 w-3.5" />
               <span>Linked Tests</span>
-              <span className="rounded-full bg-slate-200/80 px-1.5 py-0.2 text-[10px] font-semibold text-slate-600">
+              <span className="rounded-full bg-sand-300/80 px-1.5 py-0.2 text-[10px] font-semibold text-sand-700">
                 {linkedTestCount}
               </span>
             </button>
@@ -576,13 +576,13 @@ export function WorkItemDrawer({
               onClick={() => setActiveTab('comments')}
               className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
                 activeTab === 'comments'
-                  ? 'border-indigo-600 text-indigo-700'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-sage-600 text-sage-700'
+                  : 'border-transparent text-sand-700 hover:text-sand-900'
               }`}
             >
               <MessageSquare className="h-3.5 w-3.5" />
               <span>Comments</span>
-              <span className="rounded-full bg-slate-200/80 px-1.5 py-0.2 text-[10px] font-semibold text-slate-600">
+              <span className="rounded-full bg-sand-300/80 px-1.5 py-0.2 text-[10px] font-semibold text-sand-700">
                 {commentCount}
               </span>
             </button>
@@ -592,8 +592,8 @@ export function WorkItemDrawer({
               onClick={() => setActiveTab('history')}
               className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
                 activeTab === 'history'
-                  ? 'border-indigo-600 text-indigo-700'
-                  : 'border-transparent text-slate-500 hover:text-slate-800'
+                  ? 'border-sage-600 text-sage-700'
+                  : 'border-transparent text-sand-700 hover:text-sand-900'
               }`}
             >
               <History className="h-3.5 w-3.5" />
@@ -604,8 +604,8 @@ export function WorkItemDrawer({
 
         {/* Drawer Body */}
         {isLoading ? (
-          <div className="flex flex-1 items-center justify-center text-xs text-slate-500">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+          <div className="flex flex-1 items-center justify-center text-xs text-sand-700">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
             <span>Loading work item...</span>
           </div>
         ) : loadError ? (
@@ -698,7 +698,7 @@ export function WorkItemDrawer({
               <div>
                 <label
                   htmlFor="wi-title"
-                  className="mb-1 block text-xs font-medium text-slate-700"
+                  className="mb-1 block text-xs font-medium text-sand-800"
                 >
                   Title <span className="text-red-500">*</span>
                 </label>
@@ -711,7 +711,7 @@ export function WorkItemDrawer({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Enter a concise summary of the work item"
-                  className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                  className="w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                 />
               </div>
 
@@ -720,7 +720,7 @@ export function WorkItemDrawer({
                 <div>
                   <label
                     htmlFor="wi-type"
-                    className="mb-1 block text-xs font-medium text-slate-700"
+                    className="mb-1 block text-xs font-medium text-sand-800"
                   >
                     Type
                   </label>
@@ -729,7 +729,7 @@ export function WorkItemDrawer({
                     disabled={!canEditWorkItems}
                     value={type}
                     onChange={(e) => setType(e.target.value as WorkItemType)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                    className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                   >
                     {WORK_ITEM_TYPE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -742,7 +742,7 @@ export function WorkItemDrawer({
                 <div>
                   <label
                     htmlFor="wi-status"
-                    className="mb-1 block text-xs font-medium text-slate-700"
+                    className="mb-1 block text-xs font-medium text-sand-800"
                   >
                     Status
                   </label>
@@ -751,7 +751,7 @@ export function WorkItemDrawer({
                     disabled={!canEditWorkItems}
                     value={status}
                     onChange={(e) => setStatus(e.target.value as WorkItemStatus)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                    className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                   >
                     {WORK_ITEM_STATUS_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -764,7 +764,7 @@ export function WorkItemDrawer({
                 <div>
                   <label
                     htmlFor="wi-priority"
-                    className="mb-1 block text-xs font-medium text-slate-700"
+                    className="mb-1 block text-xs font-medium text-sand-800"
                   >
                     Priority
                   </label>
@@ -773,7 +773,7 @@ export function WorkItemDrawer({
                     disabled={!canEditWorkItems}
                     value={priority}
                     onChange={(e) => setPriority(e.target.value as WorkItemPriority)}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                    className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                   >
                     {WORK_ITEM_PRIORITY_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -786,7 +786,7 @@ export function WorkItemDrawer({
                 <div>
                   <label
                     htmlFor="wi-assignee"
-                    className="mb-1 block text-xs font-medium text-slate-700"
+                    className="mb-1 block text-xs font-medium text-sand-800"
                   >
                     Assignee
                   </label>
@@ -797,7 +797,7 @@ export function WorkItemDrawer({
                     onChange={(e) =>
                       setAssigneeUserId(e.target.value ? Number(e.target.value) : null)
                     }
-                    className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                    className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                   >
                     <option value="">Unassigned</option>
                     {assigneeOptions.map((opt) => (
@@ -813,7 +813,7 @@ export function WorkItemDrawer({
               <div>
                 <label
                   htmlFor="wi-parent"
-                  className="mb-1 block text-xs font-medium text-slate-700"
+                  className="mb-1 block text-xs font-medium text-sand-800"
                 >
                   Parent Work Item
                 </label>
@@ -822,12 +822,12 @@ export function WorkItemDrawer({
                   disabled={!canEditWorkItems}
                   value={parentId === null ? '' : String(parentId)}
                   onChange={(e) => setParentId(e.target.value ? Number(e.target.value) : null)}
-                  className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                  className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                 >
                   <option value="">No Parent (Top-Level)</option>
                   {parentOptions.map((opt) => (
                     <option key={opt.id} value={opt.id}>
-                      {`${opt.workItemKey} — ${opt.title} (${opt.type})`}
+                      {`${opt.workItemKey} â€” ${opt.title} (${opt.type})`}
                     </option>
                   ))}
                 </select>
@@ -837,7 +837,7 @@ export function WorkItemDrawer({
               <div>
                 <label
                   htmlFor="wi-description"
-                  className="mb-1 block text-xs font-medium text-slate-700"
+                  className="mb-1 block text-xs font-medium text-sand-800"
                 >
                   Description
                 </label>
@@ -849,7 +849,7 @@ export function WorkItemDrawer({
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Context, reproduction steps, or implementation notes..."
-                  className="w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs leading-relaxed text-slate-900 placeholder:text-slate-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                  className="w-full resize-y rounded-lg border border-sand-300 bg-white px-3 py-2 text-xs leading-relaxed text-sand-900 placeholder:text-sand-600 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                 />
               </div>
 
@@ -857,22 +857,22 @@ export function WorkItemDrawer({
               <div
                 className={`rounded-xl border p-3.5 transition-colors ${
                   isSpecType
-                    ? 'border-indigo-200 bg-indigo-50/35'
-                    : 'border-slate-200 bg-slate-50/50'
+                    ? 'border-sage-200 bg-sage-50/35'
+                    : 'border-sand-300 bg-sand-150/50'
                 }`}
               >
                 <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                   <label
                     htmlFor="wi-acceptance-criteria"
                     className={`flex items-center gap-1.5 text-xs font-semibold ${
-                      isSpecType ? 'text-indigo-900' : 'text-slate-700'
+                      isSpecType ? 'text-sage-900' : 'text-sand-800'
                     }`}
                   >
-                    {isSpecType && <Sparkles className="h-3.5 w-3.5 text-indigo-600" />}
+                    {isSpecType && <Sparkles className="h-3.5 w-3.5 text-sage-600" />}
                     <span>Acceptance Criteria</span>
                   </label>
                   {isSpecType && (
-                    <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+                    <span className="rounded-full bg-sage-100 px-2 py-0.5 text-[10px] font-semibold text-sage-700">
                       Key {type} Specification
                     </span>
                   )}
@@ -889,28 +889,28 @@ export function WorkItemDrawer({
                       ? `Define clear, testable acceptance conditions for this ${type.toLowerCase()}...`
                       : 'Optional acceptance criteria or definition of done...'
                   }
-                  className="w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs leading-relaxed text-slate-900 placeholder:text-slate-400 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600"
+                  className="w-full resize-y rounded-lg border border-sand-300 bg-white px-3 py-2 text-xs leading-relaxed text-sand-900 placeholder:text-sand-600 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700"
                 />
               </div>
 
               {/* Hierarchy Navigation (Parent Link + Child Items) */}
               {mode.kind === 'edit' && detail && (
-                <div className="space-y-3 border-t border-slate-200 pt-4">
+                <div className="space-y-3 border-t border-sand-300 pt-4">
                   {detail.parent && (
                     <div>
-                      <div className="mb-1.5 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+                      <div className="mb-1.5 text-[11px] font-semibold tracking-wide text-sand-700 uppercase">
                         Parent Work Item
                       </div>
                       <button
                         type="button"
                         onClick={() => onOpenWorkItem(detail.parent!.id)}
-                        className="group flex w-full items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-xs transition-colors hover:border-indigo-300 hover:bg-indigo-50/40"
+                        className="group flex w-full items-center justify-between gap-2 rounded-lg border border-sand-300 bg-white px-3 py-2 text-left text-xs transition-colors hover:border-sage-300 hover:bg-sage-50/40"
                       >
                         <div className="flex min-w-0 items-center gap-2">
-                          <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                          <span className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800">
                             {detail.parent.workItemKey}
                           </span>
-                          <span className="truncate font-medium text-slate-800 group-hover:text-indigo-700">
+                          <span className="truncate font-medium text-sand-900 group-hover:text-sage-700">
                             {detail.parent.title}
                           </span>
                         </div>
@@ -922,7 +922,7 @@ export function WorkItemDrawer({
                           >
                             {WORK_ITEM_STATUS_META[detail.parent.status].label}
                           </span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-indigo-600" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-sand-600 group-hover:text-sage-600" />
                         </div>
                       </button>
                     </div>
@@ -930,8 +930,8 @@ export function WorkItemDrawer({
 
                   <div>
                     <div className="mb-1.5 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
-                        <GitBranch className="h-3.5 w-3.5 text-slate-400" />
+                      <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-sand-700 uppercase">
+                        <GitBranch className="h-3.5 w-3.5 text-sand-600" />
                         <span>Child Items ({detail.children.length})</span>
                       </div>
 
@@ -939,7 +939,7 @@ export function WorkItemDrawer({
                         <button
                           type="button"
                           onClick={() => onCreateChild(detail.id)}
-                          className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-medium text-indigo-700 hover:bg-indigo-100"
+                          className="inline-flex items-center gap-1 rounded-md border border-sage-200 bg-sage-50 px-2.5 py-1 text-[11px] font-medium text-sage-700 hover:bg-sage-100"
                         >
                           <Plus className="h-3 w-3" />
                           <span>Add Child</span>
@@ -948,11 +948,11 @@ export function WorkItemDrawer({
                     </div>
 
                     {detail.children.length === 0 ? (
-                      <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50/70 px-3 py-3 text-center text-[11px] text-slate-500">
+                      <div className="rounded-lg border border-dashed border-sand-300 bg-sand-150/70 px-3 py-3 text-center text-[11px] text-sand-700">
                         No child work items linked to {detail.workItemKey}.
                       </div>
                     ) : (
-                      <div className="divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200 bg-white">
+                      <div className="divide-y divide-sand-200 overflow-hidden rounded-lg border border-sand-300 bg-white">
                         {detail.children.map((child) => {
                           const childTypeMeta = WORK_ITEM_TYPE_META[child.type];
                           const ChildTypeIcon = childTypeMeta.icon;
@@ -963,16 +963,16 @@ export function WorkItemDrawer({
                               key={child.id}
                               type="button"
                               onClick={() => onOpenWorkItem(child.id)}
-                              className="group flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors hover:bg-slate-50"
+                              className="group flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition-colors hover:bg-sand-150"
                             >
                               <div className="flex min-w-0 items-center gap-2">
                                 <ChildTypeIcon
                                   className={`h-3.5 w-3.5 shrink-0 ${childTypeMeta.iconClass}`}
                                 />
-                                <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                                <span className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800">
                                   {child.workItemKey}
                                 </span>
-                                <span className="truncate font-medium text-slate-800 group-hover:text-indigo-700">
+                                <span className="truncate font-medium text-sand-900 group-hover:text-sage-700">
                                   {child.title}
                                 </span>
                               </div>
@@ -982,7 +982,7 @@ export function WorkItemDrawer({
                                 >
                                   {childStatusMeta.label}
                                 </span>
-                                <ChevronRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-indigo-600" />
+                                <ChevronRight className="h-3.5 w-3.5 text-sand-600 group-hover:text-sage-600" />
                               </div>
                             </button>
                           );
@@ -992,14 +992,14 @@ export function WorkItemDrawer({
                   </div>
 
                   {/* Audit Metadata */}
-                  <div className="rounded-lg bg-slate-50 px-3 py-2 text-[11px] text-slate-500">
+                  <div className="rounded-lg bg-sand-150 px-3 py-2 text-[11px] text-sand-700">
                     <div>
-                      Created by <strong className="text-slate-700">{detail.createdByName}</strong>{' '}
+                      Created by <strong className="text-sand-800">{detail.createdByName}</strong>{' '}
                       on {formatWorkItemDateTime(detail.createdAt)}
                     </div>
                     <div className="mt-0.5">
                       Last updated by{' '}
-                      <strong className="text-slate-700">{detail.updatedByName}</strong> on{' '}
+                      <strong className="text-sand-800">{detail.updatedByName}</strong> on{' '}
                       {formatWorkItemDateTime(detail.updatedAt)}
                     </div>
                   </div>
@@ -1008,11 +1008,11 @@ export function WorkItemDrawer({
             </div>
 
             {/* Footer Actions */}
-            <div className="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50/70 px-5 py-3">
+            <div className="flex items-center justify-end gap-2 border-t border-sand-300 bg-sand-150/70 px-5 py-3">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
               >
                 {canEditWorkItems ? 'Cancel' : 'Close'}
               </button>
@@ -1020,7 +1020,7 @@ export function WorkItemDrawer({
                 <button
                   type="submit"
                   disabled={isSaving || !title.trim()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-sage-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isSaving ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />

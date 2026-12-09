@@ -55,23 +55,23 @@ export function BulkMoveTestCasesModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-olive-950/50 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="bulk-move-title"
     >
-      <div className="w-full max-w-lg rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+      <div className="w-full max-w-lg rounded-xl border border-sand-300 bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-sand-300 px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <ArrowRightLeft className="h-4 w-4 text-indigo-600" />
-            <h2 id="bulk-move-title" className="text-sm font-semibold text-slate-900">
+            <ArrowRightLeft className="h-4 w-4 text-sage-600" />
+            <h2 id="bulk-move-title" className="text-sm font-semibold text-sand-900">
               Move {testCaseIds.length} Test {testCaseIds.length === 1 ? 'Case' : 'Cases'}
             </h2>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-md p-1 text-sand-600 hover:bg-sand-200 hover:text-sand-700"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -90,16 +90,16 @@ export function BulkMoveTestCasesModal({
           )}
 
           <div>
-            <div className="mb-1.5 text-xs font-medium text-slate-700">
+            <div className="mb-1.5 text-xs font-medium text-sand-800">
               Select Destination Module
             </div>
 
             {flatNodes.length === 0 ? (
-              <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-4 text-center text-xs text-slate-500">
+              <div className="rounded-lg border border-sand-300 bg-sand-150 px-3 py-4 text-center text-xs text-sand-700">
                 No modules exist in this project.
               </div>
             ) : (
-              <div className="tcm-scroll max-h-64 overflow-y-auto rounded-lg border border-slate-200 bg-white p-1.5">
+              <div className="tcm-scroll max-h-64 overflow-y-auto rounded-lg border border-sand-300 bg-white p-1.5">
                 {flatNodes.map(({ node, depth }) => {
                   const isSelected = selectedTargetId === node.id;
                   const isCurrent = currentModuleId === node.id;
@@ -115,21 +115,21 @@ export function BulkMoveTestCasesModal({
                       style={{ paddingLeft: `${depth * 16 + 10}px` }}
                       className={`mt-0.5 flex w-full items-center justify-between rounded-md py-1.5 pr-2.5 text-left text-xs transition-colors first:mt-0 ${
                         isSelected
-                          ? 'bg-indigo-50 font-semibold text-indigo-800 ring-1 ring-indigo-200'
-                          : 'text-slate-700 hover:bg-slate-50'
+                          ? 'bg-sage-50 font-semibold text-sage-800 ring-1 ring-sage-200'
+                          : 'text-sand-800 hover:bg-sand-150'
                       }`}
                     >
                       <span className="flex min-w-0 items-center gap-1.5">
-                        <Folder className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                        <Folder className="h-3.5 w-3.5 shrink-0 text-sand-600" />
                         <span className="truncate">{node.name}</span>
                       </span>
                       <span className="ml-2 flex shrink-0 items-center gap-1.5">
                         {isCurrent && (
-                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
+                          <span className="rounded bg-sand-200 px-1.5 py-0.5 text-[10px] font-medium text-sand-700">
                             Current
                           </span>
                         )}
-                        <span className="rounded-full bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-500">
+                        <span className="rounded-full bg-sand-200 px-1.5 py-0.5 text-[10px] font-medium text-sand-700">
                           {node.caseCount}
                         </span>
                       </span>
@@ -140,18 +140,18 @@ export function BulkMoveTestCasesModal({
             )}
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex items-center justify-end gap-2 border-t border-sand-200 pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting || selectedTargetId === null}
-              className="rounded-lg bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-lg bg-sage-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? 'Moving...' : 'Move Cases'}
             </button>

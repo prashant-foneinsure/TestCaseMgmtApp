@@ -142,15 +142,15 @@ export function WorkspaceRail({
         onBlur={() => setTooltip(null)}
         aria-label={item.label}
         aria-current={isActive ? 'page' : undefined}
-        className={`flex h-9 w-full items-center rounded-md text-xs font-medium transition-colors ${
+        className={`flex h-9 w-full items-center rounded-lg text-xs transition-all ${
           isExpanded ? 'gap-2.5 px-2.5 justify-start' : 'justify-center px-0'
         } ${
           isActive
-            ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80'
-            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            ? 'bg-sage-100 font-semibold text-sage-700 ring-1 ring-inset ring-sage-200 shadow-2xs'
+            : 'font-medium text-sand-700 hover:bg-sand-300/60 hover:text-sand-900'
         }`}
       >
-        <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-indigo-600' : 'text-slate-500'}`} />
+        <Icon className={`h-4 w-4 shrink-0 ${isActive ? 'text-sage-700' : 'text-sand-700'}`} />
         {isExpanded && <span className="truncate">{item.label}</span>}
       </button>
     );
@@ -159,13 +159,13 @@ export function WorkspaceRail({
   return (
     <aside
       aria-label={`${PILLAR_TITLES[routeState.pillar]} navigation`}
-      className={`flex shrink-0 flex-col justify-between border-r border-slate-200 bg-slate-50/70 transition-[width] duration-150 ease-out select-none ${
-        isExpanded ? 'w-[190px]' : 'w-14'
+      className={`flex shrink-0 flex-col justify-between border-r border-sand-300 bg-sand-200 transition-[width] duration-150 ease-out select-none ${
+        isExpanded ? 'w-[192px]' : 'w-14'
       }`}
     >
       <div className="tcm-scroll flex-1 overflow-y-auto px-2 py-2.5">
         {isExpanded && (
-          <div className="mb-1.5 px-2.5 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+          <div className="mb-1.5 px-2.5 text-[10px] font-semibold tracking-wider text-sand-600 uppercase">
             {PILLAR_TITLES[routeState.pillar]}
           </div>
         )}
@@ -173,9 +173,9 @@ export function WorkspaceRail({
         <nav className="space-y-1">{primaryItems.map((item) => renderNavButton(item))}</nav>
 
         {quickFilterItems.length > 0 && (
-          <div className="mt-3 border-t border-slate-200/80 pt-3">
+          <div className="mt-3 border-t border-sand-300 pt-3">
             {isExpanded && (
-              <div className="mb-1.5 px-2.5 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+              <div className="mb-1.5 px-2.5 text-[10px] font-semibold tracking-wider text-sand-600 uppercase">
                 Quick Filters
               </div>
             )}
@@ -186,7 +186,7 @@ export function WorkspaceRail({
         )}
       </div>
 
-      <div className="border-t border-slate-200/80 p-2">
+      <div className="border-t border-sand-300 p-2">
         <button
           type="button"
           onClick={() => {
@@ -209,7 +209,7 @@ export function WorkspaceRail({
           onBlur={() => setTooltip(null)}
           aria-expanded={isExpanded}
           aria-label={isExpanded ? 'Collapse left navigation rail' : 'Expand left navigation rail'}
-          className={`flex h-8 w-full items-center rounded-md text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 ${
+          className={`flex h-8 w-full items-center rounded-md text-xs font-medium text-sand-700 transition-colors hover:bg-sand-300/60 hover:text-sand-900 ${
             isExpanded ? 'gap-2 px-2.5 justify-start' : 'justify-center px-0'
           }`}
         >
@@ -228,7 +228,7 @@ export function WorkspaceRail({
         <div
           role="tooltip"
           style={{ top: tooltip.top }}
-          className="pointer-events-none fixed left-[62px] z-50 -translate-y-1/2 rounded-md bg-slate-900 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-white shadow-md"
+          className="pointer-events-none fixed left-[62px] z-50 -translate-y-1/2 rounded-md bg-olive-950 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap text-sand-50 shadow-md"
         >
           {tooltip.label}
         </div>

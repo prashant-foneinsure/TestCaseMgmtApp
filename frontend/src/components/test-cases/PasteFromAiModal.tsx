@@ -133,7 +133,7 @@ export function PasteFromAiModal({
     const existingPaths =
       modulePathOptions.length > 0
         ? modulePathOptions.map((m) => `- ${m.path}`).join('\n')
-        : '- (No modules yet — propose logical paths like "Feature / Sub-feature")';
+        : '- (No modules yet â€” propose logical paths like "Feature / Sub-feature")';
 
     return [
       `Generate comprehensive QA test cases for project "${project.name}" (${project.code}) as a valid JSON array ONLY (no markdown prose outside JSON).`,
@@ -295,23 +295,23 @@ export function PasteFromAiModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-olive-950/45 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="paste-ai-modal-title"
     >
-      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+      <div className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-sand-300 bg-white shadow-xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+        <div className="flex items-center justify-between border-b border-sand-200 px-5 py-3.5">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 ring-1 ring-indigo-200/70">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sage-50 text-sage-600 ring-1 ring-sage-200/70">
               <Sparkles className="h-4 w-4" />
             </div>
             <div>
-              <h2 id="paste-ai-modal-title" className="text-sm font-semibold text-slate-900">
-                Paste from AI — Bulk Test Case Generator
+              <h2 id="paste-ai-modal-title" className="text-sm font-semibold text-sand-900">
+                Paste from AI â€” Bulk Test Case Generator
               </h2>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-sand-700">
                 Copy the schema prompt, generate cases with any AI assistant, review, and save
                 transactionally.
               </p>
@@ -320,7 +320,7 @@ export function PasteFromAiModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded p-1 text-sand-600 hover:bg-sand-200 hover:text-sand-700"
           >
             <X className="h-4 w-4" />
           </button>
@@ -329,10 +329,10 @@ export function PasteFromAiModal({
         {/* Scrollable Content */}
         <div className="tcm-scroll flex-1 space-y-4 overflow-y-auto p-5 text-xs">
           {/* Prompt Helper Bar */}
-          <div className="flex flex-col gap-2 rounded-xl border border-indigo-200/80 bg-indigo-50/50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 rounded-xl border border-sage-200/80 bg-sage-50/50 p-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-semibold text-indigo-950">1. Copy JSON Prompt for AI</p>
-              <p className="mt-0.5 text-[11px] text-indigo-800/80">
+              <p className="font-semibold text-sage-900">1. Copy JSON Prompt for AI</p>
+              <p className="mt-0.5 text-[11px] text-sage-800/80">
                 Includes your project&apos;s module paths, enum values, and exact step schema.
               </p>
             </div>
@@ -340,7 +340,7 @@ export function PasteFromAiModal({
               <button
                 type="button"
                 onClick={() => handleParseJson(SAMPLE_AI_JSON)}
-                className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-indigo-700 hover:bg-indigo-50"
+                className="inline-flex items-center gap-1 rounded-md border border-sage-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-sage-700 hover:bg-sage-50"
               >
                 <Wand2 className="h-3 w-3" />
                 <span>Load Sample</span>
@@ -348,7 +348,7 @@ export function PasteFromAiModal({
               <button
                 type="button"
                 onClick={() => void handleCopyPrompt()}
-                className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-[11px] font-medium text-white shadow-xs hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-md bg-sage-600 px-3 py-1.5 text-[11px] font-medium text-white shadow-xs hover:bg-sage-700"
               >
                 {copiedPrompt ? (
                   <>
@@ -368,14 +368,14 @@ export function PasteFromAiModal({
           {/* Paste Box */}
           <div>
             <div className="mb-1 flex items-center justify-between">
-              <label htmlFor="ai-json-paste" className="font-semibold text-slate-800">
+              <label htmlFor="ai-json-paste" className="font-semibold text-sand-900">
                 2. Paste AI JSON Output
               </label>
               {rawInput && (
                 <button
                   type="button"
                   onClick={() => handleParseJson('')}
-                  className="text-[11px] font-medium text-slate-500 hover:text-slate-800"
+                  className="text-[11px] font-medium text-sand-700 hover:text-sand-900"
                 >
                   Clear
                 </button>
@@ -387,7 +387,7 @@ export function PasteFromAiModal({
               value={rawInput}
               onChange={(e) => handleParseJson(e.target.value)}
               placeholder='Paste JSON array [...] or { "items": [...] } here (markdown ```json fences are handled automatically)...'
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3 font-mono text-[11px] text-slate-900 outline-none focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-xl border border-sand-300 bg-sand-150/50 p-3 font-mono text-[11px] text-sand-900 outline-none focus:border-sage-500 focus:bg-white focus:ring-2 focus:ring-sage-100"
             />
             {parseError && (
               <div
@@ -403,12 +403,12 @@ export function PasteFromAiModal({
           {/* Interactive Preview Checklist */}
           {drafts.length > 0 && (
             <div className="space-y-3">
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex flex-col gap-3 rounded-xl border border-sand-300 bg-sand-150/80 p-3.5 sm:flex-row sm:items-end sm:justify-between">
                 <div className="grid flex-1 gap-3 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="ai-default-module"
-                      className="mb-1 block text-[11px] font-medium text-slate-700"
+                      className="mb-1 block text-[11px] font-medium text-sand-800"
                     >
                       Fallback Module (when item Module Path is blank)
                     </label>
@@ -419,12 +419,12 @@ export function PasteFromAiModal({
                         setDefaultModuleId(e.target.value ? Number(e.target.value) : '');
                         setDryRunResult(null);
                       }}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-800 outline-none focus:border-indigo-500"
+                      className="w-full rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs text-sand-900 outline-none focus:border-sage-500"
                     >
                       <option value="">None (require Module Path)</option>
                       {flatModules.map(({ node, depth }) => (
                         <option key={node.id} value={node.id}>
-                          {'— '.repeat(depth)}
+                          {'â€” '.repeat(depth)}
                           {node.name}
                         </option>
                       ))}
@@ -432,10 +432,10 @@ export function PasteFromAiModal({
                   </div>
 
                   <label
-                    className={`flex items-start gap-2 rounded-lg border border-slate-200 bg-white p-2 ${
+                    className={`flex items-start gap-2 rounded-lg border border-sand-300 bg-white p-2 ${
                       canManageModules
-                        ? 'cursor-pointer text-slate-700'
-                        : 'cursor-not-allowed bg-slate-50 text-slate-400'
+                        ? 'cursor-pointer text-sand-800'
+                        : 'cursor-not-allowed bg-sand-150 text-sand-600'
                     }`}
                   >
                     <input
@@ -446,13 +446,13 @@ export function PasteFromAiModal({
                         setCreateMissingModules(e.target.checked);
                         setDryRunResult(null);
                       }}
-                      className="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-indigo-600"
+                      className="mt-0.5 h-3.5 w-3.5 rounded border-sand-350 text-sage-600"
                     />
                     <span className="text-[11px] leading-tight">
-                      <strong className="font-medium text-slate-800">
+                      <strong className="font-medium text-sand-900">
                         Create missing modules
                       </strong>
-                      <span className="block text-slate-500">
+                      <span className="block text-sand-700">
                         {canManageModules
                           ? 'Auto-create folders from Module Path'
                           : 'Admin / QA Lead only'}
@@ -464,12 +464,12 @@ export function PasteFromAiModal({
 
               {/* Checklist Header */}
               <div className="flex items-center justify-between px-1">
-                <label className="inline-flex cursor-pointer items-center gap-2 font-semibold text-slate-800">
+                <label className="inline-flex cursor-pointer items-center gap-2 font-semibold text-sand-900">
                   <input
                     type="checkbox"
                     checked={allSelected}
                     onChange={(e) => toggleAll(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                    className="h-3.5 w-3.5 rounded border-sand-350 text-sage-600 focus:ring-sage-500"
                   />
                   <span>
                     3. Review Parsed Cases ({selectedDrafts.length} of {drafts.length} selected)
@@ -495,8 +495,8 @@ export function PasteFromAiModal({
                       key={item.uid}
                       className={`overflow-hidden rounded-xl border transition-colors ${
                         item.selected
-                          ? 'border-slate-200 bg-white'
-                          : 'border-slate-200/70 bg-slate-50/70 opacity-65'
+                          ? 'border-sand-300 bg-white'
+                          : 'border-sand-300/70 bg-sand-150/70 opacity-65'
                       }`}
                     >
                       <div className="flex flex-col gap-2.5 p-3 sm:flex-row sm:items-start sm:justify-between">
@@ -506,14 +506,14 @@ export function PasteFromAiModal({
                             checked={item.selected}
                             onChange={() => toggleOne(item.uid)}
                             aria-label={`Select case ${idx + 1}: ${item.title}`}
-                            className="mt-1 h-3.5 w-3.5 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                            className="mt-1 h-3.5 w-3.5 shrink-0 rounded border-sand-350 text-sage-600 focus:ring-sage-500"
                           />
                           <div className="min-w-0 flex-1 space-y-1.5">
                             <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-mono text-[10px] font-semibold text-slate-400">
+                              <span className="font-mono text-[10px] font-semibold text-sand-600">
                                 #{idx + 1}
                               </span>
-                              <span className="font-semibold text-slate-900">
+                              <span className="font-semibold text-sand-900">
                                 {item.title || '(Untitled)'}
                               </span>
                               <span
@@ -521,7 +521,7 @@ export function PasteFromAiModal({
                               >
                                 {prioMeta.label}
                               </span>
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600">
+                              <span className="rounded bg-sand-200 px-1.5 py-0.5 text-[10px] text-sand-700">
                                 {item.type}
                               </span>
                               <span
@@ -532,7 +532,7 @@ export function PasteFromAiModal({
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
-                              <label className="inline-flex items-center gap-1.5 text-[11px] text-slate-500">
+                              <label className="inline-flex items-center gap-1.5 text-[11px] text-sand-700">
                                 <span>Module Path:</span>
                                 <input
                                   type="text"
@@ -544,14 +544,14 @@ export function PasteFromAiModal({
                                       ? '(Use fallback module)'
                                       : 'e.g. Auth / Login'
                                   }
-                                  className="w-56 rounded border border-slate-200 bg-white px-2 py-0.5 text-[11px] text-slate-800 outline-none focus:border-indigo-500"
+                                  className="w-56 rounded border border-sand-300 bg-white px-2 py-0.5 text-[11px] text-sand-900 outline-none focus:border-sage-500"
                                 />
                               </label>
 
                               {item.tags.map((tag) => (
                                 <span
                                   key={tag}
-                                  className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600"
+                                  className="rounded bg-sand-200 px-1.5 py-0.5 text-[10px] text-sand-700"
                                 >
                                   #{tag}
                                 </span>
@@ -569,7 +569,7 @@ export function PasteFromAiModal({
                         <button
                           type="button"
                           onClick={() => toggleExpand(item.uid)}
-                          className="inline-flex shrink-0 items-center gap-1 self-start rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-100"
+                          className="inline-flex shrink-0 items-center gap-1 self-start rounded-md border border-sand-300 bg-sand-150 px-2 py-1 text-[11px] font-medium text-sand-700 hover:bg-sand-200"
                         >
                           {isExpanded ? (
                             <ChevronDown className="h-3 w-3" />
@@ -583,39 +583,39 @@ export function PasteFromAiModal({
                       </div>
 
                       {isExpanded && (
-                        <div className="border-t border-slate-100 bg-slate-50/50 px-4 py-3 text-[11px]">
+                        <div className="border-t border-sand-200 bg-sand-150/50 px-4 py-3 text-[11px]">
                           {item.preconditions && (
-                            <p className="mb-2 text-slate-600">
-                              <strong className="font-semibold text-slate-700">
+                            <p className="mb-2 text-sand-700">
+                              <strong className="font-semibold text-sand-800">
                                 Preconditions:
                               </strong>{' '}
                               {item.preconditions}
                             </p>
                           )}
                           {item.steps.length === 0 ? (
-                            <p className="text-slate-400">No steps provided.</p>
+                            <p className="text-sand-600">No steps provided.</p>
                           ) : (
                             <table className="w-full border-collapse text-left">
                               <thead>
-                                <tr className="border-b border-slate-200 text-slate-500">
+                                <tr className="border-b border-sand-300 text-sand-700">
                                   <th className="w-8 py-1 pr-2">#</th>
                                   <th className="py-1 pr-2">Action</th>
                                   <th className="py-1 pr-2">Test Data</th>
                                   <th className="py-1">Expected Result</th>
                                 </tr>
                               </thead>
-                              <tbody className="divide-y divide-slate-100">
+                              <tbody className="divide-y divide-sand-200">
                                 {item.steps.map((s, sIdx) => (
                                   <tr key={sIdx}>
-                                    <td className="py-1.5 pr-2 font-mono text-slate-400">
+                                    <td className="py-1.5 pr-2 font-mono text-sand-600">
                                       {sIdx + 1}
                                     </td>
-                                    <td className="py-1.5 pr-2 text-slate-800">{s.action}</td>
-                                    <td className="py-1.5 pr-2 font-mono text-slate-500">
-                                      {s.testData || '—'}
+                                    <td className="py-1.5 pr-2 text-sand-900">{s.action}</td>
+                                    <td className="py-1.5 pr-2 font-mono text-sand-700">
+                                      {s.testData || 'â€”'}
                                     </td>
-                                    <td className="py-1.5 text-slate-700">
-                                      {s.expectedResult || '—'}
+                                    <td className="py-1.5 text-sand-800">
+                                      {s.expectedResult || 'â€”'}
                                     </td>
                                   </tr>
                                 ))}
@@ -632,15 +632,15 @@ export function PasteFromAiModal({
           )}
 
           {dryRunResult && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+            <div className="rounded-xl border border-sand-300 bg-sand-150 p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-sand-900">
                   {dryRunResult.isValid
                     ? `Dry Run Passed: ${dryRunResult.validRows} valid cases`
                     : 'Dry Run Found Validation Errors'}
                 </span>
                 {dryRunResult.modulesToCreateCount > 0 && (
-                  <span className="inline-flex items-center gap-1 rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700">
+                  <span className="inline-flex items-center gap-1 rounded bg-sage-50 px-2 py-0.5 text-[11px] font-medium text-sage-700">
                     <FolderPlus className="h-3 w-3" />
                     {dryRunResult.modulesToCreateCount} new module(s) will be created
                   </span>
@@ -651,7 +651,7 @@ export function PasteFromAiModal({
                   {dryRunResult.modules.map((m) => (
                     <span
                       key={`${m.id}-${m.path}`}
-                      className="rounded bg-white px-2 py-0.5 font-mono text-[11px] text-indigo-700 ring-1 ring-indigo-200"
+                      className="rounded bg-white px-2 py-0.5 font-mono text-[11px] text-sage-700 ring-1 ring-sage-200"
                     >
                       + {m.path}
                     </span>
@@ -676,7 +676,7 @@ export function PasteFromAiModal({
               <div className="border-b border-red-100 bg-red-50 px-3 py-1.5 text-[11px] font-semibold text-red-800">
                 Server Validation Errors ({rowErrors.length})
               </div>
-              <ul className="max-h-36 divide-y divide-slate-100 overflow-y-auto px-3 py-1 text-[11px]">
+              <ul className="max-h-36 divide-y divide-sand-200 overflow-y-auto px-3 py-1 text-[11px]">
                 {rowErrors.map((err, i) => (
                   <li key={i} className="py-1 text-red-700">
                     <strong>Item {err.rowNumber > 0 ? `#${err.rowNumber}` : 'General'}</strong>
@@ -689,11 +689,11 @@ export function PasteFromAiModal({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/50 px-5 py-3 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-sand-200 bg-sand-150/50 px-5 py-3 text-xs">
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50"
+            className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 font-medium text-sand-800 hover:bg-sand-150"
           >
             Cancel
           </button>
@@ -703,7 +703,7 @@ export function PasteFromAiModal({
               type="button"
               disabled={selectedDrafts.length === 0 || isCheckingDryRun || isSaving}
               onClick={() => void handleDryRun()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-3.5 py-1.5 font-medium text-indigo-700 hover:bg-indigo-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-sage-200 bg-white px-3.5 py-1.5 font-medium text-sage-700 hover:bg-sage-50 disabled:opacity-50"
             >
               {isCheckingDryRun && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>Check Dry Run</span>
@@ -713,7 +713,7 @@ export function PasteFromAiModal({
               type="button"
               disabled={selectedDrafts.length === 0 || isCheckingDryRun || isSaving}
               onClick={() => void handleSaveAll()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-1.5 font-medium text-white shadow-xs hover:bg-indigo-700 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-sage-600 px-4 py-1.5 font-medium text-white shadow-xs hover:bg-sage-700 disabled:opacity-50"
             >
               {isSaving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>

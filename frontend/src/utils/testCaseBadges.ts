@@ -23,23 +23,23 @@ export const PRIORITY_META: Record<
 > = {
   Critical: {
     label: 'Critical',
-    className: 'bg-red-50 text-red-700 ring-1 ring-red-200',
-    dotClass: 'bg-red-500',
+    className: 'bg-terracotta-50 text-terracotta-700 ring-1 ring-inset ring-terracotta-600/25',
+    dotClass: 'bg-terracotta-600',
   },
   High: {
     label: 'High',
-    className: 'bg-amber-50 text-amber-800 ring-1 ring-amber-200',
+    className: 'bg-amber-50/90 text-amber-800 ring-1 ring-inset ring-amber-600/25',
     dotClass: 'bg-amber-500',
   },
   Medium: {
     label: 'Medium',
-    className: 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200',
-    dotClass: 'bg-indigo-500',
+    className: 'bg-sand-200/90 text-sand-800 ring-1 ring-inset ring-sand-500/30',
+    dotClass: 'bg-sand-600',
   },
   Low: {
     label: 'Low',
-    className: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
-    dotClass: 'bg-slate-400',
+    className: 'bg-sand-100 text-sand-700 ring-1 ring-inset ring-sand-400/50',
+    dotClass: 'bg-sand-500',
   },
 };
 
@@ -49,14 +49,14 @@ export const AUTOMATION_META: Record<
 > = {
   Automated: {
     label: 'Automated',
-    className: 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200',
+    className: 'bg-sage-100/90 text-sage-800 ring-1 ring-inset ring-sage-600/25',
   },
   ToBeAutomated: {
     label: 'To Be Automated',
-    className: 'bg-sky-50 text-sky-700 ring-1 ring-sky-200',
+    className: 'bg-amber-50/80 text-amber-800 ring-1 ring-inset ring-amber-600/20',
   },
   Manual: {
     label: 'Manual',
-    className: 'bg-slate-100 text-slate-600 ring-1 ring-slate-200',
+    className: 'bg-sand-200/80 text-sand-700 ring-1 ring-inset ring-sand-500/30',
   },
 };

@@ -238,7 +238,7 @@ export function ProjectTrashView({
     setRestoringKey(key);
     try {
       const restored = await restoreProjectApi(proj.id);
-      onShowToast(`Restored project ${restored.code} — ${restored.name}.`);
+      onShowToast(`Restored project ${restored.code} â€” ${restored.name}.`);
       onRefreshProjects();
       setRefreshNonce((n) => n + 1);
     } catch (err) {
@@ -250,16 +250,16 @@ export function ProjectTrashView({
 
   if (!canManageTrash && !isSystemAdmin) {
     return (
-      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 p-6">
-        <div className="max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-2xs">
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-sand-150 p-6">
+        <div className="max-w-md rounded-xl border border-sand-300 bg-white p-8 text-center shadow-2xs">
           <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-200">
             <ShieldAlert className="h-5 w-5" />
           </div>
-          <h2 className="text-sm font-semibold text-slate-900">Trash Access Restricted</h2>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+          <h2 className="text-sm font-semibold text-sand-900">Trash Access Restricted</h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-sand-700">
             Inspecting and restoring deleted modules, test cases, and test runs requires{' '}
-            <strong className="font-medium text-slate-700">Project Admin</strong> or{' '}
-            <strong className="font-medium text-slate-700">QA Lead</strong> permissions.
+            <strong className="font-medium text-sand-800">Project Admin</strong> or{' '}
+            <strong className="font-medium text-sand-800">QA Lead</strong> permissions.
           </p>
         </div>
       </div>
@@ -281,24 +281,24 @@ export function ProjectTrashView({
       : 0);
 
   return (
-    <div className="tcm-scroll min-w-0 flex-1 overflow-y-auto bg-slate-50">
+    <div className="tcm-scroll min-w-0 flex-1 overflow-y-auto bg-sand-150">
       <div className="mx-auto max-w-6xl space-y-5 p-5 sm:p-6">
         {/* Header */}
-        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-xl border border-sand-300 bg-white px-5 py-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Trash2 className="h-4 w-4 text-slate-500" />
-              <h1 className="text-base font-semibold text-slate-900">
-                Trash Bin — {project.name}
+              <Trash2 className="h-4 w-4 text-sand-700" />
+              <h1 className="text-base font-semibold text-sand-900">
+                Trash Bin â€” {project.name}
               </h1>
-              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+              <span className="rounded-full bg-sand-200 px-2 py-0.5 text-[11px] font-medium text-sand-700">
                 {totalCount} {totalCount === 1 ? 'item' : 'items'}
               </span>
             </div>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-sand-700">
               Restore soft-deleted modules (with their matching branch), test cases, and test runs.
               Duplicate active module names are automatically suffixed with{' '}
-              <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-[10px]">
+              <code className="rounded bg-sand-200 px-1 py-0.5 font-mono text-[10px]">
                 (Restored)
               </code>
               .
@@ -309,7 +309,7 @@ export function ProjectTrashView({
             type="button"
             onClick={() => setRefreshNonce((n) => n + 1)}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 self-start rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 self-start rounded-md border border-sand-300 bg-white px-3 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:opacity-50"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -319,20 +319,20 @@ export function ProjectTrashView({
         {/* Search & Type Filters */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative max-w-sm flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-sand-600" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search deleted items..."
-              className="w-full rounded-lg border border-slate-200 bg-white py-1.5 pr-8 pl-8 text-xs text-slate-900 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-lg border border-sand-300 bg-white py-1.5 pr-8 pl-8 text-xs text-sand-900 outline-none placeholder:text-sand-600 focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
                 aria-label="Clear trash search"
-                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 text-sand-600 hover:text-sand-700"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -365,14 +365,14 @@ export function ProjectTrashView({
                   onClick={() => setFilterType(pill.id)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                     active
-                      ? 'bg-indigo-600 text-white shadow-xs'
-                      : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                      ? 'bg-sage-600 text-white shadow-xs'
+                      : 'border border-sand-300 bg-white text-sand-700 hover:bg-sand-150'
                   }`}
                 >
                   <span>{pill.label}</span>
                   <span
                     className={`rounded-full px-1.5 py-0.2 text-[10px] ${
-                      active ? 'bg-indigo-500 text-white' : 'bg-slate-100 text-slate-600'
+                      active ? 'bg-sage-500 text-white' : 'bg-sand-200 text-sand-700'
                     }`}
                   >
                     {pill.count}
@@ -394,17 +394,17 @@ export function ProjectTrashView({
         )}
 
         {isLoading ? (
-          <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-white py-16 text-xs text-slate-500">
-            <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+          <div className="flex items-center justify-center rounded-xl border border-sand-300 bg-white py-16 text-xs text-sand-700">
+            <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
             <span>Loading Trash...</span>
           </div>
         ) : visibleTotalCount === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-            <Trash2 className="mx-auto mb-2.5 h-7 w-7 text-slate-300" />
-            <p className="text-sm font-medium text-slate-800">
+          <div className="rounded-xl border border-dashed border-sand-350 bg-white px-6 py-16 text-center">
+            <Trash2 className="mx-auto mb-2.5 h-7 w-7 text-sand-500" />
+            <p className="text-sm font-medium text-sand-900">
               {term ? 'No matching items in Trash' : 'Trash is empty'}
             </p>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-sand-700">
               {term
                 ? 'Try clearing your search filter or switching item types.'
                 : 'Soft-deleted modules, test cases, and test runs will appear here.'}
@@ -419,7 +419,7 @@ export function ProjectTrashView({
                 icon={Folder}
                 count={filteredModules.length}
               >
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-sand-200">
                   {filteredModules.map((mod) => {
                     const isRestoring = restoringKey === `module-${mod.id}`;
                     return (
@@ -429,29 +429,29 @@ export function ProjectTrashView({
                       >
                         <div className="min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-semibold text-slate-900">{mod.name}</span>
+                            <span className="text-xs font-semibold text-sand-900">{mod.name}</span>
                             {mod.parentIsDeleted ? (
                               <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700 ring-1 ring-amber-200">
-                                Parent "{mod.parentName}" deleted — promotes to Root
+                                Parent "{mod.parentName}" deleted â€” promotes to Root
                               </span>
                             ) : mod.parentName ? (
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600">
+                              <span className="rounded bg-sand-200 px-1.5 py-0.5 text-[10px] text-sand-700">
                                 Under: {mod.parentName}
                               </span>
                             ) : (
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600">
+                              <span className="rounded bg-sand-200 px-1.5 py-0.5 text-[10px] text-sand-700">
                                 Root module
                               </span>
                             )}
                           </div>
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-sand-700">
                             <span>
                               Branch includes {mod.cascadeDescendantCount} sub-
                               {mod.cascadeDescendantCount === 1 ? 'module' : 'modules'},{' '}
                               {mod.cascadeTestCaseCount}{' '}
                               {mod.cascadeTestCaseCount === 1 ? 'case' : 'cases'}
                             </span>
-                            <span className="text-slate-300">•</span>
+                            <span className="text-sand-500">â€¢</span>
                             <span>Deleted {formatRunDateTime(mod.deletedAt)}</span>
                           </div>
                         </div>
@@ -460,7 +460,7 @@ export function ProjectTrashView({
                           type="button"
                           disabled={restoringKey !== null}
                           onClick={() => void handleRestoreModule(mod)}
-                          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-50 sm:self-center"
+                          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-sage-200 bg-sage-50 px-3 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-100 disabled:opacity-50 sm:self-center"
                         >
                           {isRestoring ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -483,7 +483,7 @@ export function ProjectTrashView({
                 icon={FileText}
                 count={filteredCases.length}
               >
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-sand-200">
                   {filteredCases.map((tc) => {
                     const isRestoring = restoringKey === `case-${tc.id}`;
                     const prioMeta = PRIORITY_META[tc.priority];
@@ -494,23 +494,23 @@ export function ProjectTrashView({
                       >
                         <div className="min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                            <span className="rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800">
                               {tc.caseKey}
                             </span>
-                            <span className="text-xs font-semibold text-slate-900">{tc.title}</span>
+                            <span className="text-xs font-semibold text-sand-900">{tc.title}</span>
                             <span
                               className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${prioMeta.className}`}
                             >
                               {prioMeta.label}
                             </span>
-                            <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-600">
+                            <span className="rounded bg-sand-200 px-1.5 py-0.5 text-[10px] text-sand-700">
                               {tc.type}
                             </span>
                           </div>
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-sand-700">
                             <span>
                               Module:{' '}
-                              <strong className="font-medium text-slate-700">
+                              <strong className="font-medium text-sand-800">
                                 {tc.moduleName}
                               </strong>
                             </span>
@@ -519,7 +519,7 @@ export function ProjectTrashView({
                                 Module is in Trash
                               </span>
                             )}
-                            <span className="text-slate-300">•</span>
+                            <span className="text-sand-500">â€¢</span>
                             <span>
                               Deleted by {tc.updatedByName} on {formatRunDateTime(tc.deletedAt)}
                             </span>
@@ -530,7 +530,7 @@ export function ProjectTrashView({
                           type="button"
                           disabled={restoringKey !== null}
                           onClick={() => void handleRestoreTestCase(tc)}
-                          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-50 sm:self-center"
+                          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-sage-200 bg-sage-50 px-3 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-100 disabled:opacity-50 sm:self-center"
                         >
                           {isRestoring ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -553,7 +553,7 @@ export function ProjectTrashView({
                 icon={PlayCircle}
                 count={filteredRuns.length}
               >
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-sand-200">
                   {filteredRuns.map((run) => {
                     const isRestoring = restoringKey === `run-${run.id}`;
                     const statusMeta = RUN_STATUS_META[run.status];
@@ -564,9 +564,9 @@ export function ProjectTrashView({
                       >
                         <div className="min-w-0 space-y-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs font-semibold text-slate-900">{run.name}</span>
+                            <span className="text-xs font-semibold text-sand-900">{run.name}</span>
                             {run.environment && (
-                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                              <span className="rounded bg-sand-200 px-1.5 py-0.5 text-[10px] font-medium text-sand-700">
                                 {run.environment}
                               </span>
                             )}
@@ -576,13 +576,13 @@ export function ProjectTrashView({
                               {statusMeta.label}
                             </span>
                           </div>
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] text-sand-700">
                             <span>
                               {run.itemCount} {run.itemCount === 1 ? 'case' : 'cases'}
                             </span>
-                            <span className="text-slate-300">•</span>
+                            <span className="text-sand-500">â€¢</span>
                             <span>Created by {run.createdByName}</span>
-                            <span className="text-slate-300">•</span>
+                            <span className="text-sand-500">â€¢</span>
                             <span>Deleted {formatRunDateTime(run.deletedAt)}</span>
                           </div>
                         </div>
@@ -591,7 +591,7 @@ export function ProjectTrashView({
                           type="button"
                           disabled={restoringKey !== null}
                           onClick={() => void handleRestoreTestRun(run)}
-                          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-50 sm:self-center"
+                          className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-sage-200 bg-sage-50 px-3 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-100 disabled:opacity-50 sm:self-center"
                         >
                           {isRestoring ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -616,7 +616,7 @@ export function ProjectTrashView({
                   icon={FolderGit2}
                   count={filteredProjects.length}
                 >
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-sand-200">
                     {filteredProjects.map((proj) => {
                       const isRestoring = restoringKey === `project-${proj.id}`;
                       return (
@@ -626,15 +626,15 @@ export function ProjectTrashView({
                         >
                           <div className="min-w-0 space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded bg-indigo-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200">
+                              <span className="rounded bg-sage-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sage-700 ring-1 ring-sage-200">
                                 {proj.code}
                               </span>
-                              <span className="text-xs font-semibold text-slate-900">
+                              <span className="text-xs font-semibold text-sand-900">
                                 {proj.name}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-500">
-                              {proj.description || 'No description'} • Deleted{' '}
+                            <p className="text-[11px] text-sand-700">
+                              {proj.description || 'No description'} â€¢ Deleted{' '}
                               {formatRunDateTime(proj.deletedAt)}
                             </p>
                           </div>
@@ -643,7 +643,7 @@ export function ProjectTrashView({
                             type="button"
                             disabled={restoringKey !== null}
                             onClick={() => void handleRestoreProject(proj)}
-                            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-50 sm:self-center"
+                            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-md border border-sage-200 bg-sage-50 px-3 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-100 disabled:opacity-50 sm:self-center"
                           >
                             {isRestoring ? (
                               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -665,33 +665,33 @@ export function ProjectTrashView({
       {/* Target Module Picker Modal when restoring case whose module is still deleted */}
       {caseModulePickerTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-olive-950/45 p-4 backdrop-blur-[1px]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="restore-case-modal-title"
         >
-          <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
-              <h2 id="restore-case-modal-title" className="text-sm font-semibold text-slate-900">
+          <div className="w-full max-w-md rounded-xl border border-sand-300 bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-sand-200 px-5 py-3.5">
+              <h2 id="restore-case-modal-title" className="text-sm font-semibold text-sand-900">
                 Restore {caseModulePickerTarget.caseKey}
               </h2>
               <button
                 type="button"
                 onClick={() => setCaseModulePickerTarget(null)}
-                className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded p-1 text-sand-600 hover:bg-sand-200 hover:text-sand-700"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="space-y-3 p-5 text-xs">
-              <p className="text-slate-600">
+              <p className="text-sand-700">
                 Original module{' '}
-                <strong className="font-semibold text-slate-800">
+                <strong className="font-semibold text-sand-900">
                   "{caseModulePickerTarget.moduleName}"
                 </strong>{' '}
                 is currently in Trash. Choose an active module to restore{' '}
-                <strong className="font-semibold text-slate-800">
+                <strong className="font-semibold text-sand-900">
                   {caseModulePickerTarget.title}
                 </strong>{' '}
                 into, or restore the original module first.
@@ -711,7 +711,7 @@ export function ProjectTrashView({
                 <div>
                   <label
                     htmlFor="restore-target-module"
-                    className="mb-1 block text-xs font-medium text-slate-700"
+                    className="mb-1 block text-xs font-medium text-sand-800"
                   >
                     Target Active Module
                   </label>
@@ -719,11 +719,11 @@ export function ProjectTrashView({
                     id="restore-target-module"
                     value={selectedTargetModuleId}
                     onChange={(e) => setSelectedTargetModuleId(Number(e.target.value))}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
                   >
                     {flatActiveModules.map(({ node, depth }) => (
                       <option key={node.id} value={node.id}>
-                        {'— '.repeat(depth)}
+                        {'â€” '.repeat(depth)}
                         {node.name}
                       </option>
                     ))}
@@ -732,11 +732,11 @@ export function ProjectTrashView({
               )}
             </div>
 
-            <div className="flex items-center justify-end gap-2 border-t border-slate-100 px-5 py-3">
+            <div className="flex items-center justify-end gap-2 border-t border-sand-200 px-5 py-3">
               <button
                 type="button"
                 onClick={() => setCaseModulePickerTarget(null)}
-                className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
               >
                 Cancel
               </button>
@@ -752,7 +752,7 @@ export function ProjectTrashView({
                     void handleRestoreTestCase(caseModulePickerTarget, selectedTargetModuleId);
                   }
                 }}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sage-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-sage-700 disabled:opacity-50"
               >
                 {restoringKey === `case-${caseModulePickerTarget.id}` && (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -779,13 +779,13 @@ function TrashSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs">
-      <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-5 py-2.5">
+    <section className="overflow-hidden rounded-xl border border-sand-300 bg-white shadow-2xs">
+      <div className="flex items-center justify-between border-b border-sand-200 bg-sand-150/70 px-5 py-2.5">
         <div className="flex items-center gap-2">
-          <Icon className="h-4 w-4 text-slate-500" />
-          <h2 className="text-xs font-semibold tracking-wide text-slate-800 uppercase">{title}</h2>
+          <Icon className="h-4 w-4 text-sand-700" />
+          <h2 className="text-xs font-semibold tracking-wide text-sand-900 uppercase">{title}</h2>
         </div>
-        <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-slate-600 ring-1 ring-slate-200">
+        <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-sand-700 ring-1 ring-sand-300">
           {count}
         </span>
       </div>

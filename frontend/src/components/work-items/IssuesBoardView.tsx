@@ -315,7 +315,7 @@ export function IssuesBoardView({
             `${item.workItemKey} was modified by another user. Your move was reverted and the board has been refreshed with the latest state.`,
           );
           onShowToast(
-            `Conflict (409): ${item.workItemKey} was modified concurrently. Refreshing board…`,
+            `Conflict (409): ${item.workItemKey} was modified concurrently. Refreshing boardâ€¦`,
             'warning',
           );
           setManualRefreshNonce((n) => n + 1);
@@ -382,27 +382,27 @@ export function IssuesBoardView({
   }
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-slate-50">
+    <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-sand-150">
       {/* Header & Toolbar */}
-      <div className="shrink-0 border-b border-slate-200 bg-white px-6 py-4">
+      <div className="shrink-0 border-b border-sand-300 bg-white px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 ring-1 ring-indigo-100">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sage-50 text-sage-600 ring-1 ring-sage-100">
               <Columns3 className="h-4.5 w-4.5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-semibold text-slate-900">Board</h1>
-                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600">
+                <h1 className="text-base font-semibold text-sand-900">Board</h1>
+                <span className="rounded-full bg-sand-200 px-2 py-0.5 text-xs font-medium text-sand-700">
                   {items.length}
                 </span>
                 {!canEditWorkItems && (
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-500 ring-1 ring-slate-200">
+                  <span className="rounded-full bg-sand-200 px-2 py-0.5 text-[11px] font-medium text-sand-700 ring-1 ring-sand-300">
                     Read-only
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-sand-700">
                 {canEditWorkItems
                   ? 'Drag cards across columns or use the quick-move menu to update workflow status.'
                   : 'Fixed-status Kanban board view for this project.'}
@@ -416,7 +416,7 @@ export function IssuesBoardView({
               onClick={() => setManualRefreshNonce((n) => n + 1)}
               disabled={isLoading || isRefreshing}
               title="Refresh board"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-sand-350 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-800 transition hover:bg-sand-150 disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
               Refresh
@@ -426,7 +426,7 @@ export function IssuesBoardView({
               <button
                 type="button"
                 onClick={() => onOpenCreate()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sage-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-sage-700"
               >
                 <Plus className="h-3.5 w-3.5" />
                 New Work Item
@@ -438,20 +438,20 @@ export function IssuesBoardView({
         {/* Filter Bar */}
         <div className="mt-3.5 flex flex-wrap items-center gap-2">
           <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-sand-600" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search key or title (e.g. CORE-12)..."
-              className="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-7 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="w-full rounded-lg border border-sand-350 bg-white py-1.5 pl-8 pr-7 text-xs text-sand-900 placeholder:text-sand-600 focus:border-sage-500 focus:outline-none focus:ring-1 focus:ring-sage-500"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput('')}
                 aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-sand-600 hover:text-sand-700"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -462,7 +462,7 @@ export function IssuesBoardView({
             aria-label="Filter by type"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as WorkItemType | '')}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="rounded-lg border border-sand-350 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-800 focus:border-sage-500 focus:outline-none focus:ring-1 focus:ring-sage-500"
           >
             <option value="">Type: All</option>
             {WORK_ITEM_TYPE_OPTIONS.map((t) => (
@@ -476,7 +476,7 @@ export function IssuesBoardView({
             aria-label="Filter by priority"
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value as WorkItemPriority | '')}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="rounded-lg border border-sand-350 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-800 focus:border-sage-500 focus:outline-none focus:ring-1 focus:ring-sage-500"
           >
             <option value="">Priority: All</option>
             {WORK_ITEM_PRIORITY_OPTIONS.map((p) => (
@@ -490,7 +490,7 @@ export function IssuesBoardView({
             aria-label="Filter by assignee"
             value={assigneeFilter}
             onChange={(e) => setAssigneeFilter(e.target.value)}
-            className="max-w-[180px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="max-w-[180px] rounded-lg border border-sand-350 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-800 focus:border-sage-500 focus:outline-none focus:ring-1 focus:ring-sage-500"
           >
             <option value="">Assignee: All</option>
             <option value="unassigned">Unassigned</option>
@@ -508,8 +508,8 @@ export function IssuesBoardView({
               aria-pressed={isMyIssuesActive}
               className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
                 isMyIssuesActive
-                  ? 'border-indigo-300 bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-sage-300 bg-sage-50 text-sage-700 ring-1 ring-sage-200'
+                  : 'border-sand-350 bg-white text-sand-800 hover:bg-sand-150'
               }`}
             >
               <UserCheck className="h-3.5 w-3.5" />
@@ -521,7 +521,7 @@ export function IssuesBoardView({
             <button
               type="button"
               onClick={handleClearFilters}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-medium text-sand-700 transition hover:bg-sand-200 hover:text-sand-800"
             >
               <X className="h-3.5 w-3.5" />
               Clear filters
@@ -551,10 +551,10 @@ export function IssuesBoardView({
       {/* Board Body */}
       <div className="min-h-0 flex-1 overflow-x-auto overflow-y-hidden p-4 sm:px-6">
         {isLoading ? (
-          <div className="flex h-full items-center justify-center rounded-xl border border-slate-200 bg-white">
-            <div className="flex items-center gap-2 text-sm text-slate-500">
-              <Loader2 className="h-4 w-4 animate-spin text-indigo-600" />
-              Loading board…
+          <div className="flex h-full items-center justify-center rounded-xl border border-sand-300 bg-white">
+            <div className="flex items-center gap-2 text-sm text-sand-700">
+              <Loader2 className="h-4 w-4 animate-spin text-sage-600" />
+              Loading boardâ€¦
             </div>
           </div>
         ) : loadError ? (
@@ -588,21 +588,21 @@ export function IssuesBoardView({
                   onDragOver={(e) => handleColumnDragOver(e, colStatus)}
                   onDragLeave={(e) => handleColumnDragLeave(e, colStatus)}
                   onDrop={(e) => handleColumnDrop(e, colStatus)}
-                  className={`flex h-full w-[272px] shrink-0 flex-col rounded-xl border transition-colors lg:w-auto lg:min-w-[248px] lg:flex-1 ${
+                  className={`flex h-full w-[272px] shrink-0 flex-col rounded-xl border p-0.5 transition-colors lg:w-auto lg:min-w-[248px] lg:flex-1 ${
                     isDropTarget
-                      ? 'border-indigo-400 bg-indigo-50/70 ring-2 ring-indigo-300/80'
-                      : 'border-slate-200/90 bg-slate-100/75'
+                      ? 'border-sage-400 bg-sage-50/70 ring-2 ring-sage-300/80'
+                      : 'border-sand-300/80 bg-sand-200/70'
                   }`}
                 >
                   {/* Column Header */}
-                  <div className="flex shrink-0 items-center justify-between border-b border-slate-200/80 px-3 py-2.5">
+                  <div className="flex shrink-0 items-center justify-between border-b border-sand-300/80 px-3 py-2.5">
                     <div className="flex items-center gap-2">
                       <span className={`h-2.5 w-2.5 rounded-full ${meta.dotClass}`} />
-                      <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-700">
+                      <h2 className="text-xs font-semibold uppercase tracking-wide text-sand-800">
                         {meta.label}
                       </h2>
                     </div>
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-slate-600 ring-1 ring-slate-200/80">
+                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-sand-700 ring-1 ring-sand-300/80">
                       {colItems.length}
                     </span>
                   </div>
@@ -613,8 +613,8 @@ export function IssuesBoardView({
                       <div
                         className={`flex h-24 items-center justify-center rounded-lg border border-dashed text-center text-xs ${
                           isDropTarget
-                            ? 'border-indigo-300 bg-indigo-50/60 font-medium text-indigo-700'
-                            : 'border-slate-300/80 text-slate-400'
+                            ? 'border-sage-300 bg-sage-50/60 font-medium text-sage-700'
+                            : 'border-sand-350/80 text-sand-600'
                         }`}
                       >
                         {isDropTarget ? `Drop to move to ${meta.label}` : 'No items'}

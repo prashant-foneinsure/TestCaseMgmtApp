@@ -55,20 +55,20 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-olive-950/50 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-project-title"
     >
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
-          <h2 id="create-project-title" className="text-sm font-semibold text-slate-900">
+      <div className="w-full max-w-md rounded-xl border border-sand-300 bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-sand-300 px-5 py-3.5">
+          <h2 id="create-project-title" className="text-sm font-semibold text-sand-900">
             Create New Project
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-md p-1 text-sand-600 hover:bg-sand-200 hover:text-sand-700"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -87,8 +87,8 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
           )}
 
           <div>
-            <label htmlFor="project-code" className="mb-1 block text-xs font-medium text-slate-700">
-              Project Code <span className="font-normal text-slate-400">(2–10 chars, A–Z / 0–9)</span>
+            <label htmlFor="project-code" className="mb-1 block text-xs font-medium text-sand-800">
+              Project Code <span className="font-normal text-sand-600">(2â€“10 chars, Aâ€“Z / 0â€“9)</span>
             </label>
             <input
               id="project-code"
@@ -99,12 +99,12 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               placeholder="e.g. PAY"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm uppercase text-slate-900 placeholder:normal-case placeholder:font-sans placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-sand-350 px-3 py-2 font-mono text-sm uppercase text-sand-900 placeholder:normal-case placeholder:font-sans placeholder:text-sand-600 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="project-name" className="mb-1 block text-xs font-medium text-slate-700">
+            <label htmlFor="project-name" className="mb-1 block text-xs font-medium text-sand-800">
               Project Name
             </label>
             <input
@@ -115,13 +115,13 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Payments Engine"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-sand-350 px-3 py-2 text-sm text-sand-900 placeholder:text-sand-600 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 focus:outline-none"
             />
           </div>
 
           <div>
-            <label htmlFor="project-desc" className="mb-1 block text-xs font-medium text-slate-700">
-              Description <span className="font-normal text-slate-400">(optional)</span>
+            <label htmlFor="project-desc" className="mb-1 block text-xs font-medium text-sand-800">
+              Description <span className="font-normal text-sand-600">(optional)</span>
             </label>
             <textarea
               id="project-desc"
@@ -130,22 +130,22 @@ export function CreateProjectModal({ onClose, onCreated }: CreateProjectModalPro
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Brief overview of the test suite scope"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-sand-350 px-3 py-2 text-sm text-sand-900 placeholder:text-sand-600 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 focus:outline-none"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex items-center justify-end gap-2 border-t border-sand-200 pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-lg bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-lg bg-sage-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? 'Creating...' : 'Create Project'}
             </button>

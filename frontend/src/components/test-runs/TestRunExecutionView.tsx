@@ -601,8 +601,8 @@ export function TestRunExecutionView({
 
   if (isLoading) {
     return (
-      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 text-xs text-slate-500">
-        <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-sand-150 text-xs text-sand-700">
+        <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
         <span>Loading test run...</span>
       </div>
     );
@@ -610,15 +610,15 @@ export function TestRunExecutionView({
 
   if (loadError || !run) {
     return (
-      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 p-6">
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-sand-150 p-6">
         <div className="max-w-md rounded-xl border border-red-200 bg-white p-6 text-center shadow-xs">
           <AlertCircle className="mx-auto mb-2 h-6 w-6 text-red-600" />
-          <h2 className="text-sm font-semibold text-slate-900">Cannot open test run</h2>
-          <p className="mt-1 text-xs text-slate-500">{loadError ?? 'Test run not found.'}</p>
+          <h2 className="text-sm font-semibold text-sand-900">Cannot open test run</h2>
+          <p className="mt-1 text-xs text-sand-700">{loadError ?? 'Test run not found.'}</p>
           <button
             type="button"
             onClick={onBackToList}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white hover:bg-indigo-700"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-sage-600 px-4 py-2 text-xs font-medium text-white hover:bg-sage-700"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Test Runs</span>
@@ -633,21 +633,21 @@ export function TestRunExecutionView({
   const isCommentDirty = selectedItem ? (selectedItem.comment ?? '') !== commentDraft : false;
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-slate-50">
+    <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-sand-150">
       {/* Execution Header */}
-      <div className="shrink-0 border-b border-slate-200 bg-white px-5 py-3.5">
+      <div className="shrink-0 border-b border-sand-300 bg-white px-5 py-3.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={onBackToList}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                className="inline-flex items-center gap-1 rounded-md border border-sand-300 bg-sand-150 px-2 py-1 text-xs font-medium text-sand-800 hover:bg-sand-200"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Test Runs</span>
               </button>
-              <h1 className="truncate text-sm font-semibold text-slate-900">{run.name}</h1>
+              <h1 className="truncate text-sm font-semibold text-sand-900">{run.name}</h1>
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${runStatusMeta.badgeClass}`}
               >
@@ -655,18 +655,18 @@ export function TestRunExecutionView({
                 {runStatusMeta.label}
               </span>
               {run.environment && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-                  <Server className="h-3 w-3 text-slate-500" />
+                <span className="inline-flex items-center gap-1 rounded-md bg-sand-200 px-2 py-0.5 text-[11px] font-medium text-sand-800">
+                  <Server className="h-3 w-3 text-sand-700" />
                   {run.environment}
                 </span>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[11px] text-slate-500">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 text-[11px] text-sand-700">
               <span>Created by {run.createdByName}</span>
               <span>Started {formatRunDateTime(run.createdAt)}</span>
               {run.completedAt && <span>Completed {formatRunDateTime(run.completedAt)}</span>}
-              {run.description && <span className="text-slate-600">• {run.description}</span>}
+              {run.description && <span className="text-sand-700">â€¢ {run.description}</span>}
             </div>
           </div>
 
@@ -688,7 +688,7 @@ export function TestRunExecutionView({
                 type="button"
                 disabled={isUpdatingRunStatus}
                 onClick={() => void handleRunStatusChange('InProgress')}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                className="inline-flex items-center gap-1 rounded-lg border border-sand-300 bg-white px-3 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:opacity-60"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reopen Run</span>
@@ -700,7 +700,7 @@ export function TestRunExecutionView({
                 type="button"
                 disabled={isUpdatingRunStatus}
                 onClick={() => void handleRunStatusChange('Archived')}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 disabled:opacity-60"
+                className="inline-flex items-center gap-1 rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs font-medium text-sand-700 hover:bg-sand-200 disabled:opacity-60"
               >
                 <Archive className="h-3.5 w-3.5" />
                 <span>Archive</span>
@@ -711,7 +711,7 @@ export function TestRunExecutionView({
               <button
                 type="button"
                 onClick={() => setShowDeleteModal(true)}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-600 hover:border-red-200 hover:bg-red-50"
+                className="inline-flex items-center gap-1 rounded-lg border border-sand-300 bg-white px-2.5 py-1.5 text-xs font-medium text-red-600 hover:border-red-200 hover:bg-red-50"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Delete</span>
@@ -750,16 +750,16 @@ export function TestRunExecutionView({
       {/* Split Workspace */}
       <div className="flex flex-1 overflow-hidden">
         {/* Left Pane: Run Items */}
-        <aside className="flex w-96 shrink-0 flex-col border-r border-slate-200 bg-white">
-          <div className="space-y-2 border-b border-slate-200 p-3">
+        <aside className="flex w-96 shrink-0 flex-col border-r border-sand-300 bg-white">
+          <div className="space-y-2 border-b border-sand-300 p-3">
             <div className="relative">
-              <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+              <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-sand-600" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter by key, title, or module..."
-                className="w-full rounded-lg border border-slate-200 bg-slate-50 py-1.5 pr-3 pl-8 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-sand-300 bg-sand-150 py-1.5 pr-3 pl-8 text-xs text-sand-900 placeholder:text-sand-600 focus:border-sage-500 focus:bg-white focus:outline-none"
               />
             </div>
 
@@ -773,8 +773,8 @@ export function TestRunExecutionView({
                     onClick={() => setStatusFilter(status)}
                     className={`rounded-md px-2 py-1 text-[11px] font-medium transition-colors ${
                       isActive
-                        ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
-                        : 'bg-slate-100/70 text-slate-600 hover:bg-slate-200/70'
+                        ? 'bg-sage-50 text-sage-700 ring-1 ring-sage-200'
+                        : 'bg-sand-200/70 text-sand-700 hover:bg-sand-300/70'
                     }`}
                   >
                     {status === 'All' ? 'All' : RUN_ITEM_STATUS_META[status].label} (
@@ -785,25 +785,25 @@ export function TestRunExecutionView({
             </div>
           </div>
 
-          <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
+          <div className="flex-1 overflow-y-auto divide-y divide-sand-200">
             {groupedItems.length === 0 ? (
-              <div className="px-4 py-12 text-center text-xs text-slate-500">
+              <div className="px-4 py-12 text-center text-xs text-sand-700">
                 No test cases match the current filter.
               </div>
             ) : (
               groupedItems.map((group) => (
                 <div key={group.modulePath}>
-                  <div className="sticky top-0 z-10 flex items-center gap-1.5 border-y border-slate-200/80 bg-slate-100/95 px-3 py-1.5 text-[11px] font-semibold text-slate-600 backdrop-blur-xs">
-                    <FolderOpen className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                  <div className="sticky top-0 z-10 flex items-center gap-1.5 border-y border-sand-300/80 bg-sand-200/95 px-3 py-1.5 text-[11px] font-semibold text-sand-700 backdrop-blur-xs">
+                    <FolderOpen className="h-3.5 w-3.5 shrink-0 text-sand-700" />
                     <span className="truncate" title={group.modulePath}>
                       {group.modulePath}
                     </span>
-                    <span className="ml-auto shrink-0 text-[10px] font-medium text-slate-500 tabular-nums">
+                    <span className="ml-auto shrink-0 text-[10px] font-medium text-sand-700 tabular-nums">
                       {group.items.length}
                     </span>
                   </div>
 
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-sand-200">
                     {group.items.map((item) => {
                       const isSelected = item.id === selectedItemId;
                       const itemStatusMeta = RUN_ITEM_STATUS_META[item.status];
@@ -823,8 +823,8 @@ export function TestRunExecutionView({
                           }}
                           className={`flex w-full cursor-pointer flex-col gap-1 px-3 py-2.5 text-left transition-colors focus:outline-none ${
                             isSelected
-                              ? 'bg-indigo-50/80 ring-1 ring-inset ring-indigo-200'
-                              : 'hover:bg-slate-50'
+                              ? 'bg-sage-50/80 ring-1 ring-inset ring-sage-200'
+                              : 'hover:bg-sand-150'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -833,7 +833,7 @@ export function TestRunExecutionView({
                                 className={`h-2 w-2 shrink-0 rounded-full ${priorityMeta.dotClass}`}
                                 title={`Priority: ${priorityMeta.label}`}
                               />
-                              <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
+                              <span className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sand-800">
                                 {item.caseKeySnapshot}
                               </span>
                             </div>
@@ -841,7 +841,7 @@ export function TestRunExecutionView({
                             <div className="flex shrink-0 items-center gap-1.5">
                               {item.attachments.length > 0 && (
                                 <span
-                                  className="inline-flex items-center gap-0.5 text-[10px] font-medium text-slate-500"
+                                  className="inline-flex items-center gap-0.5 text-[10px] font-medium text-sand-700"
                                   title={`${item.attachments.length} attachment(s)`}
                                 >
                                   <Paperclip className="h-3 w-3" />
@@ -856,7 +856,7 @@ export function TestRunExecutionView({
                             </div>
                           </div>
 
-                          <div className="line-clamp-2 text-xs font-medium text-slate-800">
+                          <div className="line-clamp-2 text-xs font-medium text-sand-900">
                             {item.titleSnapshot}
                           </div>
 
@@ -882,7 +882,7 @@ export function TestRunExecutionView({
         {/* Right Pane: Selected Item Snapshot & Runner */}
         <main className="tcm-scroll min-w-0 flex-1 overflow-y-auto p-5">
           {!selectedItem ? (
-            <div className="flex h-full items-center justify-center text-xs text-slate-500">
+            <div className="flex h-full items-center justify-center text-xs text-sand-700">
               Select a test case from the left pane to inspect its snapshot and record results.
             </div>
           ) : (
@@ -898,14 +898,14 @@ export function TestRunExecutionView({
               )}
 
               {/* Execution Controls Card */}
-              <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <section className="rounded-xl border border-sand-300 bg-white p-4 shadow-2xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand-200 pb-3">
                   <div>
-                    <h2 className="text-xs font-semibold tracking-wide text-slate-900 uppercase">
+                    <h2 className="text-xs font-semibold tracking-wide text-sand-900 uppercase">
                       Execution Result
                     </h2>
                     {selectedItem.executedByName ? (
-                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-500">
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-sand-700">
                         <User className="h-3 w-3" />
                         <span>
                           Last updated by <strong>{selectedItem.executedByName}</strong> on{' '}
@@ -913,7 +913,7 @@ export function TestRunExecutionView({
                         </span>
                       </p>
                     ) : (
-                      <p className="mt-0.5 text-[11px] text-slate-500">
+                      <p className="mt-0.5 text-[11px] text-sand-700">
                         Not yet executed in this run.
                       </p>
                     )}
@@ -922,7 +922,7 @@ export function TestRunExecutionView({
                   <button
                     type="button"
                     onClick={handleSelectNextUntested}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 hover:bg-slate-100"
+                    className="inline-flex items-center gap-1 rounded-lg border border-sand-300 bg-sand-150 px-2.5 py-1 text-[11px] font-medium text-sand-800 hover:bg-sand-200"
                   >
                     <span>Next Untested</span>
                     <ArrowRight className="h-3 w-3" />
@@ -958,12 +958,12 @@ export function TestRunExecutionView({
                   <div className="flex items-center justify-between">
                     <label
                       htmlFor="execution-comment"
-                      className="text-xs font-medium text-slate-700"
+                      className="text-xs font-medium text-sand-800"
                     >
                       Execution Comment
                     </label>
                     {isSavingResult && (
-                      <span className="inline-flex items-center gap-1 text-[11px] text-indigo-600">
+                      <span className="inline-flex items-center gap-1 text-[11px] text-sage-600">
                         <Loader2 className="h-3 w-3 animate-spin" />
                         Saving...
                       </span>
@@ -987,19 +987,19 @@ export function TestRunExecutionView({
                         ? 'No execution comment recorded.'
                         : 'Record actual observations, defect IDs, or environment notes... (Ctrl+Enter to save)'
                     }
-                    className="w-full resize-y rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none disabled:bg-slate-50 disabled:text-slate-600"
+                    className="w-full resize-y rounded-lg border border-sand-300 px-3 py-2 text-xs text-sand-900 placeholder:text-sand-600 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 focus:outline-none disabled:bg-sand-150 disabled:text-sand-700"
                   />
 
                   {!isRunReadOnly && (
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-sand-600">
                         Status clicks automatically save the comment above.
                       </span>
                       <button
                         type="button"
                         disabled={!isCommentDirty || isSavingResult}
                         onClick={() => void handleSaveCommentOnly()}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-sand-300 bg-white px-3 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <Save className="h-3.5 w-3.5" />
                         <span>Save Comment</span>
@@ -1024,11 +1024,11 @@ export function TestRunExecutionView({
               </section>
 
               {/* Frozen Snapshot Details */}
-              <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-4">
-                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
+              <section className="rounded-xl border border-sand-300 bg-white p-4 shadow-2xs space-y-4">
+                <div className="flex flex-wrap items-start justify-between gap-2 border-b border-sand-200 pb-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-xs font-semibold text-slate-800">
+                      <span className="rounded bg-sand-200 px-2 py-0.5 font-mono text-xs font-semibold text-sand-900">
                         {selectedItem.caseKeySnapshot}
                       </span>
                       <span
@@ -1039,28 +1039,28 @@ export function TestRunExecutionView({
                         {PRIORITY_META[selectedItem.prioritySnapshot].label}
                       </span>
                       <span
-                        className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200"
+                        className="inline-flex items-center gap-1 rounded-full bg-sage-50 px-2 py-0.5 text-[11px] font-semibold text-sage-700 ring-1 ring-sage-200"
                         title="Frozen snapshot captured when this test run was created"
                       >
                         <Lock className="h-3 w-3" />
                         Run Snapshot
                       </span>
                     </div>
-                    <h3 className="text-sm font-semibold text-slate-900">
+                    <h3 className="text-sm font-semibold text-sand-900">
                       {selectedItem.titleSnapshot}
                     </h3>
-                    <p className="text-[11px] text-slate-500">
-                      Module Path: <span className="font-medium text-slate-700">{selectedItem.modulePathSnapshot}</span>
+                    <p className="text-[11px] text-sand-700">
+                      Module Path: <span className="font-medium text-sand-800">{selectedItem.modulePathSnapshot}</span>
                     </p>
                   </div>
                 </div>
 
                 {selectedItem.preconditionsSnapshot && (
-                  <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-                    <div className="mb-1 text-[11px] font-semibold tracking-wide text-slate-500 uppercase">
+                  <div className="rounded-lg border border-sand-300 bg-sand-150 p-3">
+                    <div className="mb-1 text-[11px] font-semibold tracking-wide text-sand-700 uppercase">
                       Preconditions (Snapshot)
                     </div>
-                    <p className="whitespace-pre-wrap text-xs leading-relaxed text-slate-700">
+                    <p className="whitespace-pre-wrap text-xs leading-relaxed text-sand-800">
                       {selectedItem.preconditionsSnapshot}
                     </p>
                   </div>
@@ -1068,43 +1068,43 @@ export function TestRunExecutionView({
 
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <h4 className="text-xs font-semibold tracking-wide text-slate-700 uppercase">
+                    <h4 className="text-xs font-semibold tracking-wide text-sand-800 uppercase">
                       Test Steps Snapshot ({snapshotSteps.length})
                     </h4>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-sand-600">
                       Frozen at run creation
                     </span>
                   </div>
 
                   {snapshotSteps.length === 0 ? (
-                    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-6 text-center text-xs text-slate-500">
+                    <div className="rounded-lg border border-dashed border-sand-300 bg-sand-150 px-4 py-6 text-center text-xs text-sand-700">
                       No steps were defined in this test case snapshot.
                     </div>
                   ) : (
-                    <div className="overflow-hidden rounded-lg border border-slate-200">
+                    <div className="overflow-hidden rounded-lg border border-sand-300">
                       <table className="w-full border-collapse text-left text-xs">
-                        <thead className="bg-slate-50 text-[11px] font-semibold text-slate-600">
+                        <thead className="bg-sand-150/80 text-[11px] font-semibold tracking-wider text-sand-700 uppercase">
                           <tr>
-                            <th className="w-10 border-b border-slate-200 px-3 py-2">#</th>
-                            <th className="border-b border-slate-200 px-3 py-2">Action</th>
-                            <th className="border-b border-slate-200 px-3 py-2">Test Data</th>
-                            <th className="border-b border-slate-200 px-3 py-2">Expected Result</th>
+                            <th className="w-10 border-b border-sand-300 px-3 py-2">#</th>
+                            <th className="border-b border-sand-300 px-3 py-2">Action</th>
+                            <th className="border-b border-sand-300 px-3 py-2">Test Data</th>
+                            <th className="border-b border-sand-300 px-3 py-2">Expected Result</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100 bg-white">
+                        <tbody className="divide-y divide-sand-200 bg-white">
                           {snapshotSteps.map((step) => (
                             <tr key={step.stepNumber} className="align-top">
-                              <td className="px-3 py-2.5 font-mono text-[11px] font-semibold text-slate-500">
+                              <td className="px-3 py-2.5 font-mono text-[11px] font-semibold text-sand-700">
                                 {step.stepNumber}
                               </td>
-                              <td className="px-3 py-2.5 whitespace-pre-wrap text-slate-800">
+                              <td className="px-3 py-2.5 whitespace-pre-wrap text-sand-900">
                                 {step.action}
                               </td>
-                              <td className="px-3 py-2.5 whitespace-pre-wrap text-slate-600">
-                                {step.testData || <span className="text-slate-400">—</span>}
+                              <td className="px-3 py-2.5 whitespace-pre-wrap text-sand-700">
+                                {step.testData || <span className="text-sand-600">â€”</span>}
                               </td>
-                              <td className="px-3 py-2.5 whitespace-pre-wrap text-slate-800">
-                                {step.expectedResult || <span className="text-slate-400">—</span>}
+                              <td className="px-3 py-2.5 whitespace-pre-wrap text-sand-900">
+                                {step.expectedResult || <span className="text-sand-600">â€”</span>}
                               </td>
                             </tr>
                           ))}
@@ -1117,13 +1117,13 @@ export function TestRunExecutionView({
 
               {/* Screenshot & Image Evidence */}
               <section
-                className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs space-y-3"
+                className="rounded-xl border border-sand-300 bg-white p-4 shadow-2xs space-y-3"
                 onPaste={handlePasteZonePaste}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Camera className="h-4 w-4 text-indigo-600" />
-                    <h4 className="text-xs font-semibold tracking-wide text-slate-900 uppercase">
+                    <Camera className="h-4 w-4 text-sage-600" />
+                    <h4 className="text-xs font-semibold tracking-wide text-sand-900 uppercase">
                       Screenshot Evidence ({selectedItem.attachments.length})
                     </h4>
                   </div>
@@ -1142,7 +1142,7 @@ export function TestRunExecutionView({
                         type="button"
                         disabled={isUploadingAttachment}
                         onClick={() => fileInputRef.current?.click()}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-sage-200 bg-sage-50 px-3 py-1.5 text-xs font-medium text-sage-700 hover:bg-sage-100 disabled:opacity-60"
                       >
                         {isUploadingAttachment ? (
                           <>
@@ -1164,23 +1164,23 @@ export function TestRunExecutionView({
                   <div
                     tabIndex={0}
                     onClick={() => fileInputRef.current?.click()}
-                    className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50/70 px-4 py-4 text-center transition-colors hover:border-indigo-300 hover:bg-indigo-50/30 focus:border-indigo-500 focus:outline-none"
+                    className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-sand-350 bg-sand-150/70 px-4 py-4 text-center transition-colors hover:border-sage-300 hover:bg-sage-50/30 focus:border-sage-500 focus:outline-none"
                   >
-                    <div className="flex items-center gap-2 text-xs font-medium text-slate-700">
-                      <ClipboardPaste className="h-4 w-4 text-indigo-600" />
+                    <div className="flex items-center gap-2 text-xs font-medium text-sand-800">
+                      <ClipboardPaste className="h-4 w-4 text-sage-600" />
                       <span>
-                        Press <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px]">Ctrl+V</kbd> anywhere here to paste a clipboard screenshot, or click to browse
+                        Press <kbd className="rounded border border-sand-350 bg-white px-1.5 py-0.5 font-mono text-[10px]">Ctrl+V</kbd> anywhere here to paste a clipboard screenshot, or click to browse
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-sand-700">
                       Supports PNG, JPEG, and WebP up to 10 MB. Stored securely behind authenticated API.
                     </p>
                   </div>
                 )}
 
                 {selectedItem.attachments.length === 0 ? (
-                  <div className="flex items-center justify-center gap-2 rounded-lg border border-slate-100 bg-slate-50/50 py-5 text-xs text-slate-500">
-                    <ImagePlus className="h-4 w-4 text-slate-400" />
+                  <div className="flex items-center justify-center gap-2 rounded-lg border border-sand-200 bg-sand-150/50 py-5 text-xs text-sand-700">
+                    <ImagePlus className="h-4 w-4 text-sand-600" />
                     <span>No screenshots attached to this test case yet.</span>
                   </div>
                 ) : (
@@ -1188,12 +1188,12 @@ export function TestRunExecutionView({
                     {selectedItem.attachments.map((att) => (
                       <div
                         key={att.id}
-                        className="group overflow-hidden rounded-lg border border-slate-200 bg-slate-50 transition-colors hover:border-indigo-300"
+                        className="group overflow-hidden rounded-lg border border-sand-300 bg-sand-150 transition-colors hover:border-sage-300"
                       >
                         <button
                           type="button"
                           onClick={() => setLightboxAttachment(att)}
-                          className="relative block h-40 w-full overflow-hidden bg-slate-100"
+                          className="relative block h-40 w-full overflow-hidden bg-sand-200"
                           title="Click to enlarge"
                         >
                           <AuthenticatedAttachmentImage
@@ -1201,24 +1201,24 @@ export function TestRunExecutionView({
                             alt={att.originalFileName}
                             className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
                           />
-                          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-900/0 opacity-0 transition-all group-hover:bg-slate-900/25 group-hover:opacity-100">
-                            <span className="inline-flex items-center gap-1 rounded-full bg-slate-900/80 px-2.5 py-1 text-[11px] font-medium text-white shadow-sm">
+                          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-olive-950/0 opacity-0 transition-all group-hover:bg-olive-950/25 group-hover:opacity-100">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-olive-950/80 px-2.5 py-1 text-[11px] font-medium text-white shadow-sm">
                               <ZoomIn className="h-3.5 w-3.5" />
                               Preview
                             </span>
                           </div>
                         </button>
 
-                        <div className="flex items-center justify-between gap-2 border-t border-slate-200 bg-white px-2.5 py-2">
+                        <div className="flex items-center justify-between gap-2 border-t border-sand-300 bg-white px-2.5 py-2">
                           <div className="min-w-0">
                             <div
-                              className="truncate text-[11px] font-medium text-slate-800"
+                              className="truncate text-[11px] font-medium text-sand-900"
                               title={att.originalFileName}
                             >
                               {att.originalFileName}
                             </div>
-                            <div className="truncate text-[10px] text-slate-500">
-                              {formatBytes(att.sizeBytes)} • {att.uploadedByName}
+                            <div className="truncate text-[10px] text-sand-700">
+                              {formatBytes(att.sizeBytes)} â€¢ {att.uploadedByName}
                             </div>
                           </div>
 
@@ -1227,7 +1227,7 @@ export function TestRunExecutionView({
                               type="button"
                               disabled={deletingAttachmentId === att.id}
                               onClick={() => void handleDeleteAttachment(att.id)}
-                              className="shrink-0 rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                              className="shrink-0 rounded p-1 text-sand-600 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                               title="Delete screenshot"
                               aria-label={`Delete ${att.originalFileName}`}
                             >

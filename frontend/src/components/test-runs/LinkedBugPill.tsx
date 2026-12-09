@@ -33,11 +33,11 @@ export function LinkedBugPill({ workItem, variant = 'compact', onOpen }: LinkedB
         title={`${workItem.workItemKey}: ${workItem.title} (${statusMeta.label})`}
         className={`inline-flex max-w-full items-center gap-1 rounded-md px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
           isDone
-            ? 'bg-slate-100 text-slate-500 ring-1 ring-slate-200 hover:bg-slate-200/70'
+            ? 'bg-sand-200 text-sand-700 ring-1 ring-sand-300 hover:bg-sand-300/70'
             : 'bg-rose-50 text-rose-700 ring-1 ring-rose-200 hover:bg-rose-100'
         }`}
       >
-        <TypeIcon className={`h-3 w-3 shrink-0 ${isDone ? 'text-slate-400' : typeMeta.iconClass}`} />
+        <TypeIcon className={`h-3 w-3 shrink-0 ${isDone ? 'text-sand-600' : typeMeta.iconClass}`} />
         <span className={`font-mono ${isDone ? 'line-through' : ''}`}>{workItem.workItemKey}</span>
         <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusMeta.dotClass}`} />
       </button>
@@ -58,10 +58,10 @@ export function LinkedBugPill({ workItem, variant = 'compact', onOpen }: LinkedB
     >
       <div className="flex min-w-0 items-center gap-2">
         <TypeIcon className={`h-3.5 w-3.5 shrink-0 ${typeMeta.iconClass}`} />
-        <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+        <span className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800">
           {workItem.workItemKey}
         </span>
-        <span className="truncate font-medium text-slate-800 group-hover:text-rose-700">
+        <span className="truncate font-medium text-sand-900 group-hover:text-rose-700">
           {workItem.title}
         </span>
       </div>
@@ -72,7 +72,7 @@ export function LinkedBugPill({ workItem, variant = 'compact', onOpen }: LinkedB
         <span className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${statusMeta.badgeClass}`}>
           {statusMeta.label}
         </span>
-        <ArrowUpRight className="h-3.5 w-3.5 text-slate-400 group-hover:text-rose-600" />
+        <ArrowUpRight className="h-3.5 w-3.5 text-sand-600 group-hover:text-rose-600" />
       </div>
     </button>
   );

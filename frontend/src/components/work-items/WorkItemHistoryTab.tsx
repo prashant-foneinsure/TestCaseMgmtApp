@@ -72,8 +72,8 @@ export function WorkItemHistoryTab({ workItemId, refreshKey }: WorkItemHistoryTa
 
   if (isLoading) {
     return (
-      <div className="flex flex-1 items-center justify-center py-12 text-xs text-slate-500">
-        <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+      <div className="flex flex-1 items-center justify-center py-12 text-xs text-sand-700">
+        <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
         <span>Loading history...</span>
       </div>
     );
@@ -95,7 +95,7 @@ export function WorkItemHistoryTab({ workItemId, refreshKey }: WorkItemHistoryTa
 
   if (history.length === 0) {
     return (
-      <div className="p-5 py-12 text-center text-xs text-slate-500">
+      <div className="p-5 py-12 text-center text-xs text-sand-700">
         No history entries recorded for this work item.
       </div>
     );
@@ -103,7 +103,7 @@ export function WorkItemHistoryTab({ workItemId, refreshKey }: WorkItemHistoryTa
 
   return (
     <div className="tcm-scroll flex-1 overflow-y-auto p-5">
-      <ol className="relative ml-2.5 space-y-4 border-l border-slate-200 pl-5">
+      <ol className="relative ml-2.5 space-y-4 border-l border-sand-300 pl-5">
         {history.map((entry) => {
           const hasDiffValues =
             entry.fieldName !== 'Created' &&
@@ -113,42 +113,42 @@ export function WorkItemHistoryTab({ workItemId, refreshKey }: WorkItemHistoryTa
 
           return (
             <li key={entry.id} className="relative">
-              <span className="absolute -left-[25px] top-1 flex h-2.5 w-2.5 rounded-full border-2 border-white bg-indigo-500 ring-1 ring-indigo-200" />
-              <div className="rounded-lg border border-slate-200 bg-white p-3 shadow-2xs">
+              <span className="absolute -left-[25px] top-1 flex h-2.5 w-2.5 rounded-full border-2 border-white bg-sage-500 ring-1 ring-sage-200" />
+              <div className="rounded-lg border border-sand-300 bg-white p-3 shadow-2xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-indigo-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-700">
+                    <span className="rounded bg-sage-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sage-700">
                       {entry.fieldName}
                     </span>
-                    <span className="text-xs font-medium text-slate-800">
+                    <span className="text-xs font-medium text-sand-900">
                       {entry.changedByName}
                     </span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-sand-600">
                     <Clock className="h-3 w-3" />
                     {formatWorkItemDateTime(entry.changedAt)}
                   </span>
                 </div>
 
-                <p className="mt-1.5 text-xs text-slate-700">{entry.summary}</p>
+                <p className="mt-1.5 text-xs text-sand-800">{entry.summary}</p>
 
                 {hasDiffValues && !isLongField && (
                   <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
                     <span
                       className={`rounded px-1.5 py-0.5 ${
                         entry.oldValue
-                          ? 'bg-slate-100 text-slate-600 line-through'
-                          : 'bg-slate-50 text-slate-400 italic'
+                          ? 'bg-sand-200 text-sand-700 line-through'
+                          : 'bg-sand-150 text-sand-600 italic'
                       }`}
                     >
                       {formatFieldDisplayValue(entry.fieldName, entry.oldValue)}
                     </span>
-                    <ArrowRight className="h-3 w-3 shrink-0 text-slate-400" />
+                    <ArrowRight className="h-3 w-3 shrink-0 text-sand-600" />
                     <span
                       className={`rounded px-1.5 py-0.5 font-medium ${
                         entry.newValue
-                          ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80'
-                          : 'bg-slate-50 text-slate-400 italic'
+                          ? 'bg-sage-50 text-sage-700 ring-1 ring-sage-200/80'
+                          : 'bg-sand-150 text-sand-600 italic'
                       }`}
                     >
                       {formatFieldDisplayValue(entry.fieldName, entry.newValue)}
@@ -161,25 +161,25 @@ export function WorkItemHistoryTab({ workItemId, refreshKey }: WorkItemHistoryTa
                     <button
                       type="button"
                       onClick={() => toggleExpanded(entry.id)}
-                      className="text-[11px] font-medium text-indigo-600 hover:text-indigo-700 hover:underline"
+                      className="text-[11px] font-medium text-sage-600 hover:text-sage-700 hover:underline"
                     >
                       {isExpanded ? 'Hide text changes' : 'Show text changes'}
                     </button>
                     {isExpanded && (
-                      <div className="mt-2 grid gap-2 rounded-md border border-slate-200 bg-slate-50 p-2.5 text-[11px]">
+                      <div className="mt-2 grid gap-2 rounded-md border border-sand-300 bg-sand-150 p-2.5 text-[11px]">
                         <div>
-                          <div className="mb-0.5 font-semibold text-slate-500 uppercase">
+                          <div className="mb-0.5 font-semibold text-sand-700 uppercase">
                             Previous
                           </div>
-                          <pre className="max-h-28 overflow-y-auto font-sans whitespace-pre-wrap text-slate-600">
+                          <pre className="max-h-28 overflow-y-auto font-sans whitespace-pre-wrap text-sand-700">
                             {entry.oldValue || '(empty)'}
                           </pre>
                         </div>
-                        <div className="border-t border-slate-200 pt-2">
-                          <div className="mb-0.5 font-semibold text-indigo-600 uppercase">
+                        <div className="border-t border-sand-300 pt-2">
+                          <div className="mb-0.5 font-semibold text-sage-600 uppercase">
                             Updated
                           </div>
-                          <pre className="max-h-28 overflow-y-auto font-sans whitespace-pre-wrap text-slate-800">
+                          <pre className="max-h-28 overflow-y-auto font-sans whitespace-pre-wrap text-sand-900">
                             {entry.newValue || '(empty)'}
                           </pre>
                         </div>

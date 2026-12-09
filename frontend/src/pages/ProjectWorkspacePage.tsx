@@ -278,10 +278,10 @@ export function ProjectWorkspacePage() {
 
   if (isLoadingProject) {
     return (
-      <div className="flex h-screen flex-col bg-slate-50">
+      <div className="flex h-screen flex-col bg-sand-150">
         <TopNavBar />
-        <div className="flex flex-1 items-center justify-center text-xs text-slate-500">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+        <div className="flex flex-1 items-center justify-center text-xs text-sand-700">
+          <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
           <span>Loading workspace...</span>
         </div>
       </div>
@@ -290,16 +290,16 @@ export function ProjectWorkspacePage() {
 
   if (error && !project) {
     return (
-      <div className="flex h-screen flex-col bg-slate-50">
+      <div className="flex h-screen flex-col bg-sand-150">
         <TopNavBar />
         <div className="flex flex-1 items-center justify-center p-6">
           <div className="max-w-md rounded-xl border border-red-200 bg-white p-6 text-center shadow-xs">
             <AlertCircle className="mx-auto mb-2 h-6 w-6 text-red-600" />
-            <h2 className="text-sm font-semibold text-slate-900">Cannot open project</h2>
-            <p className="mt-1 text-xs text-slate-500">{error}</p>
+            <h2 className="text-sm font-semibold text-sand-900">Cannot open project</h2>
+            <p className="mt-1 text-xs text-sand-700">{error}</p>
             <Link
               to="/projects"
-              className="mt-4 inline-block rounded-lg bg-indigo-600 px-4 py-2 text-xs font-medium text-white hover:bg-indigo-700"
+              className="mt-4 inline-block rounded-lg bg-sage-600 px-4 py-2 text-xs font-medium text-white hover:bg-sage-700"
             >
               Back to Projects
             </Link>
@@ -310,7 +310,7 @@ export function ProjectWorkspacePage() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-slate-50">
+    <div className="flex h-screen flex-col overflow-hidden bg-sand-150">
       <TopNavBar
         projects={projects}
         currentProject={project}
@@ -390,7 +390,7 @@ export function ProjectWorkspacePage() {
                     onMouseDown={() => {
                       isResizingRef.current = true;
                     }}
-                    className="w-1 shrink-0 cursor-col-resize bg-transparent transition-colors hover:bg-indigo-400/50"
+                    className="w-1 shrink-0 cursor-col-resize bg-transparent transition-colors hover:bg-sage-400/50"
                   />
 
                   <TestCaseRepositoryPane

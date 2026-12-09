@@ -1,11 +1,72 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Warm Sand & Parchment Neutrals */
+  --color-sand-50: #FDFCFA;
+  --color-sand-100: #FAF8F5;
+  --color-sand-150: #F7F5F0;
+  --color-sand-200: #F3EFE6;
+  --color-sand-300: #E5E0D5;
+  --color-sand-350: #DFD9CC;
+  --color-sand-400: #DDD6C7;
+  --color-sand-500: #B9B1A1;
+  --color-sand-600: #878073;
+  --color-sand-700: #5C645F;
+  --color-sand-800: #3A423D;
+  --color-sand-900: #1C211E;
+
+  /* Sage Primary */
+  --color-sage-50: #F2F7F4;
+  --color-sage-100: #E6EFE9;
+  --color-sage-200: #C8DDD0;
+  --color-sage-300: #9FC4AE;
+  --color-sage-400: #6BA382;
+  --color-sage-500: #4A8B66;
+  --color-sage-600: #3B7A57;
+  --color-sage-700: #2F6F4E;
+  --color-sage-800: #275B3F;
+  --color-sage-900: #1D4530;
+
+  /* Warm Olive / Charcoal-Earth (Top Bar) */
+  --color-olive-700: #455046;
+  --color-olive-800: #353E36;
+  --color-olive-850: #2B322C;
+  --color-olive-900: #262D27;
+  --color-olive-950: #232924;
+
+  /* Warm Terracotta Accents */
+  --color-terracotta-50: #FDF4F0;
+  --color-terracotta-100: #FAE6DD;
+  --color-terracotta-200: #F2C7B5;
+  --color-terracotta-500: #C86446;
+  --color-terracotta-600: #B55033;
+  --color-terracotta-700: #963F26;
+  --color-terracotta-800: #7A321E;
+}
+
 @layer base {
   html,
   body,
   #root {
     height: 100%;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-sans);
+    background-color: #F7F5F0;
+    color: #1C211E;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input:not(:disabled),
+  textarea:not(:disabled),
+  [role="button"] {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage-600/40;
   }
 }
 
@@ -20,10 +81,10 @@
 }
 
 .tcm-scroll::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: rgba(135, 128, 115, 0.4);
   border-radius: 9999px;
 }
 
 .tcm-scroll::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgba(92, 100, 95, 0.7);
 }

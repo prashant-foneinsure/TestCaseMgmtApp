@@ -1,4 +1,4 @@
-﻿import { AlertCircle, Eye, EyeOff, Loader2, X } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, Loader2, X } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { ApiError } from '../../api/client';
 import { createUserApi, updateUserApi } from '../../api/users';
@@ -87,20 +87,20 @@ export function UserFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-olive-950/45 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="user-form-modal-title"
     >
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
-          <h2 id="user-form-modal-title" className="text-sm font-semibold text-slate-900">
-            {isEdit ? `Edit User â€” ${existing?.fullName}` : 'Create New User'}
+      <div className="w-full max-w-md rounded-xl border border-sand-300 bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-sand-200 px-5 py-3.5">
+          <h2 id="user-form-modal-title" className="text-sm font-semibold text-sand-900">
+            {isEdit ? `Edit User Ã¢â‚¬â€ ${existing?.fullName}` : 'Create New User'}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="rounded p-1 text-sand-600 hover:bg-sand-200 hover:text-sand-700"
           >
             <X className="h-4 w-4" />
           </button>
@@ -118,7 +118,7 @@ export function UserFormModal({
           )}
 
           <div>
-            <label htmlFor="user-full-name" className="mb-1 block font-medium text-slate-700">
+            <label htmlFor="user-full-name" className="mb-1 block font-medium text-sand-800">
               Full Name <span className="text-red-500">*</span>
             </label>
             <input
@@ -129,11 +129,11 @@ export function UserFormModal({
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder="Jane Doe"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-lg border border-sand-300 px-3 py-2 text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
             />
           </div>
           <div>
-            <label htmlFor="user-username" className="mb-1 block font-medium text-slate-700">
+            <label htmlFor="user-username" className="mb-1 block font-medium text-sand-800">
               Username <span className="text-red-500">*</span>
             </label>
             <input
@@ -144,13 +144,13 @@ export function UserFormModal({
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="prashant"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-lg border border-sand-300 px-3 py-2 text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
             />
           </div>
 
           <div>
-            <label htmlFor="user-email" className="mb-1 block font-medium text-slate-700">
-              Email <span className="text-slate-400 font-normal">(optional)</span>
+            <label htmlFor="user-email" className="mb-1 block font-medium text-sand-800">
+              Email <span className="text-sand-600 font-normal">(optional)</span>
             </label>
             <input
               id="user-email"
@@ -159,7 +159,7 @@ export function UserFormModal({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="jane.doe@company.com (optional)"
-              className="w-full rounded-lg border border-slate-200 px-3 py-2 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-lg border border-sand-300 px-3 py-2 text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
             />
           </div>
 
@@ -167,7 +167,7 @@ export function UserFormModal({
             <div>
               <label
                 htmlFor="user-temp-password"
-                className="mb-1 block font-medium text-slate-700"
+                className="mb-1 block font-medium text-sand-800"
               >
                 Temporary Password <span className="text-red-500">*</span>
               </label>
@@ -181,13 +181,13 @@ export function UserFormModal({
                   value={temporaryPassword}
                   onChange={(e) => setTemporaryPassword(e.target.value)}
                   placeholder="Minimum 8 characters"
-                  className="w-full rounded-lg border border-slate-200 py-2 pr-9 pl-3 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-lg border border-sand-300 py-2 pr-9 pl-3 text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute top-1/2 right-2.5 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 text-sand-600 hover:text-sand-700"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -196,33 +196,33 @@ export function UserFormModal({
           )}
 
           <div>
-            <label htmlFor="user-system-role" className="mb-1 block font-medium text-slate-700">
+            <label htmlFor="user-system-role" className="mb-1 block font-medium text-sand-800">
               System Role
             </label>
             <select
               id="user-system-role"
               value={systemRole}
               onChange={(e) => setSystemRole(e.target.value as SystemRole)}
-              className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100"
             >
               <option value="User">User (Project-scoped access)</option>
               <option value="Admin">Admin (Full system administration)</option>
             </select>
           </div>
 
-          <div className="space-y-2 rounded-lg border border-slate-100 bg-slate-50/70 p-3">
-            <label className="flex cursor-pointer items-center gap-2 text-slate-700">
+          <div className="space-y-2 rounded-lg border border-sand-200 bg-sand-150/70 p-3">
+            <label className="flex cursor-pointer items-center gap-2 text-sand-800">
               <input
                 type="checkbox"
                 checked={mustChangePassword}
                 onChange={(e) => setMustChangePassword(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="h-3.5 w-3.5 rounded border-sand-350 text-sage-600 focus:ring-sage-500"
               />
               <span>Require password change on next sign-in</span>
             </label>
 
             <label
-              className={`flex items-center gap-2 ${isEditingSelf ? 'cursor-not-allowed text-slate-400' : 'cursor-pointer text-slate-700'
+              className={`flex items-center gap-2 ${isEditingSelf ? 'cursor-not-allowed text-sand-600' : 'cursor-pointer text-sand-800'
                 }`}
             >
               <input
@@ -230,7 +230,7 @@ export function UserFormModal({
                 checked={isActive}
                 disabled={isEditingSelf}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 disabled:opacity-50"
+                className="h-3.5 w-3.5 rounded border-sand-350 text-sage-600 focus:ring-sage-500 disabled:opacity-50"
               />
               <span>
                 Account is active
@@ -239,18 +239,18 @@ export function UserFormModal({
             </label>
           </div>
 
-          <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex items-center justify-end gap-2 border-t border-sand-200 pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 font-medium text-sand-800 hover:bg-sand-150"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-sage-600 px-3.5 py-1.5 font-medium text-white hover:bg-sage-700 disabled:opacity-50"
             >
               {isSubmitting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <span>{isEdit ? 'Save Changes' : 'Create User'}</span>

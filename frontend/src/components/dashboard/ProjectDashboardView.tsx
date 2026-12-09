@@ -38,7 +38,7 @@ interface ProjectDashboardViewProps {
 }
 
 const TYPE_BAR_COLORS: Record<string, string> = {
-  Functional: 'bg-indigo-500',
+  Functional: 'bg-sage-500',
   Regression: 'bg-violet-500',
   Smoke: 'bg-emerald-500',
   Security: 'bg-rose-500',
@@ -49,7 +49,7 @@ const TYPE_BAR_COLORS: Record<string, string> = {
 const AUTOMATION_BAR_COLORS: Record<AutomationStatus, string> = {
   Automated: 'bg-emerald-500',
   ToBeAutomated: 'bg-sky-500',
-  Manual: 'bg-slate-400',
+  Manual: 'bg-sand-500',
 };
 
 export function ProjectDashboardView({
@@ -87,8 +87,8 @@ export function ProjectDashboardView({
 
   if (isLoading && !dashboard) {
     return (
-      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 text-xs text-slate-500">
-        <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-sand-150 text-xs text-sand-700">
+        <Loader2 className="mr-2 h-4 w-4 animate-spin text-sage-600" />
         <span>Loading project metrics...</span>
       </div>
     );
@@ -96,15 +96,15 @@ export function ProjectDashboardView({
 
   if (error && !dashboard) {
     return (
-      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 p-6">
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-sand-150 p-6">
         <div className="max-w-md rounded-xl border border-red-200 bg-white p-6 text-center shadow-xs">
           <AlertCircle className="mx-auto mb-2 h-6 w-6 text-red-600" />
-          <h2 className="text-sm font-semibold text-slate-900">Failed to load dashboard</h2>
-          <p className="mt-1 text-xs text-slate-500">{error}</p>
+          <h2 className="text-sm font-semibold text-sand-900">Failed to load dashboard</h2>
+          <p className="mt-1 text-xs text-sand-700">{error}</p>
           <button
             type="button"
             onClick={() => setRefreshNonce((n) => n + 1)}
-            className="mt-4 rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+            className="mt-4 rounded-md bg-sage-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-sage-700"
           >
             Retry
           </button>
@@ -123,20 +123,20 @@ export function ProjectDashboardView({
       : 0;
 
   return (
-    <div className="tcm-scroll min-w-0 flex-1 overflow-y-auto bg-slate-50">
+    <div className="tcm-scroll min-w-0 flex-1 overflow-y-auto bg-sand-150">
       <div className="mx-auto max-w-7xl space-y-5 p-5 sm:p-6">
         {/* Header & Quick Actions */}
-        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-xl border border-sand-300 bg-white px-5 py-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded bg-indigo-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200/80">
+              <span className="rounded bg-sage-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-sage-700 ring-1 ring-sage-200/80">
                 {dashboard.projectCode}
               </span>
-              <h1 className="text-base font-semibold text-slate-900">
-                {dashboard.projectName} — QA Overview
+              <h1 className="text-base font-semibold text-sand-900">
+                {dashboard.projectName} â€” QA Overview
               </h1>
             </div>
-            <p className="mt-0.5 text-xs text-slate-500">
+            <p className="mt-0.5 text-xs text-sand-700">
               Suite composition, test execution health, and recent team activity.
             </p>
           </div>
@@ -146,7 +146,7 @@ export function ProjectDashboardView({
               type="button"
               onClick={() => setRefreshNonce((n) => n + 1)}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-md border border-sand-300 bg-white px-3 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
               <span>Refresh</span>
@@ -154,7 +154,7 @@ export function ProjectDashboardView({
             <button
               type="button"
               onClick={() => onNavigateTab('repository')}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-indigo-300 hover:text-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-md border border-sand-300 bg-white px-3 py-1.5 text-xs font-medium text-sand-800 hover:border-sage-300 hover:text-sage-700"
             >
               <Layers className="h-3.5 w-3.5" />
               <span>Open Repository</span>
@@ -162,7 +162,7 @@ export function ProjectDashboardView({
             <button
               type="button"
               onClick={() => onNavigateTab('runs')}
-              className="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700"
+              className="inline-flex items-center gap-1.5 rounded-md bg-sage-600 px-3 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700"
             >
               <PlayCircle className="h-3.5 w-3.5" />
               <span>View Test Runs</span>
@@ -174,7 +174,7 @@ export function ProjectDashboardView({
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <KpiCard
             icon={FolderTree}
-            iconClass="bg-indigo-50 text-indigo-600 ring-indigo-200/70"
+            iconClass="bg-sage-50 text-sage-600 ring-sage-200/70"
             label="Total Test Cases"
             value={dashboard.totalTestCases.toLocaleString()}
             subtitle={`Across ${dashboard.totalModules} active ${dashboard.totalModules === 1 ? 'module' : 'modules'}`}
@@ -184,8 +184,8 @@ export function ProjectDashboardView({
             iconClass="bg-sky-50 text-sky-600 ring-sky-200/70"
             label="Test Runs"
             value={dashboard.runStats.totalRuns.toLocaleString()}
-            subtitle={`${dashboard.runStats.inProgressRuns} active • ${dashboard.runStats.completedRuns} completed${
-              dashboard.runStats.archivedRuns > 0 ? ` • ${dashboard.runStats.archivedRuns} archived` : ''
+            subtitle={`${dashboard.runStats.inProgressRuns} active â€¢ ${dashboard.runStats.completedRuns} completed${
+              dashboard.runStats.archivedRuns > 0 ? ` â€¢ ${dashboard.runStats.archivedRuns} archived` : ''
             }`}
           />
           <KpiCard
@@ -205,20 +205,20 @@ export function ProjectDashboardView({
         </div>
 
         {/* Cumulative Execution Summary */}
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
+        <section className="rounded-xl border border-sand-300 bg-white p-5 shadow-2xs">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-sand-900">
                 Cumulative Run Execution Breakdown
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-sand-700">
                 Aggregated item outcomes across all active test runs in this project.
               </p>
             </div>
             <button
               type="button"
               onClick={() => onNavigateTab('runs')}
-              className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800"
+              className="inline-flex items-center gap-1 text-xs font-medium text-sage-600 hover:text-sage-800"
             >
               <span>Manage runs</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -242,14 +242,14 @@ export function ProjectDashboardView({
             total={dashboard.totalTestCases}
             items={dashboard.casesByPriority}
             getLabel={(key) => PRIORITY_META[key as TestCasePriority]?.label ?? key}
-            getBarClass={(key) => PRIORITY_META[key as TestCasePriority]?.dotClass ?? 'bg-slate-400'}
+            getBarClass={(key) => PRIORITY_META[key as TestCasePriority]?.dotClass ?? 'bg-sand-500'}
           />
           <BreakdownCard
             title="Cases by Type"
             total={dashboard.totalTestCases}
             items={dashboard.casesByType}
             getLabel={(key) => key}
-            getBarClass={(key) => TYPE_BAR_COLORS[key] ?? 'bg-indigo-500'}
+            getBarClass={(key) => TYPE_BAR_COLORS[key] ?? 'bg-sage-500'}
           />
           <BreakdownCard
             title="Cases by Automation Status"
@@ -257,7 +257,7 @@ export function ProjectDashboardView({
             items={dashboard.casesByAutomationStatus}
             getLabel={(key) => AUTOMATION_META[key as AutomationStatus]?.label ?? key}
             getBarClass={(key) =>
-              AUTOMATION_BAR_COLORS[key as AutomationStatus] ?? 'bg-slate-400'
+              AUTOMATION_BAR_COLORS[key as AutomationStatus] ?? 'bg-sand-500'
             }
           />
         </div>
@@ -265,16 +265,16 @@ export function ProjectDashboardView({
         {/* Recent Runs & Recent Activity */}
         <div className="grid gap-4 lg:grid-cols-2">
           {/* Recent Runs */}
-          <section className="flex flex-col rounded-xl border border-slate-200 bg-white shadow-2xs">
-            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+          <section className="flex flex-col rounded-xl border border-sand-300 bg-white shadow-2xs">
+            <div className="flex items-center justify-between border-b border-sand-200 px-5 py-3.5">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">Recent Test Runs</h2>
-                <p className="text-[11px] text-slate-500">Latest 5 execution runs</p>
+                <h2 className="text-sm font-semibold text-sand-900">Recent Test Runs</h2>
+                <p className="text-[11px] text-sand-700">Latest 5 execution runs</p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigateTab('runs')}
-                className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800"
+                className="inline-flex items-center gap-1 text-xs font-medium text-sage-600 hover:text-sage-800"
               >
                 <span>All runs</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -283,14 +283,14 @@ export function ProjectDashboardView({
 
             {dashboard.recentRuns.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center px-5 py-10 text-center">
-                <PlayCircle className="mb-2 h-6 w-6 text-slate-300" />
-                <p className="text-xs font-medium text-slate-700">No test runs yet</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <PlayCircle className="mb-2 h-6 w-6 text-sand-500" />
+                <p className="text-xs font-medium text-sand-800">No test runs yet</p>
+                <p className="mt-0.5 text-[11px] text-sand-700">
                   Create a test run to start tracking execution pass rates.
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-sand-200">
                 {dashboard.recentRuns.map((run) => {
                   const statusMeta = RUN_STATUS_META[run.status];
                   return (
@@ -298,22 +298,22 @@ export function ProjectDashboardView({
                       key={run.id}
                       type="button"
                       onClick={() => onSelectRun(run.id)}
-                      className="block w-full px-5 py-3.5 text-left transition-colors hover:bg-slate-50"
+                      className="block w-full px-5 py-3.5 text-left transition-colors hover:bg-sand-150"
                     >
                       <div className="mb-2 flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="truncate text-xs font-semibold text-slate-900">
+                            <span className="truncate text-xs font-semibold text-sand-900">
                               {run.name}
                             </span>
                             {run.environment && (
-                              <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600">
+                              <span className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 text-[10px] font-medium text-sand-700">
                                 {run.environment}
                               </span>
                             )}
                           </div>
-                          <p className="mt-0.5 text-[11px] text-slate-500">
-                            Created by {run.createdByName} • {formatRunDateTime(run.createdAt)}
+                          <p className="mt-0.5 text-[11px] text-sand-700">
+                            Created by {run.createdByName} â€¢ {formatRunDateTime(run.createdAt)}
                           </p>
                         </div>
                         <span
@@ -341,27 +341,27 @@ export function ProjectDashboardView({
           </section>
 
           {/* Recent Activity */}
-          <section className="flex flex-col rounded-xl border border-slate-200 bg-white shadow-2xs">
-            <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
+          <section className="flex flex-col rounded-xl border border-sand-300 bg-white shadow-2xs">
+            <div className="flex items-center justify-between border-b border-sand-200 px-5 py-3.5">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">Recent Activity</h2>
-                <p className="text-[11px] text-slate-500">
+                <h2 className="text-sm font-semibold text-sand-900">Recent Activity</h2>
+                <p className="text-[11px] text-sand-700">
                   Latest test executions and repository updates
                 </p>
               </div>
-              <Activity className="h-4 w-4 text-slate-400" />
+              <Activity className="h-4 w-4 text-sand-600" />
             </div>
 
             {dashboard.recentActivity.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center px-5 py-10 text-center">
-                <Activity className="mb-2 h-6 w-6 text-slate-300" />
-                <p className="text-xs font-medium text-slate-700">No recent activity</p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <Activity className="mb-2 h-6 w-6 text-sand-500" />
+                <p className="text-xs font-medium text-sand-800">No recent activity</p>
+                <p className="mt-0.5 text-[11px] text-sand-700">
                   Case edits and test run executions will appear here.
                 </p>
               </div>
             ) : (
-              <ul className="divide-y divide-slate-100">
+              <ul className="divide-y divide-sand-200">
                 {dashboard.recentActivity.map((item, idx) => {
                   const isExecution = item.kind === 'TestRunExecution';
                   const statusMeta = item.status
@@ -377,7 +377,7 @@ export function ProjectDashboardView({
                         className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ring-1 ${
                           isExecution
                             ? 'bg-emerald-50 text-emerald-600 ring-emerald-200/80'
-                            : 'bg-indigo-50 text-indigo-600 ring-indigo-200/80'
+                            : 'bg-sage-50 text-sage-600 ring-sage-200/80'
                         }`}
                       >
                         {isExecution ? (
@@ -389,7 +389,7 @@ export function ProjectDashboardView({
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700">
+                          <span className="rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-sand-800">
                             {item.referenceKey}
                           </span>
                           {statusMeta && (
@@ -399,20 +399,20 @@ export function ProjectDashboardView({
                               {statusMeta.label}
                             </span>
                           )}
-                          <span className="truncate font-medium text-slate-900">
+                          <span className="truncate font-medium text-sand-900">
                             {item.title}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[11px] text-slate-600">{item.summary}</p>
-                        <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                        <p className="mt-0.5 text-[11px] text-sand-700">{item.summary}</p>
+                        <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-sand-600">
                           <span>
-                            {item.actorName} • {formatRunDateTime(item.timestamp)}
+                            {item.actorName} â€¢ {formatRunDateTime(item.timestamp)}
                           </span>
                           {isExecution ? (
                             <button
                               type="button"
                               onClick={() => onSelectRun(item.entityId)}
-                              className="font-medium text-indigo-600 hover:underline"
+                              className="font-medium text-sage-600 hover:underline"
                             >
                               Open run
                             </button>
@@ -420,7 +420,7 @@ export function ProjectDashboardView({
                             <button
                               type="button"
                               onClick={() => onNavigateTab('repository')}
-                              className="font-medium text-indigo-600 hover:underline"
+                              className="font-medium text-sage-600 hover:underline"
                             >
                               Repository
                             </button>
@@ -453,19 +453,19 @@ function KpiCard({
   subtitle: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs">
+    <div className="rounded-xl border border-sand-300/90 bg-white p-4 shadow-xs transition-all hover:border-sand-350 hover:shadow-sm">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-medium text-slate-500">{label}</span>
+        <span className="text-[11px] font-semibold tracking-wide text-sand-700 uppercase">{label}</span>
         <div
-          className={`flex h-8 w-8 items-center justify-center rounded-lg ring-1 ${iconClass}`}
+          className={`flex h-8 w-8 items-center justify-center rounded-lg ring-1 ring-inset ${iconClass}`}
         >
           <Icon className="h-4 w-4" />
         </div>
       </div>
-      <div className="mt-2 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
+      <div className="mt-2.5 text-2xl font-bold tracking-tight text-sand-900 tabular-nums">
         {value}
       </div>
-      <p className="mt-1 text-[11px] text-slate-500">{subtitle}</p>
+      <p className="mt-1 text-[11px] text-sand-700">{subtitle}</p>
     </div>
   );
 }
@@ -484,21 +484,21 @@ function BreakdownCard({
   getBarClass: (key: string) => string;
 }) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-2xs">
-      <h2 className="mb-3.5 text-sm font-semibold text-slate-900">{title}</h2>
+    <section className="rounded-xl border border-sand-300 bg-white p-5 shadow-2xs">
+      <h2 className="mb-3.5 text-sm font-semibold text-sand-900">{title}</h2>
       <div className="space-y-2.5">
         {items.map((entry) => {
           const pct = total > 0 ? Math.round((entry.count / total) * 1000) / 10 : 0;
           return (
             <div key={entry.key}>
               <div className="mb-1 flex items-center justify-between text-xs">
-                <span className="font-medium text-slate-700">{getLabel(entry.key)}</span>
-                <span className="text-[11px] text-slate-500 tabular-nums">
-                  <strong className="font-semibold text-slate-800">{entry.count}</strong> ({pct}
+                <span className="font-medium text-sand-800">{getLabel(entry.key)}</span>
+                <span className="text-[11px] text-sand-700 tabular-nums">
+                  <strong className="font-semibold text-sand-900">{entry.count}</strong> ({pct}
                   %)
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-sand-200">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${getBarClass(entry.key)}`}
                   style={{ width: `${pct}%` }}

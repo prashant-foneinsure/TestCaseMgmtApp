@@ -53,7 +53,7 @@ export function DeleteWorkItemModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-olive-950/50 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="delete-work-item-title"
@@ -63,11 +63,11 @@ export function DeleteWorkItemModal({
         }
       }}
     >
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-3.5">
+      <div className="w-full max-w-md rounded-xl border border-sand-300 bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-sand-300 px-5 py-3.5">
           <div className="flex items-center gap-2 text-red-600">
             <AlertTriangle className="h-4 w-4" />
-            <h2 id="delete-work-item-title" className="text-sm font-semibold text-slate-900">
+            <h2 id="delete-work-item-title" className="text-sm font-semibold text-sand-900">
               Delete Work Item
             </h2>
           </div>
@@ -75,7 +75,7 @@ export function DeleteWorkItemModal({
             type="button"
             disabled={isDeleting}
             onClick={onClose}
-            className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 disabled:opacity-50"
+            className="rounded-md p-1 text-sand-600 hover:bg-sand-200 hover:text-sand-700 disabled:opacity-50"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -93,25 +93,25 @@ export function DeleteWorkItemModal({
             </div>
           )}
 
-          <p className="text-xs leading-relaxed text-slate-700">
+          <p className="text-xs leading-relaxed text-sand-800">
             Are you sure you want to delete{' '}
-            <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-800">
+            <span className="rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-900">
               {workItem.workItemKey}
             </span>{' '}
-            <span className="font-semibold text-slate-900">{workItem.title}</span>?
+            <span className="font-semibold text-sand-900">{workItem.title}</span>?
           </p>
 
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-sand-700">
             This work item will be soft-deleted. Any direct child work items will remain active
             with their parent cleared.
           </p>
 
-          <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex items-center justify-end gap-2 border-t border-sand-200 pt-3">
             <button
               type="button"
               disabled={isDeleting}
               onClick={onClose}
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:opacity-50"
             >
               Cancel
             </button>

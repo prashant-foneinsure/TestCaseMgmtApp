@@ -1,4 +1,4 @@
-﻿import { AlertCircle, KeyRound, LogOut } from 'lucide-react';
+import { AlertCircle, KeyRound, LogOut } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { ApiError } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
@@ -52,23 +52,23 @@ export function ChangePasswordModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-olive-950/60 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="force-password-title"
     >
-      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white shadow-xl">
-        <div className="border-b border-slate-200 px-6 py-4">
+      <div className="w-full max-w-md rounded-xl border border-sand-300 bg-white shadow-xl">
+        <div className="border-b border-sand-300 px-6 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600 ring-1 ring-amber-200">
               <KeyRound className="h-5 w-5" />
             </div>
             <div>
-              <h2 id="force-password-title" className="text-base font-semibold text-slate-900">
+              <h2 id="force-password-title" className="text-base font-semibold text-sand-900">
                 Password Change Required
               </h2>
-              <p className="text-xs text-slate-500">
-                Signed in as <span className="font-medium text-slate-700">{user?.username ?? user?.email}</span>
+              <p className="text-xs text-sand-700">
+                Signed in as <span className="font-medium text-sand-800">{user?.username ?? user?.email}</span>
               </p>
             </div>
           </div>
@@ -87,7 +87,7 @@ export function ChangePasswordModal() {
           )}
 
           <div>
-            <label htmlFor="cp-current" className="mb-1.5 block text-xs font-medium text-slate-700">
+            <label htmlFor="cp-current" className="mb-1.5 block text-xs font-medium text-sand-800">
               Current Password
             </label>
             <input
@@ -98,14 +98,14 @@ export function ChangePasswordModal() {
               required
               value={currentPassword}
               onChange={(e) => setCurrentPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-sand-350 px-3 py-2 text-sm text-sand-900 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 focus:outline-none"
               placeholder="Enter temporary or current password"
             />
           </div>
 
           <div>
-            <label htmlFor="cp-new" className="mb-1.5 block text-xs font-medium text-slate-700">
-              New Password <span className="font-normal text-slate-400">(min 8 characters)</span>
+            <label htmlFor="cp-new" className="mb-1.5 block text-xs font-medium text-sand-800">
+              New Password <span className="font-normal text-sand-600">(min 8 characters)</span>
             </label>
             <input
               id="cp-new"
@@ -116,13 +116,13 @@ export function ChangePasswordModal() {
               maxLength={128}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-sand-350 px-3 py-2 text-sm text-sand-900 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 focus:outline-none"
               placeholder="Enter new password"
             />
           </div>
 
           <div>
-            <label htmlFor="cp-confirm" className="mb-1.5 block text-xs font-medium text-slate-700">
+            <label htmlFor="cp-confirm" className="mb-1.5 block text-xs font-medium text-sand-800">
               Confirm New Password
             </label>
             <input
@@ -132,16 +132,16 @@ export function ChangePasswordModal() {
               required
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none"
+              className="w-full rounded-lg border border-sand-350 px-3 py-2 text-sm text-sand-900 focus:border-sage-500 focus:ring-2 focus:ring-sage-500/20 focus:outline-none"
               placeholder="Re-enter new password"
             />
           </div>
 
-          <div className="flex items-center justify-between border-t border-slate-100 pt-4">
+          <div className="flex items-center justify-between border-t border-sand-200 pt-4">
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-sand-700 hover:bg-sand-200 hover:text-sand-900"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign out
@@ -149,7 +149,7 @@ export function ChangePasswordModal() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center rounded-lg bg-sage-600 px-4 py-2 text-sm font-medium text-white shadow-xs hover:bg-sage-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? 'Updating...' : 'Update Password & Continue'}
             </button>

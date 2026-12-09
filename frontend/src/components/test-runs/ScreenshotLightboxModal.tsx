@@ -62,7 +62,7 @@ export function ScreenshotLightboxModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex flex-col bg-slate-950/85 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex flex-col bg-olive-950/85 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={`Screenshot preview: ${attachment.originalFileName}`}
@@ -70,16 +70,16 @@ export function ScreenshotLightboxModal({
     >
       {/* Top Bar */}
       <div
-        className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-t-xl border border-slate-800 bg-slate-900 px-4 py-3 text-white"
+        className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-t-xl border border-olive-800 bg-olive-950 px-4 py-3 text-white"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="min-w-0">
           <div className="truncate text-xs font-semibold text-white">
             {attachment.originalFileName}
           </div>
-          <div className="text-[11px] text-slate-400">
+          <div className="text-[11px] text-sand-600">
             {formatBytes(attachment.sizeBytes)}
-            {attachment.uploadedByName && <> • Uploaded by {attachment.uploadedByName}</>}
+            {attachment.uploadedByName && <> â€¢ Uploaded by {attachment.uploadedByName}</>}
             {attachment.uploadedAt && <> on {formatRunDateTime(attachment.uploadedAt)}</>}
           </div>
         </div>
@@ -89,7 +89,7 @@ export function ScreenshotLightboxModal({
             type="button"
             disabled={isDownloading}
             onClick={() => void handleDownload()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-100 hover:bg-slate-700 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-olive-800 bg-olive-900 px-3 py-1.5 text-xs font-medium text-sand-100 hover:bg-olive-850 disabled:opacity-60"
           >
             {isDownloading ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -114,7 +114,7 @@ export function ScreenshotLightboxModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-800 hover:text-white"
+            className="rounded-lg p-1.5 text-sand-500 hover:bg-olive-900 hover:text-white"
             aria-label="Close preview"
           >
             <X className="h-4 w-4" />
@@ -124,7 +124,7 @@ export function ScreenshotLightboxModal({
 
       {/* Image Container */}
       <div
-        className="mx-auto flex flex-1 w-full max-w-6xl items-center justify-center overflow-auto rounded-b-xl border-x border-b border-slate-800 bg-slate-900/70 p-4"
+        className="mx-auto flex flex-1 w-full max-w-6xl items-center justify-center overflow-auto rounded-b-xl border-x border-b border-olive-800 bg-olive-950/70 p-4"
         onClick={(e) => e.stopPropagation()}
       >
         <AuthenticatedAttachmentImage

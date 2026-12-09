@@ -70,10 +70,10 @@ interface BugRowData {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs text-slate-900 outline-none placeholder:text-slate-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50 disabled:text-slate-600';
+  'w-full rounded-lg border border-sand-300 bg-white px-3 py-2 text-xs text-sand-900 outline-none placeholder:text-sand-600 focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150 disabled:text-sand-700';
 
 const selectClass =
-  'w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-50';
+  'w-full rounded-lg border border-sand-300 bg-white px-2.5 py-2 text-xs text-sand-900 outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-100 disabled:bg-sand-150';
 
 /**
  * One-click fail-to-bug modal: shows duplicate bug suggestions, lets the user search/link any
@@ -194,12 +194,12 @@ export function CreateOrLinkBugModal({
     const seen = new Set(activeMembers.map((m) => m.userId));
     const options = activeMembers.map((m) => ({
       userId: m.userId,
-      label: `${m.fullName} (${m.role})${m.userId === currentUser?.id ? ' — You' : ''}`,
+      label: `${m.fullName} (${m.role})${m.userId === currentUser?.id ? ' â€” You' : ''}`,
     }));
     if (currentUser && currentUser.systemRole === 'Admin' && !seen.has(currentUser.id)) {
       options.push({
         userId: currentUser.id,
-        label: `${currentUser.fullName} (System Admin — You)`,
+        label: `${currentUser.fullName} (System Admin â€” You)`,
       });
     }
     return options;
@@ -265,7 +265,7 @@ export function CreateOrLinkBugModal({
       <div
         key={row.id}
         className={`flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 ${
-          isDone ? 'bg-slate-50/60' : 'bg-white'
+          isDone ? 'bg-sand-150/60' : 'bg-white'
         }`}
       >
         <div className={`min-w-0 flex-1 space-y-1 ${isDone ? 'opacity-70' : ''}`}>
@@ -274,16 +274,16 @@ export function CreateOrLinkBugModal({
             <button
               type="button"
               onClick={() => onOpenWorkItem(row.id)}
-              className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700"
+              className="shrink-0 rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800 hover:bg-sage-50 hover:text-sage-700"
               title="Inspect bug"
             >
               {row.workItemKey}
             </button>
-            <span className="truncate text-xs font-medium text-slate-800" title={row.title}>
+            <span className="truncate text-xs font-medium text-sand-900" title={row.title}>
               {row.title}
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-slate-500">
+          <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-sand-700">
             <span className={`rounded-full px-2 py-0.5 font-medium ${statusMeta.badgeClass}`}>
               {statusMeta.label}
             </span>
@@ -296,20 +296,20 @@ export function CreateOrLinkBugModal({
               </span>
             )}
             {row.isLinkedToTestCase && (
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-indigo-50 px-2 py-0.5 font-medium text-indigo-700 ring-1 ring-indigo-200">
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-sage-50 px-2 py-0.5 font-medium text-sage-700 ring-1 ring-sage-200">
                 <Link2 className="h-2.5 w-2.5" />
                 Linked to test case
               </span>
             )}
             <span>{row.assigneeName ? `Assignee: ${row.assigneeName}` : 'Unassigned'}</span>
-            <span>• Updated {formatWorkItemDateTime(row.updatedAt)}</span>
+            <span>â€¢ Updated {formatWorkItemDateTime(row.updatedAt)}</span>
           </div>
         </div>
         <button
           type="button"
           disabled={isBusy}
           onClick={() => void handleLink(row.id)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-sage-200 bg-sage-50 px-3 py-1.5 text-[11px] font-semibold text-sage-700 hover:bg-sage-100 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLinking ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -324,7 +324,7 @@ export function CreateOrLinkBugModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-olive-950/40 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-label={`Log bug for ${item.caseKeySnapshot}`}
@@ -334,25 +334,25 @@ export function CreateOrLinkBugModal({
         }
       }}
     >
-      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl">
+      <div className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-sand-300 bg-white shadow-2xl">
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-3.5">
+        <div className="flex items-start justify-between gap-3 border-b border-sand-300 px-5 py-3.5">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-md bg-rose-50 px-2 py-0.5 text-[11px] font-semibold text-rose-700 ring-1 ring-rose-200">
                 <Bug className="h-3 w-3" />
                 Log Bug
               </span>
-              <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+              <span className="rounded bg-sand-200 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-sand-800">
                 {item.caseKeySnapshot}
               </span>
-              <h2 className="truncate text-sm font-semibold text-slate-900">{item.titleSnapshot}</h2>
+              <h2 className="truncate text-sm font-semibold text-sand-900">{item.titleSnapshot}</h2>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-sand-700">
               <span>Run: {run.name}</span>
               {run.environment && (
-                <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-0.5 font-medium text-slate-700">
-                  <Server className="h-3 w-3 text-slate-500" />
+                <span className="inline-flex items-center gap-1 rounded-md bg-sand-200 px-1.5 py-0.5 font-medium text-sand-800">
+                  <Server className="h-3 w-3 text-sand-700" />
                   {run.environment}
                 </span>
               )}
@@ -362,7 +362,7 @@ export function CreateOrLinkBugModal({
             type="button"
             onClick={onClose}
             disabled={isBusy}
-            className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+            className="rounded-md p-1.5 text-sand-600 hover:bg-sand-200 hover:text-sand-800 disabled:opacity-50"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
@@ -374,27 +374,27 @@ export function CreateOrLinkBugModal({
           <div className="flex flex-col items-center gap-3 px-6 py-10 text-center">
             <CheckCircle2 className="h-10 w-10 text-emerald-600" />
             <div>
-              <div className="text-sm font-semibold text-slate-900">
+              <div className="text-sm font-semibold text-sand-900">
                 Bug{' '}
-                <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono">
+                <span className="rounded bg-sand-200 px-1.5 py-0.5 font-mono">
                   {createdBug.workItemKey}
                 </span>{' '}
                 created and linked
               </div>
-              <p className="mt-1 text-xs text-slate-500">{createdBug.title}</p>
+              <p className="mt-1 text-xs text-sand-700">{createdBug.title}</p>
             </div>
             <div className="mt-2 flex items-center gap-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                className="rounded-lg border border-sand-300 bg-white px-4 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150"
               >
                 Done
               </button>
               <button
                 type="button"
                 onClick={() => onOpenWorkItem(createdBug.id)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-sage-600 px-4 py-1.5 text-xs font-medium text-white shadow-xs hover:bg-sage-700"
               >
                 <ArrowUpRight className="h-3.5 w-3.5" />
                 <span>Open Bug</span>
@@ -416,8 +416,8 @@ export function CreateOrLinkBugModal({
 
               {/* A. Duplicate Suggestions */}
               {isLoadingSuggestions ? (
-                <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-500">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-600" />
+                <div className="flex items-center gap-2 rounded-lg border border-sand-300 bg-sand-150 px-3 py-2.5 text-xs text-sand-700">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-sage-600" />
                   <span>Checking for existing bugs on this test case...</span>
                 </div>
               ) : suggestionsError ? (
@@ -431,7 +431,7 @@ export function CreateOrLinkBugModal({
                     <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
                     <div>
                       <div className="font-semibold">
-                        Possible duplicates — {suggestions.length} existing{' '}
+                        Possible duplicates â€” {suggestions.length} existing{' '}
                         {suggestions.length === 1 ? 'bug matches' : 'bugs match'} this test case
                       </div>
                       <p className="mt-0.5 text-[11px] text-amber-800">
@@ -439,7 +439,7 @@ export function CreateOrLinkBugModal({
                       </p>
                     </div>
                   </div>
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-sand-200">
                     {suggestions.map((s) =>
                       renderBugRow({
                         id: s.id,
@@ -458,24 +458,24 @@ export function CreateOrLinkBugModal({
               ) : null}
 
               {/* B. Search Other Bugs */}
-              <section className="rounded-xl border border-slate-200">
+              <section className="rounded-xl border border-sand-300">
                 <button
                   type="button"
                   onClick={() => setIsSearchOpen((v) => !v)}
-                  className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-sand-800 hover:bg-sand-150"
                 >
                   {isSearchOpen ? (
-                    <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                    <ChevronDown className="h-3.5 w-3.5 text-sand-600" />
                   ) : (
-                    <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                    <ChevronRight className="h-3.5 w-3.5 text-sand-600" />
                   )}
-                  <Search className="h-3.5 w-3.5 text-slate-500" />
+                  <Search className="h-3.5 w-3.5 text-sand-700" />
                   <span>Search other bugs in this project</span>
                 </button>
                 {isSearchOpen && (
-                  <div className="space-y-2 border-t border-slate-200 p-3">
+                  <div className="space-y-2 border-t border-sand-300 p-3">
                     <div className="relative">
-                      <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                      <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-sand-600" />
                       <input
                         type="text"
                         autoFocus
@@ -488,14 +488,14 @@ export function CreateOrLinkBugModal({
                     {searchError ? (
                       <div className="text-xs text-red-600">{searchError}</div>
                     ) : isSearching ? (
-                      <div className="flex items-center gap-2 px-1 py-2 text-xs text-slate-500">
-                        <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-600" />
+                      <div className="flex items-center gap-2 px-1 py-2 text-xs text-sand-700">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-sage-600" />
                         <span>Searching...</span>
                       </div>
                     ) : filteredSearchResults.length === 0 ? (
-                      <div className="px-1 py-2 text-xs text-slate-500">No other bugs found.</div>
+                      <div className="px-1 py-2 text-xs text-sand-700">No other bugs found.</div>
                     ) : (
-                      <div className="max-h-64 divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200">
+                      <div className="max-h-64 divide-y divide-sand-200 overflow-y-auto rounded-lg border border-sand-300">
                         {filteredSearchResults.map((r) =>
                           renderBugRow({
                             id: r.id,
@@ -514,25 +514,25 @@ export function CreateOrLinkBugModal({
               </section>
 
               {/* C. Create New Bug */}
-              <section className="rounded-xl border border-slate-200">
+              <section className="rounded-xl border border-sand-300">
                 <button
                   type="button"
                   onClick={() => setIsCreateOpen((v) => !v)}
-                  className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                  className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-xs font-semibold text-sand-800 hover:bg-sand-150"
                 >
                   {isCreateOpen ? (
-                    <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+                    <ChevronDown className="h-3.5 w-3.5 text-sand-600" />
                   ) : (
-                    <ChevronRight className="h-3.5 w-3.5 text-slate-400" />
+                    <ChevronRight className="h-3.5 w-3.5 text-sand-600" />
                   )}
-                  <Plus className="h-3.5 w-3.5 text-slate-500" />
+                  <Plus className="h-3.5 w-3.5 text-sand-700" />
                   <span>Create new bug</span>
                 </button>
 
                 {isCreateOpen && (
-                  <div className="space-y-3 border-t border-slate-200 p-3.5">
+                  <div className="space-y-3 border-t border-sand-300 p-3.5">
                     <div>
-                      <label htmlFor="bug-title" className="mb-1 block text-xs font-medium text-slate-700">
+                      <label htmlFor="bug-title" className="mb-1 block text-xs font-medium text-sand-800">
                         Title <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -548,7 +548,7 @@ export function CreateOrLinkBugModal({
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                       <div>
-                        <label htmlFor="bug-priority" className="mb-1 block text-xs font-medium text-slate-700">
+                        <label htmlFor="bug-priority" className="mb-1 block text-xs font-medium text-sand-800">
                           Priority
                         </label>
                         <select
@@ -566,7 +566,7 @@ export function CreateOrLinkBugModal({
                       </div>
 
                       <div>
-                        <label htmlFor="bug-assignee" className="mb-1 block text-xs font-medium text-slate-700">
+                        <label htmlFor="bug-assignee" className="mb-1 block text-xs font-medium text-sand-800">
                           Assignee
                         </label>
                         <select
@@ -587,7 +587,7 @@ export function CreateOrLinkBugModal({
                       </div>
 
                       <div>
-                        <label htmlFor="bug-parent" className="mb-1 block text-xs font-medium text-slate-700">
+                        <label htmlFor="bug-parent" className="mb-1 block text-xs font-medium text-sand-800">
                           Parent (optional)
                         </label>
                         <select
@@ -599,7 +599,7 @@ export function CreateOrLinkBugModal({
                           <option value="">No Parent</option>
                           {parentOptions.map((opt) => (
                             <option key={opt.id} value={opt.id}>
-                              {`${opt.workItemKey} — ${opt.title} (${opt.type})`}
+                              {`${opt.workItemKey} â€” ${opt.title} (${opt.type})`}
                             </option>
                           ))}
                         </select>
@@ -607,7 +607,7 @@ export function CreateOrLinkBugModal({
                     </div>
 
                     <div>
-                      <label htmlFor="bug-description" className="mb-1 block text-xs font-medium text-slate-700">
+                      <label htmlFor="bug-description" className="mb-1 block text-xs font-medium text-sand-800">
                         Description
                       </label>
                       <textarea
@@ -622,7 +622,7 @@ export function CreateOrLinkBugModal({
 
                     <label
                       className={`flex items-start gap-2 text-xs ${
-                        item.testCaseId === null ? 'cursor-not-allowed text-slate-400' : 'text-slate-700'
+                        item.testCaseId === null ? 'cursor-not-allowed text-sand-600' : 'text-sand-800'
                       }`}
                     >
                       <input
@@ -630,12 +630,12 @@ export function CreateOrLinkBugModal({
                         disabled={item.testCaseId === null}
                         checked={item.testCaseId !== null && linkToTestCase}
                         onChange={(e) => setLinkToTestCase(e.target.checked)}
-                        className="mt-0.5 h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                        className="mt-0.5 h-3.5 w-3.5 rounded border-sand-350 text-sage-600 focus:ring-sage-500"
                       />
                       <span>
                         Also link bug to test case ({item.caseKeySnapshot})
                         {item.testCaseId === null && (
-                          <span className="block text-[11px] text-slate-400">
+                          <span className="block text-[11px] text-sand-600">
                             The source test case no longer exists in the repository.
                           </span>
                         )}
@@ -647,12 +647,12 @@ export function CreateOrLinkBugModal({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-2 border-t border-slate-200 bg-slate-50/70 px-5 py-3">
+            <div className="flex items-center justify-end gap-2 border-t border-sand-300 bg-sand-150/70 px-5 py-3">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={isBusy}
-                className="rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-60"
+                className="rounded-lg border border-sand-300 bg-white px-3.5 py-1.5 text-xs font-medium text-sand-800 hover:bg-sand-150 disabled:opacity-60"
               >
                 Cancel
               </button>

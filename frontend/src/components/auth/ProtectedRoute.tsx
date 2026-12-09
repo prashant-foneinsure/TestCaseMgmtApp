@@ -9,9 +9,9 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
 
   if (isInitializing) {
     return (
-      <div className="flex h-screen items-center justify-center bg-slate-50">
-        <div className="flex items-center gap-2.5 text-sm font-medium text-slate-600">
-          <Loader2 className="h-5 w-5 animate-spin text-indigo-600" />
+      <div className="flex h-screen items-center justify-center bg-sand-150">
+        <div className="flex items-center gap-2.5 text-sm font-medium text-sand-700">
+          <Loader2 className="h-5 w-5 animate-spin text-sage-600" />
           <span>Verifying session...</span>
         </div>
       </div>
@@ -24,7 +24,7 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
 
   if (mustChangePassword) {
     return (
-      <div className="min-h-screen bg-slate-100">
+      <div className="min-h-screen bg-sand-200">
         <ChangePasswordModal />
       </div>
     );

@@ -70,10 +70,10 @@ export function ModuleTreeItem({
     <div>
       <div
         style={{ paddingLeft: `${depth * 14 + 8}px` }}
-        className={`group relative flex items-center justify-between rounded-md py-1 pr-1.5 text-xs transition-colors ${
+        className={`group relative flex items-center justify-between rounded-lg py-1 pr-1.5 text-xs transition-colors ${
           isSelected
-            ? 'bg-indigo-50 font-medium text-indigo-900'
-            : 'text-slate-700 hover:bg-slate-100'
+            ? 'bg-sage-100 font-medium text-sage-800 ring-1 ring-inset ring-sage-200'
+            : 'text-sand-800 hover:bg-sand-300/60'
         }`}
       >
         <div className="flex min-w-0 flex-1 items-center gap-1">
@@ -84,7 +84,7 @@ export function ModuleTreeItem({
                 e.stopPropagation();
                 onToggleExpand(node.id);
               }}
-              className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+              className="flex h-5 w-5 shrink-0 items-center justify-center rounded text-sand-600 hover:bg-sand-300/70 hover:text-sand-900"
               aria-label={isExpanded ? `Collapse ${node.name}` : `Expand ${node.name}`}
             >
               {isExpanded ? (
@@ -106,13 +106,13 @@ export function ModuleTreeItem({
             {hasChildren && isExpanded ? (
               <FolderOpen
                 className={`h-3.5 w-3.5 shrink-0 ${
-                  isSelected ? 'text-indigo-600' : 'text-slate-400'
+                  isSelected ? 'text-sage-700' : 'text-sand-600'
                 }`}
               />
             ) : (
               <Folder
                 className={`h-3.5 w-3.5 shrink-0 ${
-                  isSelected ? 'text-indigo-600' : 'text-slate-400'
+                  isSelected ? 'text-sage-700' : 'text-sand-600'
                 }`}
               />
             )}
@@ -135,7 +135,7 @@ export function ModuleTreeItem({
                 }}
                 title="Add Sub-module"
                 aria-label={`Add sub-module under ${node.name}`}
-                className="flex h-5 w-5 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-indigo-700"
+                className="flex h-5 w-5 items-center justify-center rounded text-sand-700 hover:bg-sand-300/70 hover:text-sage-700"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -150,13 +150,13 @@ export function ModuleTreeItem({
                   title="Module actions"
                   aria-label={`Actions for ${node.name}`}
                   aria-expanded={menuOpen}
-                  className="flex h-5 w-5 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-slate-900"
+                  className="flex h-5 w-5 items-center justify-center rounded text-sand-700 hover:bg-sand-300/70 hover:text-sand-900"
                 >
                   <MoreHorizontal className="h-3.5 w-3.5" />
                 </button>
 
                 {menuOpen && (
-                  <div className="absolute right-0 z-30 mt-1 w-44 rounded-lg border border-slate-200 bg-white py-1 shadow-lg">
+                  <div className="absolute right-0 z-30 mt-1 w-44 rounded-lg border border-sand-300 bg-sand-50 py-1 shadow-lg">
                     <button
                       type="button"
                       onClick={(e) => {
@@ -164,9 +164,9 @@ export function ModuleTreeItem({
                         setMenuOpen(false);
                         onRename(node);
                       }}
-                      className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50"
+                      className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-sand-800 hover:bg-sand-100"
                     >
-                      <Pencil className="h-3.5 w-3.5 text-slate-400" />
+                      <Pencil className="h-3.5 w-3.5 text-sand-600" />
                       <span>Rename</span>
                     </button>
                     <button
@@ -176,9 +176,9 @@ export function ModuleTreeItem({
                         setMenuOpen(false);
                         onAddSubmodule(node);
                       }}
-                      className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50"
+                      className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-sand-800 hover:bg-sand-100"
                     >
-                      <Plus className="h-3.5 w-3.5 text-slate-400" />
+                      <Plus className="h-3.5 w-3.5 text-sand-600" />
                       <span>Add Sub-module</span>
                     </button>
                     <button
@@ -188,12 +188,12 @@ export function ModuleTreeItem({
                         setMenuOpen(false);
                         onMove(node);
                       }}
-                      className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-slate-700 hover:bg-slate-50"
+                      className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-sand-800 hover:bg-sand-100"
                     >
-                      <ArrowRightLeft className="h-3.5 w-3.5 text-slate-400" />
+                      <ArrowRightLeft className="h-3.5 w-3.5 text-sand-600" />
                       <span>Move</span>
                     </button>
-                    <div className="my-1 border-t border-slate-100" />
+                    <div className="my-1 border-t border-sand-200" />
                     <button
                       type="button"
                       onClick={(e) => {
@@ -201,7 +201,7 @@ export function ModuleTreeItem({
                         setMenuOpen(false);
                         onDelete(node);
                       }}
-                      className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-red-600 hover:bg-red-50"
+                      className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-xs text-terracotta-700 hover:bg-terracotta-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Delete</span>
@@ -215,8 +215,8 @@ export function ModuleTreeItem({
           <span
             className={`ml-0.5 inline-flex min-w-5 items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-medium ${
               isSelected
-                ? 'bg-indigo-100 text-indigo-700'
-                : 'bg-slate-100 text-slate-500'
+                ? 'bg-sage-200/70 text-sage-800'
+                : 'bg-sand-300/70 text-sand-700'
             }`}
             title={
               node.directCaseCount !== node.caseCount
@@ -230,7 +230,10 @@ export function ModuleTreeItem({
       </div>
 
       {hasChildren && isExpanded && (
-        <div>
+        <div
+          style={{ marginLeft: `${depth * 14 + 17}px` }}
+          className="border-l border-sand-300 pl-0.5"
+        >
           {node.children.map((child) => (
             <ModuleTreeItem
               key={child.id}
