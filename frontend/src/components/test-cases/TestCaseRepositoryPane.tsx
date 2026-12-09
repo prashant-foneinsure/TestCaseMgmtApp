@@ -497,7 +497,7 @@ export function TestCaseRepositoryPane({
   const defaultCreateModuleAvailable = selectedModuleId !== null || flatModules.length > 0;
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden bg-slate-50">
+    <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden bg-slate-50">
       {/* Clickable Breadcrumb & Module Header */}
       <div className="border-b border-slate-200 bg-white px-5 py-3">
         <nav aria-label="Module breadcrumb" className="flex flex-wrap items-center gap-1 text-xs">

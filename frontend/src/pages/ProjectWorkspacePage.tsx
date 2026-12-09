@@ -4,12 +4,14 @@ import {
   Loader2,
 } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ApiError } from '../api/client';
 import { getModuleTreeApi } from '../api/modules';
 import { getProjectByIdApi, getProjectsApi } from '../api/projects';
 import { ProjectDashboardView } from '../components/dashboard/ProjectDashboardView';
-import { TopNavBar, type WorkspaceTab } from '../components/layout/TopNavBar';
+import { PillarPlaceholderView } from '../components/layout/PillarPlaceholderView';
+import { TopNavBar } from '../components/layout/TopNavBar';
+import { WorkspaceRail } from '../components/layout/WorkspaceRail';
 import { DeleteModuleModal } from '../components/modules/DeleteModuleModal';
 import { ModuleFormModal } from '../components/modules/ModuleFormModal';
 import { ModuleTreeSidebar } from '../components/modules/ModuleTreeSidebar';
@@ -25,6 +27,18 @@ import {
   findModuleById,
   getModuleBreadcrumb,
 } from '../utils/moduleTree';
+import {
+  getIssuesSubViewPath,
+  getPillarDefaultPath,
+  getProjectSwitchTargetPath,
+  getRequirementsSubViewPath,
+  getTestingSubViewPath,
+  resolveWorkspaceRoute,
+  type IssuesSubView,
+  type ProductPillar,
+  type RequirementsSubView,
+  type TestingSubView,
+} from '../utils/workspaceNavigation';
 
 type ActiveModal =
   | { kind: 'create-root' }
@@ -34,29 +48,17 @@ type ActiveModal =
   | { kind: 'delete'; module: ModuleTreeNodeDto }
   | null;
 
-const VALID_TABS: WorkspaceTab[] = ['repository', 'runs', 'dashboard', 'trash'];
-
 export function ProjectWorkspacePage() {
-  const { projectId: rawProjectId, tab: rawTab, runId: rawRunId } = useParams<{
-    projectId: string;
-    tab?: string;
-    runId?: string;
-  }>();
+  const { projectId: rawProjectId } = useParams<{ projectId: string }>();
+  const location = useLocation();
   const navigate = useNavigate();
 
   const projectId = Number(rawProjectId);
-  const parsedRunId = rawRunId !== undefined ? Number(rawRunId) : null;
-  const selectedRunId =
-    parsedRunId !== null && Number.isFinite(parsedRunId) && parsedRunId > 0
-      ? parsedRunId
-      : null;
-
-  const activeTab: WorkspaceTab =
-    rawRunId !== undefined
-      ? 'runs'
-      : VALID_TABS.includes(rawTab as WorkspaceTab)
-        ? (rawTab as WorkspaceTab)
-        : 'repository';
+  const routeState = useMemo(
+    () => resolveWorkspaceRoute(location.pathname, location.search),
+    [location.pathname, location.search],
+  );
+  const selectedRunId = routeState.selectedRunId;
 
   const [projects, setProjects] = useState<ProjectDto[]>([]);
   const [project, setProject] = useState<ProjectDto | null>(null);
@@ -74,6 +76,11 @@ export function ProjectWorkspacePage() {
 
   const [sidebarWidth, setSidebarWidth] = useState(300);
   const isResizingRef = useRef(false);
+  const workspaceBodyRef = useRef<HTMLDivElement | null>(null);
+  const moduleTreeScrollStateRef = useRef<{ projectId: number; scrollTop: number }>({
+    projectId: 0,
+    scrollTop: 0,
+  });
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -155,7 +162,8 @@ export function ProjectWorkspacePage() {
   useEffect(() => {
     function handleMouseMove(e: MouseEvent) {
       if (!isResizingRef.current) return;
-      const clamped = Math.min(520, Math.max(240, e.clientX));
+      const containerLeft = workspaceBodyRef.current?.getBoundingClientRect().left ?? 0;
+      const clamped = Math.min(520, Math.max(240, e.clientX - containerLeft));
       setSidebarWidth(clamped);
     }
     function handleMouseUp() {
@@ -191,15 +199,32 @@ export function ProjectWorkspacePage() {
   const canDeleteTestRuns = canDeleteTestCases;
   const canManageTrash = canManageModules;
 
-  function handleTabChange(nextTab: WorkspaceTab) {
-    navigate(`/projects/${projectId}/${nextTab}`);
+  function handlePillarChange(nextPillar: ProductPillar) {
+    navigate(getPillarDefaultPath(projectId, nextPillar));
+  }
+
+  function handleSelectTestingView(nextView: TestingSubView) {
+    navigate(getTestingSubViewPath(projectId, nextView, routeState.runsBaseSegment));
+  }
+
+  function handleSelectRequirementsView(nextView: RequirementsSubView) {
+    navigate(getRequirementsSubViewPath(projectId, nextView));
+  }
+
+  function handleSelectIssuesView(nextView: IssuesSubView) {
+    navigate(getIssuesSubViewPath(projectId, nextView));
+  }
+
+  function handleSelectProject(nextProjectId: number) {
+    navigate(getProjectSwitchTargetPath(nextProjectId, location.pathname, location.search));
   }
 
   function handleSelectRun(nextRunId: number | null) {
+    const base = routeState.runsBaseSegment;
     if (nextRunId === null) {
-      navigate(`/projects/${projectId}/runs`);
+      navigate(`/projects/${projectId}/${base}`);
     } else {
-      navigate(`/projects/${projectId}/runs/${nextRunId}`);
+      navigate(`/projects/${projectId}/${base}/${nextRunId}`);
     }
   }
 
@@ -261,8 +286,9 @@ export function ProjectWorkspacePage() {
       <TopNavBar
         projects={projects}
         currentProject={project}
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
+        activePillar={routeState.pillar}
+        onPillarChange={handlePillarChange}
+        onSelectProject={handleSelectProject}
         onOpenProjectTeam={() => setIsTeamModalOpen(true)}
       />
 
@@ -276,77 +302,108 @@ export function ProjectWorkspacePage() {
         </div>
       )}
 
-      {activeTab === 'repository' && project ? (
-        <div className="flex flex-1 overflow-hidden">
-          <ModuleTreeSidebar
-            tree={tree}
-            isLoading={isLoadingTree}
-            selectedModuleId={selectedModuleId}
-            expandedIds={expandedIds}
-            canManageModules={canManageModules}
-            width={sidebarWidth}
-            onSelect={setSelectedModuleId}
-            onToggleExpand={handleToggleExpand}
-            onExpandAll={handleExpandAll}
-            onCollapseAll={handleCollapseAll}
-            onCreateRoot={() => setActiveModal({ kind: 'create-root' })}
-            onAddSubmodule={(parent) => setActiveModal({ kind: 'create-child', parent })}
-            onRename={(node) => setActiveModal({ kind: 'edit', module: node })}
-            onMove={(node) => setActiveModal({ kind: 'move', module: node })}
-            onDelete={(node) => setActiveModal({ kind: 'delete', module: node })}
+      {project && (
+        <div className="flex min-w-0 flex-1 overflow-hidden">
+          <WorkspaceRail
+            routeState={routeState}
+            onSelectTestingView={handleSelectTestingView}
+            onSelectRequirementsView={handleSelectRequirementsView}
+            onSelectIssuesView={handleSelectIssuesView}
           />
 
-          {/* Resize Handle */}
-          <div
-            role="separator"
-            aria-orientation="vertical"
-            aria-label="Resize module sidebar"
-            onMouseDown={() => {
-              isResizingRef.current = true;
-            }}
-            className="w-1 shrink-0 cursor-col-resize bg-transparent transition-colors hover:bg-indigo-400/50"
-          />
+          <div ref={workspaceBodyRef} className="flex min-w-0 flex-1 overflow-hidden">
+            {routeState.pillar === 'testing' ? (
+              routeState.testingView === 'repository' ? (
+                <>
+                  <ModuleTreeSidebar
+                    key={project.id}
+                    tree={tree}
+                    isLoading={isLoadingTree}
+                    selectedModuleId={selectedModuleId}
+                    expandedIds={expandedIds}
+                    canManageModules={canManageModules}
+                    width={sidebarWidth}
+                    getSavedScrollTop={() =>
+                      moduleTreeScrollStateRef.current.projectId === projectId
+                        ? moduleTreeScrollStateRef.current.scrollTop
+                        : 0
+                    }
+                    onScrollTopChange={(scrollTop) => {
+                      moduleTreeScrollStateRef.current = { projectId, scrollTop };
+                    }}
+                    onSelect={setSelectedModuleId}
+                    onToggleExpand={handleToggleExpand}
+                    onExpandAll={handleExpandAll}
+                    onCollapseAll={handleCollapseAll}
+                    onCreateRoot={() => setActiveModal({ kind: 'create-root' })}
+                    onAddSubmodule={(parent) => setActiveModal({ kind: 'create-child', parent })}
+                    onRename={(node) => setActiveModal({ kind: 'edit', module: node })}
+                    onMove={(node) => setActiveModal({ kind: 'move', module: node })}
+                    onDelete={(node) => setActiveModal({ kind: 'delete', module: node })}
+                  />
 
-          <TestCaseRepositoryPane
-            project={project}
-            tree={tree}
-            treeVersion={treeVersion}
-            breadcrumb={breadcrumb}
-            selectedModule={selectedModule}
-            canManageModules={canManageModules}
-            canEditTestCases={canEditTestCases}
-            canDeleteTestCases={canDeleteTestCases}
-            onSelectModule={setSelectedModuleId}
-            onRefreshTree={() => void loadTree(false)}
-            onShowToast={showToast}
-          />
+                  {/* Resize Handle */}
+                  <div
+                    role="separator"
+                    aria-orientation="vertical"
+                    aria-label="Resize module sidebar"
+                    onMouseDown={() => {
+                      isResizingRef.current = true;
+                    }}
+                    className="w-1 shrink-0 cursor-col-resize bg-transparent transition-colors hover:bg-indigo-400/50"
+                  />
+
+                  <TestCaseRepositoryPane
+                    project={project}
+                    tree={tree}
+                    treeVersion={treeVersion}
+                    breadcrumb={breadcrumb}
+                    selectedModule={selectedModule}
+                    canManageModules={canManageModules}
+                    canEditTestCases={canEditTestCases}
+                    canDeleteTestCases={canDeleteTestCases}
+                    onSelectModule={setSelectedModuleId}
+                    onRefreshTree={() => void loadTree(false)}
+                    onShowToast={showToast}
+                  />
+                </>
+              ) : routeState.testingView === 'runs' ? (
+                <TestRunsWorkspace
+                  project={project}
+                  tree={tree}
+                  selectedRunId={selectedRunId}
+                  canExecuteTestRuns={canExecuteTestRuns}
+                  canDeleteTestRuns={canDeleteTestRuns}
+                  onSelectRun={handleSelectRun}
+                  onShowToast={showToast}
+                />
+              ) : routeState.testingView === 'dashboard' ? (
+                <ProjectDashboardView
+                  project={project}
+                  onNavigateTab={handleSelectTestingView}
+                  onSelectRun={(runId) => handleSelectRun(runId)}
+                />
+              ) : (
+                <ProjectTrashView
+                  project={project}
+                  tree={tree}
+                  canManageTrash={canManageTrash}
+                  onRefreshTree={() => void loadTree(false)}
+                  onRefreshProjects={() => void refreshProjects()}
+                  onShowToast={showToast}
+                />
+              )
+            ) : (
+              <PillarPlaceholderView
+                project={project}
+                routeState={routeState}
+                onOpenRepository={() => handleSelectTestingView('repository')}
+                onSelectIssuesView={handleSelectIssuesView}
+              />
+            )}
+          </div>
         </div>
-      ) : activeTab === 'runs' && project ? (
-        <TestRunsWorkspace
-          project={project}
-          tree={tree}
-          selectedRunId={selectedRunId}
-          canExecuteTestRuns={canExecuteTestRuns}
-          canDeleteTestRuns={canDeleteTestRuns}
-          onSelectRun={handleSelectRun}
-          onShowToast={showToast}
-        />
-      ) : activeTab === 'dashboard' && project ? (
-        <ProjectDashboardView
-          project={project}
-          onNavigateTab={handleTabChange}
-          onSelectRun={(runId) => handleSelectRun(runId)}
-        />
-      ) : project ? (
-        <ProjectTrashView
-          project={project}
-          tree={tree}
-          canManageTrash={canManageTrash}
-          onRefreshTree={() => void loadTree(false)}
-          onRefreshProjects={() => void refreshProjects()}
-          onShowToast={showToast}
-        />
-      ) : null}
+      )}
 
       {activeModal &&
         (activeModal.kind === 'create-root' ||

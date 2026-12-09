@@ -28,7 +28,7 @@ import {
   RUN_ITEM_STATUS_META,
   RUN_STATUS_META,
 } from '../../utils/testRunBadges';
-import type { WorkspaceTab } from '../layout/TopNavBar';
+import type { WorkspaceTab } from '../../utils/workspaceNavigation';
 import { RunProgressBar } from '../test-runs/RunProgressBar';
 
 interface ProjectDashboardViewProps {
@@ -87,7 +87,7 @@ export function ProjectDashboardView({
 
   if (isLoading && !dashboard) {
     return (
-      <div className="flex flex-1 items-center justify-center bg-slate-50 text-xs text-slate-500">
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 text-xs text-slate-500">
         <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
         <span>Loading project metrics...</span>
       </div>
@@ -96,7 +96,7 @@ export function ProjectDashboardView({
 
   if (error && !dashboard) {
     return (
-      <div className="flex flex-1 items-center justify-center bg-slate-50 p-6">
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 p-6">
         <div className="max-w-md rounded-xl border border-red-200 bg-white p-6 text-center shadow-xs">
           <AlertCircle className="mx-auto mb-2 h-6 w-6 text-red-600" />
           <h2 className="text-sm font-semibold text-slate-900">Failed to load dashboard</h2>
@@ -123,7 +123,7 @@ export function ProjectDashboardView({
       : 0;
 
   return (
-    <div className="tcm-scroll flex-1 overflow-y-auto bg-slate-50">
+    <div className="tcm-scroll min-w-0 flex-1 overflow-y-auto bg-slate-50">
       <div className="mx-auto max-w-7xl space-y-5 p-5 sm:p-6">
         {/* Header & Quick Actions */}
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">

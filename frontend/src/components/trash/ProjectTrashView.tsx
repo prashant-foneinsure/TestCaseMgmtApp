@@ -250,7 +250,7 @@ export function ProjectTrashView({
 
   if (!canManageTrash && !isSystemAdmin) {
     return (
-      <div className="flex flex-1 items-center justify-center bg-slate-50 p-6">
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 p-6">
         <div className="max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-2xs">
           <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-200">
             <ShieldAlert className="h-5 w-5" />
@@ -281,7 +281,7 @@ export function ProjectTrashView({
       : 0);
 
   return (
-    <div className="tcm-scroll flex-1 overflow-y-auto bg-slate-50">
+    <div className="tcm-scroll min-w-0 flex-1 overflow-y-auto bg-slate-50">
       <div className="mx-auto max-w-6xl space-y-5 p-5 sm:p-6">
         {/* Header */}
         <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">

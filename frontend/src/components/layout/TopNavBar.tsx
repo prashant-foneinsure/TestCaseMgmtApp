@@ -1,41 +1,40 @@
-﻿import {
+import {
   Check,
   ChevronDown,
+  CircleDot,
+  ClipboardList,
+  FlaskConical,
   FolderGit2,
-  LayoutDashboard,
-  Layers,
   LogOut,
-  PlayCircle,
-  Trash2,
   Users,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import type { ProjectDto } from '../../types/api';
-
-export type WorkspaceTab = 'repository' | 'runs' | 'dashboard' | 'trash';
+import type { ProductPillar } from '../../utils/workspaceNavigation';
 
 interface TopNavBarProps {
   projects?: ProjectDto[];
   currentProject?: ProjectDto | null;
-  activeTab?: WorkspaceTab;
-  onTabChange?: (tab: WorkspaceTab) => void;
+  activePillar?: ProductPillar;
+  onPillarChange?: (pillar: ProductPillar) => void;
+  onSelectProject?: (projectId: number) => void;
   onOpenProjectTeam?: () => void;
 }
 
-const WORKSPACE_TABS: { id: WorkspaceTab; label: string; icon: typeof Layers }[] = [
-  { id: 'repository', label: 'Repository', icon: Layers },
-  { id: 'runs', label: 'Test Runs', icon: PlayCircle },
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'trash', label: 'Trash', icon: Trash2 },
+const PRODUCT_PILLARS: { id: ProductPillar; label: string; icon: typeof FlaskConical }[] = [
+  { id: 'testing', label: 'Testing', icon: FlaskConical },
+  { id: 'requirements', label: 'Requirements', icon: ClipboardList },
+  { id: 'issues', label: 'Issues', icon: CircleDot },
 ];
 
 export function TopNavBar({
   projects,
   currentProject,
-  activeTab = 'repository',
-  onTabChange,
+  activePillar = 'testing',
+  onPillarChange,
+  onSelectProject,
   onOpenProjectTeam,
 }: TopNavBarProps) {
   const { user, logout } = useAuth();
@@ -118,7 +117,11 @@ export function TopNavBar({
                           onClick={() => {
                             setSwitcherOpen(false);
                             if (!isCurrent) {
-                              navigate(`/projects/${proj.id}/repository`);
+                              if (onSelectProject) {
+                                onSelectProject(proj.id);
+                              } else {
+                                navigate(`/projects/${proj.id}/repository`);
+                              }
                             }
                           }}
                           className={`flex w-full items-center justify-between px-3 py-2 text-left text-xs hover:bg-slate-50 ${
@@ -151,16 +154,21 @@ export function TopNavBar({
           </>
         )}
 
-        {currentProject && onTabChange && (
-          <nav className="ml-4 flex items-center gap-1" aria-label="Project sections">
-            {WORKSPACE_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
+        {currentProject && onPillarChange && (
+          <nav className="ml-4 flex items-center gap-1" aria-label="Product pillars">
+            {PRODUCT_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              const isActive = activePillar === pillar.id;
               return (
                 <button
-                  key={tab.id}
+                  key={pillar.id}
                   type="button"
-                  onClick={() => onTabChange(tab.id)}
+                  onClick={() => {
+                    if (!isActive) {
+                      onPillarChange(pillar.id);
+                    }
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                     isActive
                       ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200/80'
@@ -168,7 +176,7 @@ export function TopNavBar({
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
-                  <span>{tab.label}</span>
+                  <span>{pillar.label}</span>
                 </button>
               );
             })}

@@ -1,4 +1,5 @@
 import { ChevronsDownUp, ChevronsUpDown, FolderPlus, Loader2, Plus } from 'lucide-react';
+import { useLayoutEffect, useRef } from 'react';
 import type { ModuleTreeNodeDto } from '../../types/api';
 import { ModuleTreeItem } from './ModuleTreeItem';
 
@@ -9,6 +10,8 @@ interface ModuleTreeSidebarProps {
   expandedIds: Set<number>;
   canManageModules: boolean;
   width: number;
+  getSavedScrollTop?: () => number;
+  onScrollTopChange?: (scrollTop: number) => void;
   onSelect: (id: number | null) => void;
   onToggleExpand: (id: number) => void;
   onExpandAll: () => void;
@@ -27,6 +30,8 @@ export function ModuleTreeSidebar({
   expandedIds,
   canManageModules,
   width,
+  getSavedScrollTop,
+  onScrollTopChange,
   onSelect,
   onToggleExpand,
   onExpandAll,
@@ -37,6 +42,18 @@ export function ModuleTreeSidebar({
   onMove,
   onDelete,
 }: ModuleTreeSidebarProps) {
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+  const hasRestoredScrollRef = useRef(false);
+
+  useLayoutEffect(() => {
+    if (isLoading || hasRestoredScrollRef.current) return;
+    const saved = getSavedScrollTop?.() ?? 0;
+    if (scrollContainerRef.current && saved > 0) {
+      scrollContainerRef.current.scrollTop = saved;
+    }
+    hasRestoredScrollRef.current = true;
+  }, [isLoading, getSavedScrollTop]);
+
   return (
     <aside
       style={{ width }}
@@ -86,7 +103,11 @@ export function ModuleTreeSidebar({
         </div>
       </div>
 
-      <div className="tcm-scroll flex-1 overflow-y-auto p-2">
+      <div
+        ref={scrollContainerRef}
+        onScroll={(e) => onScrollTopChange?.(e.currentTarget.scrollTop)}
+        className="tcm-scroll flex-1 overflow-y-auto p-2"
+      >
         {isLoading ? (
           <div className="flex items-center justify-center py-10 text-xs text-slate-400">
             <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />

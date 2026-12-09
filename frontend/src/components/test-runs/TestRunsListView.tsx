@@ -136,7 +136,7 @@ export function TestRunsListView({
   }
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden bg-slate-50">
+    <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-slate-50">
       {/* Header Bar */}
       <div className="border-b border-slate-200 bg-white px-6 py-4">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">

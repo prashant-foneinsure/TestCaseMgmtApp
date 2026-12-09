@@ -488,7 +488,7 @@ export function TestRunExecutionView({
 
   if (isLoading) {
     return (
-      <div className="flex flex-1 items-center justify-center bg-slate-50 text-xs text-slate-500">
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 text-xs text-slate-500">
         <Loader2 className="mr-2 h-4 w-4 animate-spin text-indigo-600" />
         <span>Loading test run...</span>
       </div>
@@ -497,7 +497,7 @@ export function TestRunExecutionView({
 
   if (loadError || !run) {
     return (
-      <div className="flex flex-1 items-center justify-center bg-slate-50 p-6">
+      <div className="flex min-w-0 flex-1 items-center justify-center bg-slate-50 p-6">
         <div className="max-w-md rounded-xl border border-red-200 bg-white p-6 text-center shadow-xs">
           <AlertCircle className="mx-auto mb-2 h-6 w-6 text-red-600" />
           <h2 className="text-sm font-semibold text-slate-900">Cannot open test run</h2>
@@ -520,7 +520,7 @@ export function TestRunExecutionView({
   const isCommentDirty = selectedItem ? (selectedItem.comment ?? '') !== commentDraft : false;
 
   return (
-    <div className="flex flex-1 flex-col overflow-hidden bg-slate-50">
+    <div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-slate-50">
       {/* Execution Header */}
       <div className="shrink-0 border-b border-slate-200 bg-white px-5 py-3.5">
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -748,7 +748,7 @@ export function TestRunExecutionView({
         </aside>
 
         {/* Right Pane: Selected Item Snapshot & Runner */}
-        <main className="flex-1 overflow-y-auto p-5">
+        <main className="tcm-scroll min-w-0 flex-1 overflow-y-auto p-5">
           {!selectedItem ? (
             <div className="flex h-full items-center justify-center text-xs text-slate-500">
               Select a test case from the left pane to inspect its snapshot and record results.
